@@ -1,18 +1,43 @@
 /* Shared tokens + base elements for every page in this site.
-   Pico.css supplies typography/layout/dark-mode; this file only adds
-   the site's own color system and a few cross-page conventions. */
+   Pico.css supplies layout/reset; this file sets the site's own
+   type system, ink-on-paper palette, and page conventions. */
 
 :root {
-  --hue-blue: #2563EB;
-  --hue-green: #16A34A;
-  --hue-teal: #0D9488;
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Pico defines its own light/dark tokens on :root:not([data-theme=...]),
+   which outranks a plain :root override on specificity alone -- match its
+   selector so our own ink-on-paper palette actually wins the cascade. */
+:root:not([data-theme=dark]) {
+  --hue-blue: #2554C7;
+  --hue-green: #1C7C54;
+  --hue-teal: #0F7C86;
+
+  --pico-background-color: #F7F8FA;
+  --pico-color: #1C2024;
+  --pico-card-background-color: #FDFDFE;
+  --pico-card-border-color: color-mix(in srgb, var(--pico-color) 12%, transparent);
+  --pico-muted-color: color-mix(in srgb, var(--pico-color) 70%, var(--pico-background-color));
+  --pico-muted-border-color: color-mix(in srgb, var(--pico-color) 14%, transparent);
+  --pico-h1-color: var(--pico-color);
+  --pico-h2-color: var(--pico-color);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --hue-blue: #3B82F6;
-    --hue-green: #22C55E;
-    --hue-teal: #14B8A6;
+  :root:not([data-theme=light]) {
+    --hue-blue: #5B8DEF;
+    --hue-green: #4ADE94;
+    --hue-teal: #2DD4BF;
+
+    --pico-background-color: #14171C;
+    --pico-color: #E6E9ED;
+    --pico-card-background-color: #1A1E24;
+    --pico-card-border-color: color-mix(in srgb, var(--pico-color) 14%, transparent);
+    --pico-muted-color: color-mix(in srgb, var(--pico-color) 55%, var(--pico-background-color));
+    --pico-muted-border-color: color-mix(in srgb, var(--pico-color) 16%, transparent);
   }
 }
 
@@ -32,7 +57,22 @@
 
 html { scroll-behavior: smooth; }
 
-body { max-width: 72rem; }
+body {
+  max-width: 72rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  background-color: var(--pico-background-color);
+}
+
+h1, h2, h3, h4, h5, h6,
+nav, button, .crumb, .contents-list h2, .contents-list h3 {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -0.01em; }
+
+code, kbd, samp, pre { font-family: var(--font-mono); }
 
 ::selection { background: color-mix(in srgb, var(--hue-teal) 28%, transparent); }
 
@@ -59,26 +99,38 @@ footer.page-footer {
   border-top: 1px solid var(--pico-muted-border-color);
   font-size: 0.85rem;
   color: var(--pico-muted-color);
+  font-family: var(--font-sans);
 }
 
-/* Contents lists (root index, course index): plain entries, no card grid */
+/* Contents lists (root index, course index): a numbered ledger of
+   sessions, not a card grid -- these topics really are a sequence. */
 .contents-list {
   list-style: none;
-  margin: 1.5rem 0 0;
+  counter-reset: entry;
+  margin: 2rem 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
 }
 
 .contents-list > li {
+  counter-increment: entry;
+  position: relative;
   list-style: none;
   margin: 0;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--pico-muted-border-color);
+  padding: 1.5rem 0 1.5rem 3.25rem;
+  border-top: 1px solid var(--pico-muted-border-color);
 }
 
-.contents-list > li:last-child { border-bottom: none; padding-bottom: 0; }
+.contents-list > li::before {
+  content: counter(entry, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--pico-muted-color);
+}
 
 .contents-list h2, .contents-list h3 {
   margin: 0 0 0.3rem;
@@ -88,12 +140,16 @@ footer.page-footer {
 .contents-list a { text-decoration: none; }
 .contents-list a:hover, .contents-list a:focus-visible { text-decoration: underline; }
 
-.contents-list p { margin: 0 0 0.5rem; color: var(--pico-muted-color); }
+.contents-list p { margin: 0 0 0.5rem; color: var(--pico-muted-color); font-family: var(--font-serif); }
 
 .contents-list ul {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0 0 1.5rem;
+  border-left: 1px solid var(--pico-muted-border-color);
 }
 
+.contents-list ul li { margin-bottom: 0.4rem; }
+
 /* Clear, obvious scale step between the page title and everything under it */
-main.container > h1:first-of-type { font-size: 2.75rem; line-height: 1.15; }
+main.container > h1:first-of-type { font-size: 2.5rem; line-height: 1.2; }
