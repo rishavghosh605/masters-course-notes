@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft Margin & Slack Variables | Support Vector Machines</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  .thesis {
+    max-width: 68ch;
+    font-size: 1.1rem;
+    color: var(--pico-muted-color);
+  }
+
+  .formula-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: center;
+    margin: 1rem 0;
+    font-size: 1.1rem;
+  }
+
+  .reading-list li {
+    margin-bottom: 0.4rem;
+  }
+
+  section.note-section {
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    padding: 1.25rem 1.5rem 1.5rem;
+    margin-bottom: 1.75rem;
+    background: var(--pico-card-background-color);
+  }
+
+  section.note-section > h2:first-child {
+    margin-top: 0;
+  }
+
+  table.calc-table {
+    font-size: 0.92rem;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  table.calc-table th, table.calc-table td {
+    text-align: center;
+    white-space: nowrap;
+    border: 2px solid var(--pico-color);
+    padding: 0.5rem 0.65rem;
+  }
+
+  table.calc-table thead th {
+    border-bottom-width: 2px;
+  }
+
+  table.calc-table td:last-child,
+  table.calc-table th:last-child {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .note-c {
+    border-left: 3px solid var(--hue-teal);
+    padding: 0.2rem 0 0.2rem 1rem;
+    margin: 1.5rem 0;
+    color: var(--pico-muted-color);
+  }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../index.html">Course Notes</a> &rsaquo; <a href="index.html">Supervised Learning</a> &rsaquo; Support Vector Machines</p>
+  <h1>Support vector machines</h1>
+  <p class="thesis">
+    Real data is rarely linearly separable, and even when it is, a few outliers can ruin the margin.
+    Slack variables are how the soft-margin SVM lets a point sit on the wrong side of the margin &mdash;
+    at a price.
+  </p>
+
+  <section class="note-section">
+    <h2>Why slack variables exist</h2>
+    <p>
+      The hard-margin SVM requires every point to lie on the correct side of its margin, which only
+      works if the classes are perfectly linearly separable. Real data usually isn't: a couple of
+      points overlap the other class, or a single outlier sits in the wrong neighbourhood. Forcing a
+      hard margin through data like that either fails outright (no separating hyperplane exists) or
+      produces a tiny, overfit margin that bends around the outlier.
+    </p>
+    <p>
+      The soft-margin SVM fixes this by allowing individual points to violate the margin, and
+      recording how much each one violates it in a per-point <strong>slack variable</strong>
+      <span class="katex-inline" data-tex="\xi^{(i)}"></span>. The objective then penalizes the total
+      amount of slack, so violations are allowed but discouraged.
+    </p>
+  </section>
+
+  <section class="note-section">
+    <h2>Slack as hinge loss</h2>
+    <p>
+      Let <span class="katex-inline" data-tex="f(x) = w^\top x + b"></span> be the SVM's score function
+      (the exercise sheet writes this as <span class="katex-inline" data-tex="\theta^\top x + \theta_0"></span>;
+      same thing, <span class="katex-inline" data-tex="w = \theta"></span>,
+      <span class="katex-inline" data-tex="b = \theta_0"></span>). For a labelled point
+      <span class="katex-inline" data-tex="(x^{(i)}, y^{(i)})"></span> with
+      <span class="katex-inline" data-tex="y^{(i)} \in \{-1, +1\}"></span>, the slack variable is exactly
+      the hinge loss:
+    </p>
+    <div class="formula-block">
+      <span data-tex="\xi^{(i)} = \max\!\big(0,\ 1 - y^{(i)} f(x^{(i)})\big)"></span>
+    </div>
+    <p>
+      <span class="katex-inline" data-tex="y^{(i)} f(x^{(i)})"></span> is the <em>margin</em> achieved on
+      point <span class="katex-inline" data-tex="i"></span>: positive and large means confidently
+      correct, positive and small means correct but close to the boundary, negative means misclassified.
+    </p>
+  </section>
+
+  <section class="note-section">
+    <h2>Reading the value of &xi;</h2>
+    <ul class="reading-list">
+      <li><span class="katex-inline" data-tex="\xi^{(i)} = 0"></span> &mdash; the point is correctly classified and sits outside or exactly on the margin.</li>
+      <li><span class="katex-inline" data-tex="0 < \xi^{(i)} \le 1"></span> &mdash; the point is inside the margin, but still on the correct side of the decision boundary.</li>
+      <li><span class="katex-inline" data-tex="\xi^{(i)} > 1"></span> &mdash; the point is misclassified.</li>
+    </ul>
+  </section>
+
+  <section class="note-section">
+    <h2>Worked example</h2>
+    <p>
+      From the exercise sheet: a linear SVM fit with
+      <span class="katex-inline" data-tex="\hat{w} = (1, 1)^\top"></span>,
+      <span class="katex-inline" data-tex="\hat{b} = -2"></span> (the approximate optimum for
+      <span class="katex-inline" data-tex="C = 10"></span>), so
+      <span class="katex-inline" data-tex="f(x) = x_1 + x_2 - 2"></span>. Six points from the figure,
+      computed row by row:
+    </p>
+    <figure>
+      <table class="calc-table">
+        <thead>
+          <tr>
+            <th>i</th>
+            <th>x&#8321;</th>
+            <th>x&#8322;</th>
+            <th>y</th>
+            <th>f(x) = w<sup>T</sup>x + b</th>
+            <th>y&middot;f(x)</th>
+            <th>1 &minus; y&middot;f(x)</th>
+            <th>&xi; = max(0, &middot;)</th>
+            <th>reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td><td>0</td><td>3</td><td>+1</td>
+            <td>0+3&minus;2 = 1</td><td>1&middot;1 = 1</td><td>1&minus;1 = 0</td><td>0</td>
+            <td>on the margin, correct side</td>
+          </tr>
+          <tr>
+            <td>2</td><td>3</td><td>3</td><td>+1</td>
+            <td>3+3&minus;2 = 4</td><td>1&middot;4 = 4</td><td>1&minus;4 = &minus;3</td><td>0</td>
+            <td>well outside the margin, correct</td>
+          </tr>
+          <tr>
+            <td>3</td><td>0</td><td>1</td><td>&minus;1</td>
+            <td>0+1&minus;2 = &minus;1</td><td>(&minus;1)(&minus;1) = 1</td><td>1&minus;1 = 0</td><td>0</td>
+            <td>on the margin, correct side</td>
+          </tr>
+          <tr>
+            <td>4</td><td>0.5</td><td>0.5</td><td>&minus;1</td>
+            <td>0.5+0.5&minus;2 = &minus;1</td><td>(&minus;1)(&minus;1) = 1</td><td>1&minus;1 = 0</td><td>0</td>
+            <td>on the margin, correct side</td>
+          </tr>
+          <tr>
+            <td>5</td><td>0</td><td>0</td><td>+1</td>
+            <td>0+0&minus;2 = &minus;2</td><td>1&middot;(&minus;2) = &minus;2</td><td>1&minus;(&minus;2) = 3</td><td>3</td>
+            <td>misclassified (the outlier)</td>
+          </tr>
+          <tr>
+            <td>6</td><td>3</td><td>0</td><td>+1</td>
+            <td>3+0&minus;2 = 1</td><td>1&middot;1 = 1</td><td>1&minus;1 = 0</td><td>0</td>
+            <td>on the margin, correct side</td>
+          </tr>
+        </tbody>
+      </table>
+    </figure>
+    <p>
+      Four of the six points land exactly on their margin hyperplane (<span class="katex-inline" data-tex="\xi = 0"></span>),
+      one (point 2) sits comfortably outside it, and one &mdash; the <span class="katex-inline" data-tex="(0,0)"></span>
+      point labelled <span class="katex-inline" data-tex="+1"></span> &mdash; is on the wrong side entirely,
+      contributing <span class="katex-inline" data-tex="\xi^{(5)} = 3"></span>. That single outlier is exactly
+      why a hard margin can't fit this data, and why the soft margin needs a non-trivial <span class="katex-inline" data-tex="C"></span>
+      to decide how much to tolerate it.
+    </p>
+  </section>
+
+  <section class="note-section">
+    <h2>The soft-margin objective</h2>
+    <div class="formula-block">
+      <span data-tex="\min_{w,\,b,\,\xi} \ \ \tfrac{1}{2}\lVert w \rVert^2 + C \sum_{i=1}^n \xi^{(i)}"></span>
+    </div>
+    <p>
+      <span class="katex-inline" data-tex="\tfrac{1}{2}\lVert w \rVert^2"></span> wants a wide margin;
+      <span class="katex-inline" data-tex="C \sum_i \xi^{(i)}"></span> penalizes margin violations.
+      <span class="katex-inline" data-tex="C"></span> trades one off against the other. For the worked
+      example, <span class="katex-inline" data-tex="\sum_i \xi^{(i)} = 3"></span>, so with
+      <span class="katex-inline" data-tex="C = 10"></span> the slack penalty alone is
+      <span class="katex-inline" data-tex="30"></span>.
+    </p>
+    <p class="note-c">
+      <strong>Large <span class="katex-inline" data-tex="C"></span></strong>: violations are expensive &rarr;
+      narrower margin, fewer tolerated outliers, closer to the hard-margin solution.<br>
+      <strong>Small <span class="katex-inline" data-tex="C"></span></strong>: violations are cheap &rarr;
+      wider margin, more tolerance for points inside it or misclassified.
+    </p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="index.html">&larr; Back to Supervised Learning</a> &middot; <a href="../index.html">All courses</a>
+  </footer>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-tex]').forEach(el => {
+      katex.render(el.dataset.tex, el, { throwOnError: false });
+    });
+  });
+</script>
+</body>
+</html>

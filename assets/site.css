@@ -1,0 +1,99 @@
+/* Shared tokens + base elements for every page in this site.
+   Pico.css supplies typography/layout/dark-mode; this file only adds
+   the site's own color system and a few cross-page conventions. */
+
+:root {
+  --hue-blue: #2563EB;
+  --hue-green: #16A34A;
+  --hue-teal: #0D9488;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hue-blue: #3B82F6;
+    --hue-green: #22C55E;
+    --hue-teal: #14B8A6;
+  }
+}
+
+:root {
+  --blue-rest: color-mix(in srgb, var(--hue-blue) 10%, var(--pico-card-background-color));
+  --blue-active: color-mix(in srgb, var(--hue-blue) 22%, var(--pico-card-background-color));
+  --blue-stroke-rest: color-mix(in srgb, var(--hue-blue) 32%, transparent);
+
+  --green-rest: color-mix(in srgb, var(--hue-green) 10%, var(--pico-card-background-color));
+  --green-active: color-mix(in srgb, var(--hue-green) 22%, var(--pico-card-background-color));
+  --green-stroke-rest: color-mix(in srgb, var(--hue-green) 32%, transparent);
+
+  --teal-rest: color-mix(in srgb, var(--hue-teal) 10%, var(--pico-card-background-color));
+  --teal-active: color-mix(in srgb, var(--hue-teal) 22%, var(--pico-card-background-color));
+  --teal-stroke-rest: color-mix(in srgb, var(--hue-teal) 32%, transparent);
+}
+
+html { scroll-behavior: smooth; }
+
+body { max-width: 72rem; }
+
+::selection { background: color-mix(in srgb, var(--hue-teal) 28%, transparent); }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--hue-blue);
+  outline-offset: 2px;
+}
+
+a { color: var(--hue-blue); }
+
+/* Breadcrumb: plain text trail, link every step but the current page */
+.crumb {
+  font-size: 0.85rem;
+  color: var(--pico-muted-color);
+  margin-bottom: 0.25rem;
+}
+
+.crumb a { color: var(--pico-muted-color); text-decoration: underline; }
+.crumb a:hover { color: var(--hue-blue); }
+
+footer.page-footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+  font-size: 0.85rem;
+  color: var(--pico-muted-color);
+}
+
+/* Contents lists (root index, course index): plain entries, no card grid */
+.contents-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contents-list > li {
+  list-style: none;
+  margin: 0;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.contents-list > li:last-child { border-bottom: none; padding-bottom: 0; }
+
+.contents-list h2, .contents-list h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.4rem;
+}
+
+.contents-list a { text-decoration: none; }
+.contents-list a:hover, .contents-list a:focus-visible { text-decoration: underline; }
+
+.contents-list p { margin: 0 0 0.5rem; color: var(--pico-muted-color); }
+
+.contents-list ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+/* Clear, obvious scale step between the page title and everything under it */
+main.container > h1:first-of-type { font-size: 2.75rem; line-height: 1.15; }

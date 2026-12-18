@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Notes — Design Decisions</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'$',right:'$',display:false},{left:'$$',right:'$$',display:true}]});"></script>
+<style>
+  body { max-width: 760px; }
+  .card { border: 1px solid var(--pico-muted-border-color); border-radius: var(--pico-border-radius); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+  .card h3 { margin-top: 0; }
+  .card label { display: block; padding: .4rem .6rem; border-radius: 6px; cursor: pointer; }
+  .card label:hover { background: var(--pico-dropdown-hover-background-color, #eee2); }
+  .rec { font-weight: 600; }
+  .rec::after { content: " ★ recommended"; font-weight: 400; font-size: .85em; opacity: .7; }
+  code { font-size: .9em; }
+  ul.formulas li { margin-bottom: .5rem; }
+  footer { font-size: .85em; opacity: .7; margin-top: 2rem; }
+
+  .palette-card {
+    --canvas: var(--canvas-light); --surface: var(--surface-light); --text: var(--text-light);
+    --muted: var(--muted-light); --border: var(--border-light);
+    --accent-x: var(--accent-x-light); --accent-y: var(--accent-y-light); --accent-overlap: var(--accent-overlap-light);
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .palette-card.is-dark {
+    --canvas: var(--canvas-dark); --surface: var(--surface-dark); --text: var(--text-dark);
+    --muted: var(--muted-dark); --border: var(--border-dark);
+    --accent-x: var(--accent-x-dark); --accent-y: var(--accent-y-dark); --accent-overlap: var(--accent-overlap-dark);
+  }
+  .palette-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
+  .palette-top h3 { margin: 0; }
+  .theme-toggle { width: auto; padding: .3rem .8rem; font-size: .78rem; margin: 0; }
+  .palette-body {
+    background: var(--canvas); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 1rem 1.1rem;
+    transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+  .mini-venn { width: 220px; max-width: 100%; height: auto; display: block; margin-bottom: .75rem; }
+  .mv-x { fill: var(--accent-x); transition: fill 200ms ease; }
+  .mv-y { fill: var(--accent-y); transition: fill 200ms ease; }
+  .mv-overlap { fill: var(--accent-overlap); transition: fill 200ms ease; }
+  .mv-outline { fill: none; stroke: var(--border); stroke-width: 2; }
+  .swatches { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .6rem; }
+  .chip {
+    font-size: .75rem; padding: .25rem .65rem; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--text); background: var(--surface);
+  }
+  .palette-note { margin: 0; color: var(--muted); font-size: .92rem; }
+</style>
+</head>
+<body>
+<main class="container">
+  <h1>Site design — pick your answers</h1>
+  <p>Based on a scan of real course-notes repos + UI/UX research. Just read each card and tell me the letter(s) you want (e.g. "1B, 2A, 3 no, ...").</p>
+
+  <section>
+    <h2>Open questions</h2>
+
+    <div class="card">
+      <h3>1. Overall architecture</h3>
+      <label><input type="radio" name="q1"> <span class="rec">A.</span> Hand-written plain HTML per lecture, flat folders — zero tooling, just open and edit a file</label>
+      <label><input type="radio" name="q1"> B. JSON-driven router — one <code>index.html</code> app-shell + a <code>courses/&lt;id&gt;/index.json</code> per course; more scalable, slightly more JS plumbing</label>
+      <label><input type="radio" name="q1"> C. Static-site generator (MkDocs Material / Jekyll) — free sidebar+search+theming, but notes are written in Markdown, not raw HTML, and there's a build step</label>
+    </div>
+
+    <div class="card">
+      <h3>2. Folder layout</h3>
+      <label><input type="radio" name="q2"> <span class="rec">A.</span> One top-level folder per course (e.g. <code>info-theory/</code>, <code>stats-i/</code>), each self-contained with its own <code>assets/</code></label>
+      <label><input type="radio" name="q2"> B. Per-semester folder containing per-course subfolders (e.g. <code>fall-2026/info-theory/</code>)</label>
+    </div>
+
+    <div class="card">
+      <h3>3. Navigation</h3>
+      <label><input type="radio" name="q3"> <span class="rec">A.</span> Persistent left sidebar, collapsible course → lecture tree (shown on every page)</label>
+      <label><input type="radio" name="q3"> B. Top nav bar to switch course + simple linked index page per course</label>
+      <label><input type="radio" name="q3"> C. Just a root index page with links, no persistent nav</label>
+    </div>
+
+    <div class="card">
+      <h3>4. Index maintenance</h3>
+      <label><input type="radio" name="q4"> <span class="rec">A.</span> Hand-maintained index/README (simple, you edit a list when you add a lecture)</label>
+      <label><input type="radio" name="q4"> B. Auto-generated nav from a data file / folder scan (more setup, never goes stale)</label>
+    </div>
+
+    <div class="card">
+      <h3>5. Search</h3>
+      <label><input type="radio" name="q5"> <span class="rec">A.</span> Add Pagefind — static full-text search, no backend, works on GitHub Pages</label>
+      <label><input type="radio" name="q5"> B. Skip search for now — browser Ctrl+F is enough at this scale</label>
+    </div>
+
+    <div class="card">
+      <h3>6. Base CSS</h3>
+      <label><input type="radio" name="q6"> <span class="rec">A.</span> Pico.css (classless) — write plain <code>&lt;article&gt;/&lt;h2&gt;/&lt;table&gt;</code>, get typography/dark-mode/responsive for free</label>
+      <label><input type="radio" name="q6"> B. Water.css (similar classless alternative)</label>
+      <label><input type="radio" name="q6"> C. Fully custom CSS (more control, more work — e.g. Gwern-style sidenotes)</label>
+    </div>
+
+    <div class="card">
+      <h3>7. Math rendering</h3>
+      <label><input type="radio" name="q7"> <span class="rec">A.</span> KaTeX, self-hosted — fast, no flash-of-unrendered-math, good for mostly-static formulas (this page uses it)</label>
+      <label><input type="radio" name="q7"> B. MathJax — broader LaTeX coverage + screen-reader accessibility, slightly heavier/slower</label>
+    </div>
+
+    <div class="card">
+      <h3>8. Dark mode</h3>
+      <label><input type="radio" name="q8"> <span class="rec">A.</span> Auto (prefers-color-scheme) + manual toggle button</label>
+      <label><input type="radio" name="q8"> B. Auto only, no toggle</label>
+      <label><input type="radio" name="q8"> C. Skip it, light mode only</label>
+    </div>
+
+    <div class="card">
+      <h3>9. Code syntax highlighting</h3>
+      <label><input type="radio" name="q9"> <span class="rec">A.</span> highlight.js via CDN (zero-config) — include if notes have code blocks</label>
+      <label><input type="radio" name="q9"> B. Skip — notes are mostly math/prose, little to no code</label>
+    </div>
+
+  </section>
+
+  <section>
+    <h2>Entropy &amp; Mutual Information — formula cheat sheet</h2>
+    <ul class="formulas">
+      <li><strong>Marginal entropy:</strong> $H(X) = -\sum_x p(x)\log p(x)$, and symmetrically $H(Y) = -\sum_y p(y)\log p(y)$</li>
+      <li><strong>Joint entropy:</strong> $H(X,Y) = -\sum_{x,y} p(x,y)\log p(x,y)$</li>
+      <li><strong>Conditional entropy:</strong> $H(X\mid Y) = -\sum_{x,y} p(x,y)\log p(x\mid y) = H(X,Y) - H(Y)$</li>
+      <li><strong>Conditional entropy (flip):</strong> $H(Y\mid X) = H(X,Y) - H(X)$</li>
+      <li><strong>Chain rule:</strong> $H(X,Y) = H(X) + H(Y\mid X) = H(Y) + H(X\mid Y)$</li>
+      <li><strong>Mutual information (definition):</strong> $I(X;Y) = \sum_{x,y} p(x,y)\log\dfrac{p(x,y)}{p(x)p(y)}$</li>
+      <li><strong>MI via entropy reduction:</strong> $I(X;Y) = H(X) - H(X\mid Y) = H(Y) - H(Y\mid X)$</li>
+      <li><strong>MI via joint/marginals:</strong> $I(X;Y) = H(X) + H(Y) - H(X,Y)$</li>
+      <li><strong>MI via joint/conditionals:</strong> $I(X;Y) = H(X,Y) - H(X\mid Y) - H(Y\mid X)$</li>
+      <li><strong>Non-negativity:</strong> $I(X;Y) \ge 0$, with equality iff $X \perp Y$ (independent)</li>
+      <li><strong>Self-information:</strong> $I(X;X) = H(X)$</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>v2 — the info-theory page feels "dead," give it warmth</h2>
+    <p>Three color directions, all built as warm/parchment-adjacent (not sterile gray), each with a different idea of <em>where</em> the color goes. Each preview has its own light/dark toggle so you can check both themes. Just tell me the letter.</p>
+
+    <div class="palette-card" style="
+        --canvas-light:#FAF4E8; --surface-light:#F3E9D6; --text-light:#3A2A1E; --muted-light:#7A6650; --border-light:#E0D2B8;
+        --accent-x-light:#F3E9D6; --accent-y-light:#F3E9D6; --accent-overlap-light:#E0A72E;
+        --canvas-dark:#231B14; --surface-dark:#2E2419; --text-dark:#EDE1CC; --muted-dark:#B8A383; --border-dark:#4A3C2A;
+        --accent-x-dark:#2E2419; --accent-y-dark:#2E2419; --accent-overlap-dark:#F2B33D;
+      ">
+      <div class="palette-top">
+        <h3><span class="rec">A.</span> Parchment &amp; Ink</h3>
+        <button type="button" class="theme-toggle" onclick="toggleTheme(this)">Preview dark</button>
+      </div>
+      <div class="palette-body">
+        <svg viewBox="0 0 200 120" class="mini-venn" aria-hidden="true">
+          <path class="mv-x" d="M 25,60 A45,45 0 1,0 115,60 A45,45 0 1,0 25,60 Z M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z" fill-rule="evenodd"></path>
+          <path class="mv-y" d="M 85,60 A45,45 0 1,0 175,60 A45,45 0 1,0 85,60 Z M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z" fill-rule="evenodd"></path>
+          <path class="mv-overlap" d="M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z"></path>
+          <circle class="mv-outline" cx="70" cy="60" r="45"></circle>
+          <circle class="mv-outline" cx="130" cy="60" r="45"></circle>
+        </svg>
+        <div class="swatches">
+          <span class="chip" style="background:var(--canvas)">canvas</span>
+          <span class="chip" style="background:var(--surface)">surface</span>
+          <span class="chip" style="background:var(--accent-overlap); color:#2a1d10">accent</span>
+        </div>
+        <p class="palette-note">One warm parchment wash across the whole page, ink-brown text, a single amber highlighter accent. Both circles stay neutral surface color at rest; whichever region is <em>active</em> gets the amber "marker" fill — same one-accent idea you already have, just recolored off gray.</p>
+      </div>
+    </div>
+
+    <div class="palette-card" style="
+        --canvas-light:#FBF6EC; --surface-light:#F4ECDC; --text-light:#352A1F; --muted-light:#75664F; --border-light:#E3D6BC;
+        --accent-x-light:#D1623A; --accent-y-light:#D99A1F; --accent-overlap-light:#8C4A2E;
+        --canvas-dark:#221A14; --surface-dark:#2C231A; --text-dark:#EEE3D0; --muted-dark:#B6A488; --border-dark:#4A3C2C;
+        --accent-x-dark:#E5774C; --accent-y-dark:#E8B13A; --accent-overlap-dark:#B5744A;
+      ">
+      <div class="palette-top">
+        <h3><span class="rec">B.</span> Highlighter Duo</h3>
+        <button type="button" class="theme-toggle" onclick="toggleTheme(this)">Preview dark</button>
+      </div>
+      <div class="palette-body">
+        <svg viewBox="0 0 200 120" class="mini-venn" aria-hidden="true">
+          <path class="mv-x" d="M 25,60 A45,45 0 1,0 115,60 A45,45 0 1,0 25,60 Z M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z" fill-rule="evenodd"></path>
+          <path class="mv-y" d="M 85,60 A45,45 0 1,0 175,60 A45,45 0 1,0 85,60 Z M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z" fill-rule="evenodd"></path>
+          <path class="mv-overlap" d="M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z"></path>
+          <circle class="mv-outline" cx="70" cy="60" r="45"></circle>
+          <circle class="mv-outline" cx="130" cy="60" r="45"></circle>
+        </svg>
+        <div class="swatches">
+          <span class="chip" style="background:var(--accent-x); color:#2a1708">X &middot; terracotta</span>
+          <span class="chip" style="background:var(--accent-y); color:#2a1708">Y &middot; gold</span>
+          <span class="chip" style="background:var(--accent-overlap); color:#f6ead9">overlap &middot; blend</span>
+        </div>
+        <p class="palette-note">Functional, not decorative: X's circle is always terracotta, Y's is always gold, and the lens reads as their natural blend. Every formula view keeps its color meaning &mdash; H(X) is terracotta, H(Y) is gold, I(X;Y) is the blend &mdash; color becomes part of how the "same diagram, different angle" idea reads.</p>
+      </div>
+    </div>
+
+    <div class="palette-card" style="
+        --canvas-light:#F7EFE2; --surface-light:#EFE3CF; --text-light:#3C2E1E; --muted-light:#7C6B50; --border-light:#DFCEAE;
+        --accent-x-light:#EFE3CF; --accent-y-light:#EFE3CF; --accent-overlap-light:#2F7A72;
+        --canvas-dark:#211A12; --surface-dark:#2A2217; --text-dark:#EDE2CC; --muted-dark:#B4A484; --border-dark:#473A26;
+        --accent-x-dark:#2A2217; --accent-y-dark:#2A2217; --accent-overlap-dark:#4FB3A6;
+      ">
+      <div class="palette-top">
+        <h3>C. Sepia &amp; Teal</h3>
+        <button type="button" class="theme-toggle" onclick="toggleTheme(this)">Preview dark</button>
+      </div>
+      <div class="palette-body">
+        <svg viewBox="0 0 200 120" class="mini-venn" aria-hidden="true">
+          <path class="mv-x" d="M 25,60 A45,45 0 1,0 115,60 A45,45 0 1,0 25,60 Z M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z" fill-rule="evenodd"></path>
+          <path class="mv-y" d="M 85,60 A45,45 0 1,0 175,60 A45,45 0 1,0 85,60 Z M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z" fill-rule="evenodd"></path>
+          <path class="mv-overlap" d="M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z"></path>
+          <circle class="mv-outline" cx="70" cy="60" r="45"></circle>
+          <circle class="mv-outline" cx="130" cy="60" r="45"></circle>
+        </svg>
+        <div class="swatches">
+          <span class="chip" style="background:var(--canvas)">canvas</span>
+          <span class="chip" style="background:var(--surface)">surface</span>
+          <span class="chip" style="background:var(--accent-overlap); color:#eafaf7">teal accent</span>
+        </div>
+        <p class="palette-note">Sepia notebook warmth everywhere, but the one accent is a cool confident teal instead of amber &mdash; reads like a fountain-pen annotation on old paper. Same one-accent behavior as A, different temperature contrast (warm page, cool "ink").</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>v3 — lighter, brighter, more professional (keeping B's logic)</h2>
+    <p>Same functional idea as B (X and Y each keep their own color, overlap = blend) but: lighter near-white/cool background instead of parchment, brighter saturated accents, two hue pairings to pick from.</p>
+
+    <div class="palette-card" style="
+        --canvas-light:#F8FAFC; --surface-light:#F1F5F9; --text-light:#0F172A; --muted-light:#64748B; --border-light:#E2E8F0;
+        --accent-x-light:#2563EB; --accent-y-light:#16A34A; --accent-overlap-light:#0D9488;
+        --canvas-dark:#0F172A; --surface-dark:#1E293B; --text-dark:#E2E8F0; --muted-dark:#94A3B8; --border-dark:#334155;
+        --accent-x-dark:#3B82F6; --accent-y-dark:#22C55E; --accent-overlap-dark:#14B8A6;
+      ">
+      <div class="palette-top">
+        <h3><span class="rec">D.</span> Cool Duo — Blue / Green</h3>
+        <button type="button" class="theme-toggle" onclick="toggleTheme(this)">Preview dark</button>
+      </div>
+      <div class="palette-body">
+        <svg viewBox="0 0 200 120" class="mini-venn" aria-hidden="true">
+          <path class="mv-x" d="M 25,60 A45,45 0 1,0 115,60 A45,45 0 1,0 25,60 Z M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z" fill-rule="evenodd"></path>
+          <path class="mv-y" d="M 85,60 A45,45 0 1,0 175,60 A45,45 0 1,0 85,60 Z M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z" fill-rule="evenodd"></path>
+          <path class="mv-overlap" d="M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z"></path>
+          <circle class="mv-outline" cx="70" cy="60" r="45"></circle>
+          <circle class="mv-outline" cx="130" cy="60" r="45"></circle>
+        </svg>
+        <div class="swatches">
+          <span class="chip" style="background:var(--accent-x); color:#f0f6ff">X &middot; blue</span>
+          <span class="chip" style="background:var(--accent-y); color:#f0fff4">Y &middot; green</span>
+          <span class="chip" style="background:var(--accent-overlap); color:#f0fffd">overlap &middot; teal</span>
+        </div>
+        <p class="palette-note">Clean near-white page (cool slate, not cream), same X/Y/overlap color logic as B but brighter and more "dashboard-professional" than "handwritten." Blue+green blends believably into teal for the overlap.</p>
+      </div>
+    </div>
+
+    <div class="palette-card" style="
+        --canvas-light:#F8FAFC; --surface-light:#F1F5F9; --text-light:#0F172A; --muted-light:#64748B; --border-light:#E2E8F0;
+        --accent-x-light:#2563EB; --accent-y-light:#DC2626; --accent-overlap-light:#7C3AED;
+        --canvas-dark:#0F172A; --surface-dark:#1E293B; --text-dark:#E2E8F0; --muted-dark:#94A3B8; --border-dark:#334155;
+        --accent-x-dark:#3B82F6; --accent-y-dark:#EF4444; --accent-overlap-dark:#8B5CF6;
+      ">
+      <div class="palette-top">
+        <h3>E. Cool Duo — Blue / Red</h3>
+        <button type="button" class="theme-toggle" onclick="toggleTheme(this)">Preview dark</button>
+      </div>
+      <div class="palette-body">
+        <svg viewBox="0 0 200 120" class="mini-venn" aria-hidden="true">
+          <path class="mv-x" d="M 25,60 A45,45 0 1,0 115,60 A45,45 0 1,0 25,60 Z M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z" fill-rule="evenodd"></path>
+          <path class="mv-y" d="M 85,60 A45,45 0 1,0 175,60 A45,45 0 1,0 85,60 Z M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z" fill-rule="evenodd"></path>
+          <path class="mv-overlap" d="M 100,26.46 A45,45 0 0,1 100,93.54 A45,45 0 0,1 100,26.46 Z"></path>
+          <circle class="mv-outline" cx="70" cy="60" r="45"></circle>
+          <circle class="mv-outline" cx="130" cy="60" r="45"></circle>
+        </svg>
+        <div class="swatches">
+          <span class="chip" style="background:var(--accent-x); color:#f0f6ff">X &middot; blue</span>
+          <span class="chip" style="background:var(--accent-y); color:#fff0f0">Y &middot; red</span>
+          <span class="chip" style="background:var(--accent-overlap); color:#f7f0ff">overlap &middot; violet</span>
+        </div>
+        <p class="palette-note">Higher-contrast, more energetic pairing; blue+red blends into violet for the overlap. Watch-out: red alone can read as "error/warning" in some UI conventions — fine here since it's clearly a labeled variable color, not a status color, but worth knowing before picking it.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Scratch file — not part of the site, safe to delete once decisions are made.</footer>
+</main>
+
+<script>
+  function toggleTheme(btn) {
+    const card = btn.closest('.palette-card');
+    const isDark = card.classList.toggle('is-dark');
+    btn.textContent = isDark ? 'Preview light' : 'Preview dark';
+  }
+</script>
+</body>
+</html>

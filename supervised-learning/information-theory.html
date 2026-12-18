@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy &amp; Mutual Information — One Diagram | Information Theory</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --accent-weak: color-mix(in srgb, var(--hue-teal) 14%, transparent);
+  }
+
+  .thesis {
+    max-width: 68ch;
+    font-size: 1.1rem;
+    color: var(--pico-muted-color);
+  }
+
+  .workbench {
+    display: grid;
+    grid-template-columns: minmax(300px, 420px) 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 860px) {
+    .workbench { grid-template-columns: 1fr; }
+    .diagram-pane { position: static !important; }
+  }
+
+  .diagram-pane {
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .diagram-card {
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  svg#venn { width: 100%; height: auto; display: block; }
+
+  .region {
+    stroke-width: 1;
+    transition: fill 240ms cubic-bezier(0.16, 1, 0.3, 1), stroke 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #region-x-only { fill: var(--blue-rest); stroke: var(--blue-stroke-rest); }
+  #region-y-only { fill: var(--green-rest); stroke: var(--green-stroke-rest); }
+  #region-overlap { fill: var(--teal-rest); stroke: var(--teal-stroke-rest); }
+
+  #region-x-only.is-active { fill: var(--blue-active); stroke: var(--hue-blue); stroke-width: 1.5; }
+  #region-y-only.is-active { fill: var(--green-active); stroke: var(--hue-green); stroke-width: 1.5; }
+  #region-overlap.is-active { fill: var(--teal-active); stroke: var(--hue-teal); stroke-width: 1.5; }
+
+  /* A variable this formula doesn't consider at all: no fill, no stroke, just gone.
+     Needs id+class specificity to beat the #region-x-only / #region-y-only / #region-overlap base rules. */
+  #region-x-only.is-blank, #region-y-only.is-blank, #region-overlap.is-blank { fill: none; stroke: none; }
+
+  .circle-outline {
+    fill: none;
+    stroke: var(--pico-color);
+    stroke-width: 1.5;
+    opacity: 0.55;
+  }
+
+  .set-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    fill: var(--pico-color);
+    opacity: 0.6;
+    user-select: none;
+  }
+
+  #stage-caption {
+    margin: 1rem 0 0;
+    min-height: 2.8em;
+    font-size: 0.95rem;
+    color: var(--pico-muted-color);
+  }
+
+  #stage-caption strong { color: var(--pico-color); }
+
+  .relations {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .relations li {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+  }
+
+  .relations li::marker { content: none; }
+
+  .relation-btn {
+    width: 100%;
+    text-align: left;
+    display: block;
+    background: var(--pico-card-background-color);
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background 180ms ease, border-color 180ms ease;
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .relation-btn:hover { border-color: var(--hue-blue); }
+
+  .relation-btn[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--pico-color) 9%, var(--pico-card-background-color));
+    border-color: var(--pico-color);
+  }
+
+  .relation-btn[aria-pressed="true"][data-accent="blue"] {
+    background: var(--blue-rest);
+    border-color: var(--hue-blue);
+  }
+
+  .relation-btn[aria-pressed="true"][data-accent="green"] {
+    background: var(--green-rest);
+    border-color: var(--hue-green);
+  }
+
+  .relation-btn[aria-pressed="true"][data-accent="teal"] {
+    background: var(--teal-rest);
+    border-color: var(--hue-teal);
+  }
+
+  .relation-formula { font-size: 1.05rem; }
+
+  .relation-note {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.88rem;
+    color: var(--pico-muted-color);
+  }
+
+  .summary-section { margin-top: 3.5rem; }
+
+  .summary-card {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  svg#venn-summary { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; }
+
+  .summary-fill { stroke-width: 1.5; }
+  .summary-x { fill: var(--blue-active); stroke: var(--hue-blue); }
+  .summary-y { fill: var(--green-active); stroke: var(--hue-green); }
+  .summary-overlap { fill: var(--teal-active); stroke: var(--hue-teal); }
+
+  .summary-leader {
+    stroke: var(--pico-muted-color);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+
+  .summary-label {
+    font-size: 1.05rem;
+    font-weight: 700;
+    fill: var(--pico-color);
+  }
+
+  .summary-inline {
+    font-size: 0.95rem;
+    font-weight: 600;
+    user-select: none;
+  }
+
+  .summary-inline-x { fill: var(--hue-blue); }
+  .summary-inline-overlap { fill: var(--hue-teal); }
+  .summary-inline-y { fill: var(--hue-green); }
+
+  .summary-caption {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    color: var(--pico-muted-color);
+  }
+
+  .summary-caption strong { color: var(--pico-color); }
+
+  .summary-formulas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: center;
+    margin: 1rem 0;
+    font-size: 1.05rem;
+  }
+
+  .summary-footnotes {
+    text-align: left;
+    font-size: 0.88rem;
+    color: var(--pico-muted-color);
+    border-top: 1px solid var(--pico-muted-border-color);
+    padding-top: 0.9rem;
+    margin-top: 1rem;
+  }
+
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../index.html">Course Notes</a> &rsaquo; <a href="index.html">Supervised Learning</a> &rsaquo; Information Theory</p>
+  <h1>Entropy &amp; mutual information, one diagram</h1>
+  <p class="thesis">
+    Every relation below &mdash; marginal, joint, conditional, mutual information &mdash;
+    is the same two-circle diagram, read a different way. Nothing new is being drawn;
+    only which region you're looking at changes.
+  </p>
+
+  <div class="workbench">
+    <div class="diagram-pane">
+      <div class="diagram-card">
+        <svg id="venn" viewBox="0 0 460 400" role="img" aria-label="Two overlapping circles representing the entropy of X and Y">
+          <path id="region-x-only" class="region"
+            d="M 60,200 A110,110 0 1,0 280,200 A110,110 0 1,0 60,200 Z
+               M 230,107.805 A110,110 0 0,1 230,292.195 A110,110 0 0,1 230,107.805 Z"
+            fill-rule="evenodd"></path>
+          <path id="region-y-only" class="region"
+            d="M 180,200 A110,110 0 1,0 400,200 A110,110 0 1,0 180,200 Z
+               M 230,107.805 A110,110 0 0,1 230,292.195 A110,110 0 0,1 230,107.805 Z"
+            fill-rule="evenodd"></path>
+          <path id="region-overlap" class="region"
+            d="M 230,107.805 A110,110 0 0,1 230,292.195 A110,110 0 0,1 230,107.805 Z"></path>
+          <circle class="circle-outline" cx="170" cy="200" r="110"></circle>
+          <circle class="circle-outline" cx="290" cy="200" r="110"></circle>
+          <text class="set-label" x="92" y="140">X</text>
+          <text class="set-label" x="348" y="140" text-anchor="end">Y</text>
+        </svg>
+        <p id="stage-caption">Select a relation to see it traced on the diagram.</p>
+      </div>
+    </div>
+
+    <div>
+      <ul class="relations" id="relation-list">
+        <li><button type="button" class="relation-btn" aria-pressed="false"
+          data-regions="region-x-only,region-overlap" data-blank="region-y-only" data-accent="blue"
+          data-formula="H(X) = -\sum_x p(x)\log p(x)"
+          data-note="The whole left circle: X's own uncertainty. Y isn't part of this at all, so it's blanked out.">
+          <span class="relation-formula"></span>
+          <span class="relation-note"></span>
+        </button></li>
+
+        <li><button type="button" class="relation-btn" aria-pressed="false"
+          data-regions="region-y-only,region-overlap" data-blank="region-x-only" data-accent="green"
+          data-formula="H(Y) = -\sum_y p(y)\log p(y)"
+          data-note="The whole right circle: Y's own uncertainty. X isn't part of this at all, so it's blanked out.">
+          <span class="relation-formula"></span>
+          <span class="relation-note"></span>
+        </button></li>
+
+        <li><button type="button" class="relation-btn" aria-pressed="false"
+          data-regions="region-x-only,region-overlap,region-y-only" data-accent="neutral"
+          data-formula="H(X,Y) = -\sum_{x,y} p(x,y)\log p(x,y)"
+          data-note="The whole shaded area: everything either variable contributes, counted once.">
+          <span class="relation-formula"></span>
+          <span class="relation-note"></span>
+        </button></li>
+
+        <li><button type="button" class="relation-btn" aria-pressed="false"
+          data-regions="region-x-only" data-accent="blue"
+          data-formula="H(X \mid Y) = H(X,Y) - H(Y)"
+          data-note="Left-only sliver: what X still costs you once Y is already known.">
+          <span class="relation-formula"></span>
+          <span class="relation-note"></span>
+        </button></li>
+
+        <li><button type="button" class="relation-btn" aria-pressed="false"
+          data-regions="region-y-only" data-accent="green"
+          data-formula="H(Y \mid X) = H(X,Y) - H(X)"
+          data-note="Right-only sliver: what Y still costs you once X is already known.">
+          <span class="relation-formula"></span>
+          <span class="relation-note"></span>
+        </button></li>
+
+        <li><button type="button" class="relation-btn" aria-pressed="false"
+          data-regions="region-x-only,region-y-only,region-overlap" data-accent="neutral"
+          data-formula="H(X,Y) = H(X) + H(Y \mid X)"
+          data-note="Chain rule: all of X, plus whatever Y adds on top &mdash; same union as above.">
+          <span class="relation-formula"></span>
+          <span class="relation-note"></span>
+        </button></li>
+
+        <li><button type="button" class="relation-btn" aria-pressed="false"
+          data-regions="region-overlap" data-accent="teal"
+          data-formula="I(X;Y) = H(X) - H(X \mid Y) = H(Y) - H(Y \mid X)"
+          data-note="The lens in the middle: what knowing one variable tells you about the other.">
+          <span class="relation-formula"></span>
+          <span class="relation-note"></span>
+        </button></li>
+
+        <li><button type="button" class="relation-btn" aria-pressed="false"
+          data-regions="region-overlap" data-accent="teal"
+          data-formula="I(X;Y) = H(X) + H(Y) - H(X,Y)"
+          data-note="Add both circles, then subtract the union &mdash; only the double-counted overlap survives.">
+          <span class="relation-formula"></span>
+          <span class="relation-note"></span>
+        </button></li>
+
+        <li><button type="button" class="relation-btn" aria-pressed="false"
+          data-regions="region-overlap" data-accent="teal"
+          data-formula="I(X;Y) \ge 0,\quad \text{equality iff } X \perp Y"
+          data-note="An overlap can't have negative area &mdash; it vanishes only when the circles don't share anything.">
+          <span class="relation-formula"></span>
+          <span class="relation-note"></span>
+        </button></li>
+
+        <li><button type="button" class="relation-btn" aria-pressed="false"
+          data-regions="region-x-only,region-overlap" data-blank="region-y-only" data-accent="blue"
+          data-formula="I(X;X) = H(X)"
+          data-note="Overlap a circle with itself and the lens becomes the whole circle. Y never enters the picture.">
+          <span class="relation-formula"></span>
+          <span class="relation-note"></span>
+        </button></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="summary-section">
+    <h2>The whole picture, in one glance</h2>
+    <p class="thesis" style="margin-bottom: 1.5rem;">
+      Every piece above lives permanently in this one diagram. Nothing here is hidden behind a click &mdash;
+      this is the version to keep in your head.
+    </p>
+
+    <div class="diagram-card summary-card">
+      <svg id="venn-summary" viewBox="0 0 460 420" role="img" aria-label="Full labeled information diagram: H(X), H(Y), H(X|Y), H(Y|X), and I(X;Y) all shown together">
+        <path class="summary-fill summary-x"
+          d="M 60,210 A110,110 0 1,0 280,210 A110,110 0 1,0 60,210 Z
+             M 230,117.805 A110,110 0 0,1 230,302.195 A110,110 0 0,1 230,117.805 Z"
+          fill-rule="evenodd"></path>
+        <path class="summary-fill summary-y"
+          d="M 180,210 A110,110 0 1,0 400,210 A110,110 0 1,0 180,210 Z
+             M 230,117.805 A110,110 0 0,1 230,302.195 A110,110 0 0,1 230,117.805 Z"
+          fill-rule="evenodd"></path>
+        <path class="summary-fill summary-overlap"
+          d="M 230,117.805 A110,110 0 0,1 230,292.195 A110,110 0 0,1 230,117.805 Z"></path>
+
+        <circle class="circle-outline" cx="170" cy="210" r="110"></circle>
+        <circle class="circle-outline" cx="290" cy="210" r="110"></circle>
+
+        <line class="summary-leader" x1="170" y1="58" x2="170" y2="99"></line>
+        <line class="summary-leader" x1="290" y1="58" x2="290" y2="99"></line>
+        <text class="summary-label summary-label-x" x="170" y="42" text-anchor="middle">H(X)</text>
+        <text class="summary-label summary-label-y" x="290" y="42" text-anchor="middle">H(Y)</text>
+
+        <text class="summary-inline summary-inline-x" x="110" y="205" text-anchor="middle">H(X|Y)</text>
+        <text class="summary-inline summary-inline-overlap" x="230" y="205" text-anchor="middle">I(X;Y)</text>
+        <text class="summary-inline summary-inline-y" x="350" y="205" text-anchor="middle">H(Y|X)</text>
+      </svg>
+
+      <p class="summary-caption">
+        The whole shape together &mdash; all three regions at once &mdash; is <strong>H(X,Y)</strong>.
+      </p>
+      <div class="summary-formulas">
+        <span data-tex="I(X;Y) = H(X) + H(Y) - H(X,Y)"></span>
+        <span data-tex="H(X,Y) = H(X) + H(Y) - I(X;Y)"></span>
+      </div>
+      <p class="summary-footnotes">
+        Two more worth keeping: mutual information is exactly 0 when X and Y are independent (the lens has no area),
+        and <span class="katex-inline" data-tex="H(X \mid X) = 0"></span> &mdash; knowing X tells you everything about X, so there's nothing left to be uncertain about.
+      </p>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <a href="information-theory-map.html">See also: the big picture (concept map)</a> &middot;
+    <a href="index.html">&larr; Back to Supervised Learning</a> &middot; <a href="../index.html">All courses</a>
+  </footer>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.relation-btn').forEach(btn => {
+      katex.render(btn.dataset.formula, btn.querySelector('.relation-formula'), { throwOnError: false });
+      btn.querySelector('.relation-note').textContent = btn.dataset.note;
+    });
+
+    const regionIds = ['region-x-only', 'region-y-only', 'region-overlap'];
+    const stage = document.getElementById('stage-caption');
+    const buttons = Array.from(document.querySelectorAll('.relation-btn'));
+    let pinned = null;
+
+    function paint(btn) {
+      const active = new Set(btn ? btn.dataset.regions.split(',') : []);
+      const blank = new Set(btn && btn.dataset.blank ? btn.dataset.blank.split(',') : []);
+      regionIds.forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.toggle('is-active', active.has(id));
+        el.classList.toggle('is-blank', blank.has(id));
+      });
+      if (btn) {
+        stage.innerHTML = '<strong>Showing:</strong> ' + btn.querySelector('.relation-formula').outerHTML
+          + ' &mdash; ' + btn.dataset.note;
+      } else {
+        stage.textContent = 'Select a relation to see it traced on the diagram.';
+      }
+    }
+
+    function setPinned(btn) {
+      pinned = btn;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === pinned)));
+      paint(pinned);
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => setPinned(pinned === btn ? null : btn));
+      btn.addEventListener('mouseenter', () => { if (!pinned) paint(btn); });
+      btn.addEventListener('mouseleave', () => { if (!pinned) paint(null); });
+      btn.addEventListener('focus', () => { if (!pinned) paint(btn); });
+      btn.addEventListener('blur', () => { if (!pinned) paint(null); });
+    });
+
+    renderMathInElement(document.querySelector('.thesis'));
+
+    document.querySelectorAll('[data-tex]').forEach(el => {
+      katex.render(el.dataset.tex, el, { throwOnError: false });
+    });
+  });
+</script>
+</body>
+</html>
