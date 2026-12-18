@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Vector Machines — The Big Picture | Support Vector Machines</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  .thesis {
+    max-width: 68ch;
+    font-size: 1.1rem;
+    color: var(--pico-muted-color);
+  }
+
+  .map-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    padding: 1rem;
+    margin-top: 2rem;
+  }
+
+  .map-canvas {
+    position: relative;
+    width: 1150px;
+    height: 700px;
+  }
+
+  .map-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-edge {
+    stroke: var(--pico-muted-color);
+    stroke-width: 1.5;
+    fill: none;
+    opacity: 0.55;
+  }
+
+  .map-label {
+    position: absolute;
+    font-size: 0.8rem;
+    color: var(--pico-muted-color);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .node-box {
+    position: absolute;
+    box-sizing: border-box;
+    border: 1.5px solid var(--hue-blue);
+    border-radius: 10px;
+    background: var(--blue-rest);
+    padding: 0.6rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .node-box.is-dual {
+    border-color: var(--hue-teal);
+    background: var(--teal-rest);
+  }
+
+  .node-box h2 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--pico-color);
+  }
+
+  .node-box .node-formula {
+    font-size: 0.82rem;
+    color: var(--pico-color);
+  }
+
+  .node-box .node-note {
+    font-size: 0.76rem;
+    color: var(--pico-muted-color);
+  }
+
+  .scroll-hint {
+    display: none;
+    font-size: 0.85rem;
+    color: var(--pico-muted-color);
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 1150px) {
+    .scroll-hint { display: block; }
+  }
+
+  table.kkt-table {
+    font-size: 0.92rem;
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  table.kkt-table th, table.kkt-table td {
+    text-align: center;
+    border: 2px solid var(--pico-color);
+    padding: 0.5rem 0.65rem;
+  }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../index.html">Course Notes</a> &rsaquo; <a href="index.html">Supervised Learning</a> &rsaquo; Support Vector Machines &rsaquo; The Big Picture</p>
+  <h1>Support vector machines, the big picture</h1>
+  <p class="thesis">
+    Five boxes, one picture: hard margin and soft margin are the same idea with slack added (or
+    removed, as <span class="katex-inline" data-tex="C \to \infty"></span>), soft margin's
+    constraints collapse into the hinge loss as an unconstrained regularized-risk problem, and
+    both margin problems have a dual form reached the same way &mdash; Lagrange multipliers.
+  </p>
+
+  <div class="map-scroll">
+    <div class="map-canvas">
+      <svg class="map-lines" viewBox="0 0 1150 700" preserveAspectRatio="none" role="img" aria-label="Concept map connecting primal hard margin, primal soft margin, soft ERM, dual hard margin, and dual soft margin SVM formulations">
+        <line class="map-edge" x1="300" y1="115" x2="440" y2="115"></line>
+        <line class="map-edge" x1="730" y1="115" x2="870" y2="115"></line>
+        <line class="map-edge" x1="170" y1="200" x2="170" y2="420"></line>
+        <line class="map-edge" x1="585" y1="200" x2="585" y2="420"></line>
+        <line class="map-edge" x1="340" y1="550" x2="440" y2="550"></line>
+      </svg>
+
+      <div class="map-label" style="left:300px; top:70px; width:140px;">
+        <span data-tex="C \to \infty"></span><br>introduce slack &#8644;
+      </div>
+
+      <div class="map-label" style="left:730px; top:62px; width:140px;">
+        <span data-tex="\xi^{(i)}=\max(0,1-y^{(i)}f(x^{(i)}))"></span><br><span data-tex="\lambda = 1/C"></span>
+      </div>
+
+      <div class="map-label" style="left:30px; top:290px; width:280px;">dualization &mdash; Lagrange multipliers</div>
+
+      <div class="map-label" style="left:445px; top:290px; width:280px;">dualization &mdash; Lagrange multipliers</div>
+
+      <div class="map-label" style="left:340px; top:560px; width:100px;" data-tex="+\ 0\leq\alpha_i\leq C"></div>
+
+      <div class="node-box" style="left:40px; top:30px; width:260px; height:170px;">
+        <h2>Primal Hard Margin</h2>
+        <span class="node-formula" data-tex="\operatorname*{argmin}_{\theta,\theta_0}\ \lVert\theta\rVert^2"></span>
+        <span class="node-formula" data-tex="\text{s.t. } y^{(i)}f(x^{(i)}) \geq 1\ \ \forall i"></span>
+        <span class="node-note" data-tex="\text{SV} \Rightarrow \text{lies on the margin hyperplane}"></span>
+      </div>
+
+      <div class="node-box" style="left:440px; top:30px; width:290px; height:170px;">
+        <h2>Primal Soft Margin</h2>
+        <span class="node-formula" data-tex="\operatorname*{argmin}_{\theta,\theta_0}\ \lVert\theta\rVert^2 + C\sum_i \xi^{(i)}"></span>
+        <span class="node-formula" data-tex="\text{s.t. } y^{(i)}f(x^{(i)}) \geq 1-\xi^{(i)},\ \ \xi^{(i)}\geq 0"></span>
+      </div>
+
+      <div class="node-box" style="left:870px; top:30px; width:240px; height:170px;">
+        <h2>Soft ERM</h2>
+        <span class="node-formula" data-tex="\operatorname*{argmin}_{\theta,\theta_0}\ \lVert\theta\rVert^2 + C\sum_i L_{\text{hinge}}\big(y^{(i)},f(x^{(i)})\big)"></span>
+        <span class="node-note">regularized empirical risk &mdash; no constraints left</span>
+      </div>
+
+      <div class="node-box is-dual" style="left:40px; top:420px; width:300px; height:260px;">
+        <h2>Dual Hard Margin</h2>
+        <span class="node-formula" data-tex="\operatorname*{argmax}_{\alpha\in\mathbb{R}^n} \sum_i\alpha_i - \tfrac12\sum_{i,j}\alpha_i\alpha_j y^{(i)}y^{(j)}\langle x^{(i)},x^{(j)}\rangle"></span>
+        <span class="node-formula" data-tex="\text{s.t. } \sum_i\alpha_i y^{(i)}=0,\ \ \alpha_i\geq 0\ \ \forall i"></span>
+        <span class="node-formula" data-tex="\hat\theta = \sum_i \hat\alpha_i y^{(i)} x^{(i)}"></span>
+        <span class="node-note" data-tex="\hat\alpha_i>0 \Rightarrow \text{SV}, \ \ \hat\alpha_i=0 \Rightarrow \text{non-SV}"></span>
+      </div>
+
+      <div class="node-box is-dual" style="left:440px; top:420px; width:300px; height:260px;">
+        <h2>Dual Soft Margin</h2>
+        <span class="node-formula">same objective as Dual Hard Margin, but:</span>
+        <span class="node-formula" data-tex="\text{s.t. } \sum_i\alpha_i y^{(i)}=0,\ \ 0\leq\alpha_i\leq C\ \ \forall i"></span>
+        <span class="node-note">three-way split by &alpha; &mdash; see the table below</span>
+      </div>
+    </div>
+  </div>
+  <p class="scroll-hint">&larr; Scroll to see the whole map &rarr;</p>
+
+  <p class="summary-caption" style="margin-top: 1.5rem;">
+    In the dual, a Lagrange multiplier <span class="katex-inline" data-tex="\alpha_i > 0"></span>
+    marks an <em>active</em> constraint &mdash; that's exactly what makes a point a support vector.
+    Hard margin has no violations, so every SV sits exactly on the margin. Soft margin's box
+    constraint <span class="katex-inline" data-tex="0\leq\alpha_i\leq C"></span> splits points into
+    three groups instead of two:
+  </p>
+
+  <table class="kkt-table">
+    <thead>
+      <tr><th>&alpha;<sub>i</sub></th><th>status</th><th>slack &xi;<sup>(i)</sup></th><th>margin y&middot;f(x)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>= 0</td><td>non-SV</td><td>= 0</td><td>&ge; 1</td></tr>
+      <tr><td>0 &lt; &alpha;<sub>i</sub> &lt; C</td><td>SV, on margin</td><td>= 0</td><td>= 1</td></tr>
+      <tr><td>= C</td><td>SV, violator</td><td>&ge; 0</td><td>&le; 1</td></tr>
+    </tbody>
+  </table>
+
+  <p class="summary-caption" style="margin-top: 1.5rem;">
+    One thing that trips people up: sitting exactly on the margin
+    (<span class="katex-inline" data-tex="y f(x) = 1"></span>) doesn't by itself make a point a
+    support vector &mdash; plenty of points can sit there with
+    <span class="katex-inline" data-tex="\alpha_i = 0"></span>. Being a SV is about the multiplier,
+    not just geometric position. For the slack variable itself as hinge loss, with a worked
+    example, see <a href="svm.html">the slack-variables note</a>.
+  </p>
+
+  <footer class="page-footer">
+    <a href="svm.html">&larr; Support Vector Machines (slack variables)</a> &middot;
+    <a href="index.html">Supervised Learning</a> &middot; <a href="../index.html">All courses</a>
+  </footer>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-tex]').forEach(el => {
+      katex.render(el.dataset.tex, el, { throwOnError: false });
+    });
+  });
+</script>
+</body>
+</html>
