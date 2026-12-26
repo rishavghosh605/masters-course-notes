@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Seating Plan | Course Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1226; border-radius: var(--pico-border-radius); margin: 1.5rem 0 0.75rem; }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--pico-muted-color); }
+main p { max-width: 68ch; }
+section { margin: 2.5rem 0 0; }
+.chapters { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; }
+.chapters li { list-style: none; margin: 0; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid transparent; border-radius: var(--pico-border-radius); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; font-family: var(--font-sans); font-size: 0.95rem; }
+.chapters button:hover { background: var(--blue-rest); }
+.chapters button:focus-visible { outline: 2px solid var(--hue-blue); outline-offset: 2px; }
+.chapters button[aria-current=true] { background: var(--blue-active); border-color: var(--hue-blue); }
+.chapters time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--pico-muted-color); }
+.chapters small { display: block; color: var(--pico-muted-color); }
+details summary { line-height: 1.45; padding: 0.35rem 0; }
+details summary small { display: block; color: var(--pico-muted-color); font-family: var(--font-sans); }
+section ol:not(.chapters) p { margin: 0.15rem 0 0; }
+section ol:not(.chapters) small { color: var(--pico-muted-color); font-family: var(--font-sans); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../../index.html">Course Notes</a> &rsaquo; <a href="../index.html">Geometry of Embeddings</a> &rsaquo; The Seating Plan</p>
+  <h1>The Seating Plan</h1>
+  <p class="lead">Percy and Ines get married tomorrow. Three hundred guests, and nobody knows who should sit where. Mira has one night, a machine that draws maps from the company that words keep, and seven questions on napkins.</p>
+
+  <video id="film" controls playsinline preload="metadata" poster="the-seating-plan.jpg" src="the-seating-plan.mp4"><track kind="subtitles" srclang="en" label="English" src="the-seating-plan.vtt"></video>
+  <p><a href="the-seating-plan.mp4" download>Download the film</a> (mp4, 17:54 min, 54 MB) or the <a href="the-seating-plan.vtt" download>subtitles</a>. Meeting 1.</p>
+
+  <section>
+    <h2>The questions of Meeting 1, answered</h2><ol><li><div><small>Guiding question 1</small><b>What does skip-gram with negative sampling push up, and what goes wrong without negatives?</b><p>It pushes up the inner product of word and context vectors for pairs that really occur, and pushes it down for random pairs. With real pairs only, one long vector for all words is already a perfect solution: every pair looks real, and the map says nothing.</p><p>Careful: This is an argument about the objective. It does not explain why the full training gives good vectors. The authors say they do not know.</p></div></li><li><div><small>Guiding question 2</small><b>What is strange in Mimno and Thompson, and which manipulation comes closest to a cause?</b><p>All word vectors point in roughly the same direction, and the context vectors point almost the opposite way. The evidence: large positive inner products with the average vector for 400 words from four frequency groups, and almost only negative word-context products. GloVe shows neither. The closest to a cause is the dial: only the number of negative samples changes, from 1 to 15, with ten starts each, and the average inner product rises from about 0.08 to 2.37.</p><p>Careful: The comparison with GloVe alone is weaker, because the two methods differ in many ways. The dial was turned for one method and one collection of texts, and never to zero.</p></div></li><li><div><small>Guiding question 3</small><b>How is the offset scored, and which simple rival would be better than guessing?</b><p>All vectors get length one. y = x(years) − x(year) + x(law). The answer is the word with the greatest cosine to y, and only an exact hit counts. A better rival: stay at “law” and name its nearest neighbour, or use a step from another relation. Only what the right step adds to that belongs to the step.</p><p>Careful: These two rivals are the film’s proposal. In the pages we read, the only stated baseline is guessing.</p></div></li><li><div><small>Guiding question 4</small><b>Which claims are about one training objective, and which about embeddings in general?</b><p>The cone, the opposite contexts and their dependence on the number of negatives were shown for skip-gram with negative sampling. The step is wider: recurrent network, HLBL and, less well, LSA solve grammar questions with it. Collobert and Weston’s vectors hardly do (5.0%).</p><p>Careful: HLBL and Collobert and Weston were trained on 37 million words, the network on 320 million. In these pages, nobody tests the step on skip-gram, or the cone on the recurrent network.</p></div></li><li><div><small>Discussion focus</small><b>Cosine or Euclidean distance?</b><p>For vectors of length one, distance² = 2 − 2 cos, so both give the same order. They can disagree only while lengths differ.</p><p>Careful: Geometry, not a result of the three papers. None of them compares the two.</p></div></li><li><div><small>Discussion focus</small><b>What do vector norms encode, and what not?</b><p>Length counts during training, because the inner product uses it. Cutting all vectors to length one throws it away. When Mimno and Thompson do this, the order of the frequency groups changes, so length and frequency are connected.</p><p>Careful: That last step is the film’s reading. None of the papers says that a long vector means an important or a clear word.</p></div></li><li><div><small>Discussion focus</small><b>Why is the parallelogram only approximate?</b><p>The step is only roughly the same for each pair. The landing point usually has no word, so the nearest one is taken. And the drawing is flat, while the space has hundreds of directions.</p><p>Careful: Even the best vectors miss about six of ten grammar questions.</p></div></li></ol>
+  </section>
+
+  <section>
+    <h2>Chapters</h2>
+    <ol class="chapters">
+    <li><button type="button" data-t="0"><time>0:00</time><span>A small island near Sicily</span></button></li>
+    <li><button type="button" data-t="47"><time>0:47</time><span>Seven questions on napkins</span></button></li>
+    <li><button type="button" data-t="81"><time>1:21</time><span>Company<small>words, contexts, and two arrows</small></span></button></li>
+    <li><button type="button" data-t="136"><time>2:16</time><span>One number<small>the inner product</small></span></button></li>
+    <li><button type="button" data-t="151"><time>2:31</time><span>What the training pushes up<small>napkin 1, guiding question 1</small></span></button></li>
+    <li><button type="button" data-t="184"><time>3:04</time><span>Everybody on one chair<small>what goes wrong without negatives</small></span></button></li>
+    <li><button type="button" data-t="218"><time>3:38</time><span>Strangers<small>negative sampling</small></span></button></li>
+    <li><button type="button" data-t="253"><time>4:13</time><span>An argument, not an experiment<small>Goldberg and Levy</small></span></button></li>
+    <li><button type="button" data-t="289"><time>4:49</time><span>One step, from any chair<small>the vector offset, Mikolov et al., Section 5</small></span></button></li>
+    <li><button type="button" data-t="334"><time>5:34</time><span>How the score is kept<small>napkin 2, guiding question 3</small></span></button></li>
+    <li><button type="button" data-t="366"><time>6:06</time><span>Forty percent<small>Section 6, Tables 2 and 4</small></span></button></li>
+    <li><button type="button" data-t="416"><time>6:56</time><span>Compared with what?<small>a better rival than guessing</small></span></button></li>
+    <li><button type="button" data-t="476"><time>7:56</time><span>The pretty parallelogram<small>napkin 3, discussion focus</small></span></button></li>
+    <li><button type="button" data-t="504"><time>8:24</time><span>Is there a knob for plural?<small>link to Locatello et al.</small></span></button></li>
+    <li><button type="button" data-t="557"><time>9:17</time><span>From the bell tower</span></button></li>
+    <li><button type="button" data-t="580"><time>9:40</time><span>The narrow cone<small>napkin 4, guiding question 2</small></span></button></li>
+    <li><button type="button" data-t="611"><time>10:11</time><span>How they showed it<small>Mimno and Thompson</small></span></button></li>
+    <li><button type="button" data-t="651"><time>10:51</time><span>One single dial<small>the closest to a cause</small></span></button></li>
+    <li><button type="button" data-t="700"><time>11:40</time><span>How strangers do that<small>and what it does not show</small></span></button></li>
+    <li><button type="button" data-t="754"><time>12:34</time><span>Two stations, two causes<small>links to Liang et al. and CLIP</small></span></button></li>
+    <li><button type="button" data-t="789"><time>13:09</time><span>Angle or tape measure?<small>napkin 5, discussion focus</small></span></button></li>
+    <li><button type="button" data-t="836"><time>13:56</time><span>What is in the length?<small>napkin 6, discussion focus</small></span></button></li>
+    <li><button type="button" data-t="902"><time>15:02</time><span>One recipe, or all?<small>napkin 7, guiding question 4</small></span></button></li>
+    <li><button type="button" data-t="990"><time>16:30</time><span>Four sentences<small>nearby claims</small></span></button></li>
+    <li><button type="button" data-t="1023"><time>17:03</time><span>Before the sun comes up</span></button></li>
+    <li><button type="button" data-t="1044"><time>17:24</time><span>At noon</span></button></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Each result, taken apart</h2><div class="scroll"><table><thead><tr><th>Result</th><th>Changed</th><th>Kept the same</th><th>Measured</th><th>Compared with</th><th>Shows</th><th>Does not show</th></tr></thead><tbody><tr><td>The step solves grammar questions (Mikolov et al.)</td><td>How the vectors were made: LSA or recurrent network</td><td>Text and questions</td><td>Percent of exact answers: at best 16.5 against 39.6</td><td>LSA, and guessing</td><td>The step works far better than luck</td><td>How much of the success is due to the step itself</td></tr><tr><td>The step ranks pairs by relation</td><td>The vectors</td><td>69 relations</td><td>Rank correlation 0.275</td><td>Best earlier system 0.230, LSA 0.149</td><td>The vectors carry some meaning relations</td><td>That every relation is one clean direction</td></tr><tr><td>Narrow cone (Mimno and Thompson)</td><td>The method: skip-gram or GloVe</td><td>50 numbers, window 5, about 70,000 words</td><td>Inner product with the average vector</td><td>GloVe</td><td>The cone is there in one method, not in the other</td><td>Which difference between the methods makes it</td></tr><tr><td>Negatives shape the cone</td><td>Number of negative samples, 1 to 15</td><td>Method, text, the rest. Ten random starts each</td><td>Average inner product: about 0.08 to 2.37</td><td>The same method with fewer negatives</td><td>More negatives, stronger cone</td><td>That nothing else can make a cone</td></tr><tr><td>One chair for all (Goldberg and Levy)</td><td>An argument, not an experiment</td><td>Assumes: only real pairs</td><td></td><td></td><td>A perfect score can be empty</td><td>Why the full training gives good vectors</td></tr></tbody></table></div>
+<h2>Details that did not fit in the film</h2><details><summary>Subsampling changes the window</summary><p>Goldberg and Levy point out that very frequent words are removed before the pairs are made. So the window really reaches further, and similarity becomes more topical.</p></details><details><summary>The numbers can be flipped to be mostly positive</summary><p>Mimno and Thompson flip the sign of each dimension with a negative average. After that, most entries are positive. Deleting the rest costs little: SimLex 0.283 to 0.276, MEN 0.556 to 0.542.</p></details><details><summary>The balance after the start</summary><p>For “the”, the mean positive weight settles at 0.581 and the negative one at −0.182. With five negatives, this is roughly one to five.</p></details><details><summary>GloVe returns an average</summary><p>In GloVe, word and context vectors are nearly noisy copies of each other. So their mean is often used. In skip-gram they point almost opposite ways.</p></details><details><summary>A different objective</summary><p>Negative sampling does not model p(context given word). It asks if a pair came from the text. Mimno and Thompson recall that it corresponds to factorising a table of shifted pointwise mutual information.</p></details><details><summary>A gap in the description</summary><p>In Sections 5 and 6, Mikolov et al. do not say if the three question words may be given as answers. This matters for the rival who stands still.</p></details>
+  </section>
+
+  <section>
+    <h2>Say it back without the film</h2><p>Answer out loud first, then open the card.</p><div><details><summary><small>Mechanism</small>Why does every word get two vectors?</summary><p>A word is hardly ever its own context. With a single vector, its inner product with itself would have to be low, and that is impossible for a long vector.</p></details><details><summary><small>Argument</small>What does the one-chair example rule out, and what not?</summary><p>It rules out trusting the score on real pairs alone. It does not show why negative sampling gives useful vectors.</p></details><details><summary><small>Key distinction</small>A step that works, or a separate place for plural?</summary><p>The step may be a constant mix of plural, frequency and topic. Then it works as well. A working offset is not yet a separate factor.</p></details><details><summary><small>Compared with what</small>Why is guessing a weak rival for the 39.6%?</summary><p>With 82,000 words, guessing is almost zero. “Laws” may already be the nearest neighbour of “law”. Then no step is needed.</p></details><details><summary><small>Cause</small>Why is GloVe against skip-gram weaker than the dial?</summary><p>The two methods differ in many ways at once. The dial changes only the number of negative samples.</p></details><details><summary><small>Mechanism</small>How do the negatives make the cone?</summary><p>At the start, all inner products are near zero, so every pair has the same weight and the negatives count S times more. They push words and contexts apart. Later the forces balance.</p></details><details><summary><small>Measure</small>When do cosine and Euclidean distance disagree?</summary><p>Only if lengths differ. After normalisation they give the same order.</p></details><details><summary><small>Measure</small>Why can a high cosine mean little?</summary><p>In a narrow cone, even unrelated words point in similar directions. Compare with the score of random pairs first.</p></details><details><summary><small>Conclusion</small>What comes from the data and what from the learner?</summary><p>Who keeps company with whom comes from the text. Where the whole crowd sits came from the training.</p></details></div>
+  </section>
+
+  <section>
+    <h2>What is real</h2><p>The yellow cards quote or summarise the papers. Goldberg and Levy (2014), <a href="https://arxiv.org/abs/1402.3722">word2vec Explained</a>. Mikolov, Yih and Zweig (2013), <a href="https://aclanthology.org/N13-1090/">Linguistic Regularities in Continuous Space Word Representations</a>, only Sections 5 and 6. Mimno and Thompson (2017), <a href="https://aclanthology.org/D17-1308/">The strange geometry of skip-gram with negative sampling</a>. All numbers on the bars and the values on the dial curve come from the papers; the curve was read from their Figure 6, so it is approximate. The dot plots, the frequency bars and the bars for the four word groups are sketches. The three dancers, the reading of length and frequency, and the remark about strangers in a cone are the film’s own. The remark about two machines uses Locatello et al. (2019), a theorem about other models. The island, the wedding and all people are invented.</p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="../index.html">&larr; Geometry of Embeddings</a>
+  </footer>
+</main>
+<script>
+const film = document.getElementById('film'), jumps = [...document.querySelectorAll('.chapters button')];
+jumps.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); film.scrollIntoView({ block: 'start' }); }));
+film.addEventListener('timeupdate', () => { let k = 0; jumps.forEach((b, i) => { if (film.currentTime >= +b.dataset.t - 0.05) k = i; }); jumps.forEach((b, i) => b.setAttribute('aria-current', i === k && film.currentTime > 0)); });
+</script>
+</body>
+</html>

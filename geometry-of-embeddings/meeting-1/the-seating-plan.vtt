@@ -1,0 +1,817 @@
+WEBVTT
+
+00:00:02.050 --> 00:00:06.588
+June. A small island near Sicily. And the strangest job I ever took.
+
+00:00:11.838 --> 00:00:14.077
+Percy: Three hundred guests, tomorrow at noon.
+
+00:00:14.077 --> 00:00:16.661
+Percy: And nobody knows who should sit next to whom.
+
+00:00:17.561 --> 00:00:22.120
+That is Percy, from the lost property office. And Ines, from the lighthouse.
+
+00:00:22.120 --> 00:00:25.780
+They met on the ice in January. Now they are getting married.
+
+00:00:26.680 --> 00:00:29.481
+Ines: You're good with networks. Make us a seating plan.
+
+00:00:30.381 --> 00:00:32.733
+So I brought a machine that draws a map,
+
+00:00:32.733 --> 00:00:37.024
+just from the company that things keep. But before it touches the guests,
+
+00:00:37.024 --> 00:00:40.257
+I test it on words. With words, I can check the result.
+
+00:00:41.157 --> 00:00:45.528
+That night, all the chairs were empty. And on every chair, I put one word.
+
+00:00:47.178 --> 00:00:50.750
+Professor Prior: And what will your map tell you? What does geometry encode?
+
+00:00:51.650 --> 00:00:53.757
+I'll say what I think before we start.
+
+00:00:53.757 --> 00:00:57.860
+The map shows who keeps company with whom. And it shows how we trained it.
+
+00:00:58.760 --> 00:00:59.955
+What I do not claim:
+
+00:00:59.955 --> 00:01:03.657
+that every direction on the map is an idea inside the machine.
+
+00:01:04.657 --> 00:01:08.160
+The others had questions, too. They wrote them on napkins,
+
+00:01:08.160 --> 00:01:10.516
+and hung them on a line. Seven napkins.
+
+00:01:10.516 --> 00:01:13.235
+I promised to answer them all before sunrise.
+
+00:01:14.135 --> 00:01:17.022
+Professor Prior: Three papers. And when you see a yellow card,
+
+00:01:17.022 --> 00:01:20.165
+Professor Prior: the words in quotation marks are the paper's own.
+
+00:01:22.265 --> 00:01:26.088
+First, how does the machine learn? It reads. And around every word,
+
+00:01:26.088 --> 00:01:28.999
+it looks at the words nearby. They are the context.
+
+00:01:29.899 --> 00:01:34.251
+Tea, with hot. Tea, with cup. Tea, with milk. Each one is a pair: a word,
+
+00:01:34.251 --> 00:01:38.484
+and a context. All the pairs from the whole text together are called D.
+
+00:01:39.484 --> 00:01:41.723
+Now look at coffee. Hot. Cup. Milk.
+
+00:01:41.723 --> 00:01:46.585
+Tea and coffee may never stand side by side. But they keep the same company.
+
+00:01:47.485 --> 00:01:51.390
+And the hope is: words with the same company end up close together.
+
+00:01:52.290 --> 00:01:56.344
+How far around a word do I look? That is my choice, not the text's.
+
+00:01:56.344 --> 00:01:59.673
+Look further, and close starts to mean: the same topic.
+
+00:02:00.673 --> 00:02:04.517
+Every word gets two arrows. One for itself, the word vector.
+
+00:02:04.517 --> 00:02:08.489
+And one for when it is company for others, the context vector.
+
+00:02:08.489 --> 00:02:13.230
+Because a word is hardly ever its own company. Remember that second arrow.
+
+00:02:13.230 --> 00:02:14.640
+It comes back tonight.
+
+00:02:16.290 --> 00:02:18.311
+Ines: And how does it know that two arrows fit?
+
+00:02:19.111 --> 00:02:23.690
+With one number, the inner product. Two arrows that point the same way:
+
+00:02:23.690 --> 00:02:27.366
+a big plus. At a right angle: zero. Opposite ways: minus.
+
+00:02:27.366 --> 00:02:29.494
+And longer arrows make it bigger.
+
+00:02:31.144 --> 00:02:35.497
+Jonas: First napkin. That one's mine. What does the training push up?
+
+00:02:36.397 --> 00:02:40.616
+The inner product of every pair that really occurred. Tea and hot: up.
+
+00:02:40.616 --> 00:02:41.761
+Coffee and cup: up.
+
+00:02:42.661 --> 00:02:47.321
+The original skip-gram model asks: given tea, how likely is each context?
+
+00:02:47.321 --> 00:02:52.108
+So for every pair, it has to go through the whole dictionary. That is slow.
+
+00:02:53.008 --> 00:02:57.686
+Negative sampling asks an easier question. Here is one pair. Is it real,
+
+00:02:57.686 --> 00:03:01.519
+or not? And the paper insists: that is not only a shortcut.
+
+00:03:01.519 --> 00:03:03.338
+It is a different objective.
+
+00:03:04.888 --> 00:03:08.627
+Jonas: Then I've already won. Everybody sits on one chair.
+
+00:03:09.427 --> 00:03:13.140
+That was Jonas. He once sold me a bet that nobody could win.
+
+00:03:13.940 --> 00:03:18.569
+Jonas: One arrow for all the words, nice and long. Then every pair fits.
+
+00:03:18.569 --> 00:03:22.912
+Jonas: For every real pair, the machine says: real. A perfect score!
+
+00:03:23.812 --> 00:03:27.652
+And he is right. The score is perfect, and the map is worthless.
+
+00:03:27.652 --> 00:03:32.392
+Tea sits on the same chair as thunder. The paper calls this a trivial solution.
+
+00:03:32.392 --> 00:03:36.411
+That is what goes wrong when the machine only ever sees real pairs.
+
+00:03:38.061 --> 00:03:42.663
+So we invite strangers. For each real pair, we draw a few random words. Tea,
+
+00:03:42.663 --> 00:03:45.993
+with gravel. Tea, with parliament. And for these pairs,
+
+00:03:45.993 --> 00:03:47.991
+the inner product is pushed down.
+
+00:03:48.891 --> 00:03:53.737
+Now one chair for everybody is a terrible plan. Real pairs pull together.
+
+00:03:53.737 --> 00:03:57.388
+Random pairs push apart. And in between, a map appears.
+
+00:03:58.288 --> 00:04:02.719
+Common words are drawn more often than rare ones. With a small correction,
+
+00:04:02.719 --> 00:04:05.175
+so that rare words get a few extra turns.
+
+00:04:06.075 --> 00:04:10.531
+And there is an assumption in here. A random pair simply counts as wrong.
+
+00:04:10.531 --> 00:04:11.935
+Now and then, it isn't.
+
+00:04:13.585 --> 00:04:16.013
+Professor Prior: So now we know why the map is good?
+
+00:04:16.813 --> 00:04:20.429
+No. Look at what kind of thing this is. It is an argument,
+
+00:04:20.429 --> 00:04:24.917
+and not an experiment. It assumes that the machine only sees real pairs.
+
+00:04:24.917 --> 00:04:28.283
+It establishes that a perfect score can then be empty.
+
+00:04:29.183 --> 00:04:32.011
+So it rules out that you can trust the score alone.
+
+00:04:32.011 --> 00:04:35.671
+It does not tell us why the full training gives good word vectors.
+
+00:04:36.571 --> 00:04:38.508
+Professor Prior: And what do the authors say?
+
+00:04:39.308 --> 00:04:43.721
+They ask it themselves, in their last section. And they answer: good question.
+
+00:04:43.721 --> 00:04:44.909
+We don't really know.
+
+00:04:45.909 --> 00:04:47.674
+First napkin, answered.
+
+00:04:50.174 --> 00:04:54.911
+Past midnight, Leo sat down at the piano. And people danced between the words.
+
+00:04:55.711 --> 00:04:58.889
+Leo: A dance is just a step. One to the left, two forward.
+
+00:04:58.889 --> 00:05:00.868
+Leo: And you can do it from any chair.
+
+00:05:01.668 --> 00:05:06.544
+That is the idea of the second paper. Mikolov, Yih and Zweig, twenty thirteen.
+
+00:05:06.544 --> 00:05:11.482
+Stand on apple. Take one certain step, and you are at apples. Now stand on car.
+
+00:05:11.482 --> 00:05:16.170
+The same step. Cars. And one word can be the start of many different steps.
+
+00:05:17.070 --> 00:05:19.180
+They call the step a vector offset.
+
+00:05:19.180 --> 00:05:22.194
+And they say openly that this is what they assume:
+
+00:05:22.194 --> 00:05:25.389
+all pairs with the same relation share the same step.
+
+00:05:26.289 --> 00:05:29.451
+Ines: In my lighthouse, every message was a direction, too.
+
+00:05:30.151 --> 00:05:33.140
+This is one of the places where that idea comes from.
+
+00:05:34.790 --> 00:05:37.393
+Leni: Second napkin! How do you keep the score?
+
+00:05:38.193 --> 00:05:42.820
+Year is to years, as law is to what? First, make all arrows the same length.
+
+00:05:42.820 --> 00:05:46.472
+Take years, minus year. That is the step. Now add it to law.
+
+00:05:47.472 --> 00:05:52.031
+You land somewhere in the hall. Usually, no word is sitting exactly there.
+
+00:05:52.031 --> 00:05:56.159
+So you look for the word whose arrow points most in that direction.
+
+00:05:56.159 --> 00:05:58.562
+That is the greatest cosine similarity.
+
+00:05:59.462 --> 00:06:03.423
+If it is laws, you get a point. If it is lawyer, you get nothing.
+
+00:06:03.423 --> 00:06:05.130
+Almost right does not count.
+
+00:06:06.780 --> 00:06:10.489
+Now the result. What was changed? The method that made the arrows.
+
+00:06:10.489 --> 00:06:14.311
+What stayed the same? The text, and the questions. What was counted?
+
+00:06:14.311 --> 00:06:14.929
+Exact hits.
+
+00:06:15.929 --> 00:06:20.159
+An older method, called LSA: at best, sixteen and a half percent.
+
+00:06:20.159 --> 00:06:23.867
+The arrows from a recurrent neural network: almost forty.
+
+00:06:24.767 --> 00:06:26.867
+Leni: Forty? That's not even half!
+
+00:06:27.567 --> 00:06:31.009
+But you have to find one word among eighty-two thousand.
+
+00:06:31.009 --> 00:06:33.837
+The paper gives one comparison, in a footnote:
+
+00:06:33.837 --> 00:06:36.541
+guessing gets a small fraction of a percent.
+
+00:06:37.441 --> 00:06:39.552
+There is a second test, for meaning.
+
+00:06:39.552 --> 00:06:42.542
+How well does a pair of words fit a relation? Here,
+
+00:06:42.542 --> 00:06:44.595
+the step is used to rank the pairs,
+
+00:06:44.595 --> 00:06:49.109
+and the ranking is compared with the right one. A perfect match would be one.
+
+00:06:49.109 --> 00:06:51.806
+The network reaches zero point two seven five.
+
+00:06:51.806 --> 00:06:54.621
+The best system before had zero point two three.
+
+00:06:56.271 --> 00:06:59.859
+Leni: I own a love machine. I know this trick. Compared with what?
+
+00:07:00.659 --> 00:07:03.542
+With luck. And luck is the wrong rival. Your turn:
+
+00:07:03.542 --> 00:07:05.329
+what would you compare it with?
+
+00:07:11.729 --> 00:07:15.191
+Think about law and laws. They keep nearly the same company.
+
+00:07:15.191 --> 00:07:19.287
+So perhaps laws is already the nearest chair. Then you can stand still,
+
+00:07:19.287 --> 00:07:19.749
+and win.
+
+00:07:20.649 --> 00:07:24.272
+So I would send three dancers. The first takes the right step.
+
+00:07:24.272 --> 00:07:27.604
+The second stands still, and names the nearest neighbour.
+
+00:07:27.604 --> 00:07:31.169
+The third takes a wrong step, borrowed from another relation.
+
+00:07:32.169 --> 00:07:35.216
+If only the first one wins, the step did the work.
+
+00:07:35.216 --> 00:07:40.030
+If the second one wins just as often, the step added nothing. Then I was wrong.
+
+00:07:40.030 --> 00:07:41.736
+That is a test I could lose.
+
+00:07:42.736 --> 00:07:47.498
+But this is my plan. In the pages we read, nobody reports these two rivals.
+
+00:07:47.498 --> 00:07:51.562
+So the result shows that the method works, far better than luck.
+
+00:07:51.562 --> 00:07:54.483
+It does not show how much of that is the step.
+
+00:07:56.233 --> 00:08:00.565
+Ines: Third napkin. In the books, it's such a pretty picture. Four words,
+
+00:08:00.565 --> 00:08:02.246
+Ines: one perfect parallelogram.
+
+00:08:03.046 --> 00:08:07.844
+It is a sketch, for three reasons. The step is only roughly the same each time.
+
+00:08:07.844 --> 00:08:12.216
+The place where you land is usually empty, so you take the nearest word.
+
+00:08:12.216 --> 00:08:16.528
+And the picture is flat, but the real space has hundreds of directions.
+
+00:08:16.528 --> 00:08:18.411
+Something always gets squeezed.
+
+00:08:19.411 --> 00:08:23.094
+And even with the best arrows, six landings out of ten are wrong.
+
+00:08:24.744 --> 00:08:27.772
+Jonas: But when it works, it's always the same step.
+
+00:08:27.772 --> 00:08:31.070
+Jonas: So there is a knob for plural inside the machine.
+
+00:08:31.870 --> 00:08:35.052
+Careful. Those are two different things. A step that works.
+
+00:08:35.052 --> 00:08:36.778
+And a separate place for plural.
+
+00:08:37.678 --> 00:08:41.443
+The step could be pure plural. Or it could be a mix: some plural,
+
+00:08:41.443 --> 00:08:44.861
+some of how common the word is, some of the texts it likes.
+
+00:08:44.861 --> 00:08:48.395
+If the mix is always the same, then the same step works, too.
+
+00:08:49.395 --> 00:08:53.510
+Jonas: Two machines. One honest, one mixed. And the same fish.
+
+00:08:54.310 --> 00:08:57.023
+I bought you coffee for a year because of that.
+
+00:08:57.023 --> 00:09:01.064
+The text alone fits both stories. To decide, you need something extra.
+
+00:09:01.064 --> 00:09:03.604
+What would you use? I leave that one to you.
+
+00:09:04.504 --> 00:09:06.146
+Jonas: So there is no knob.
+
+00:09:06.846 --> 00:09:11.233
+That doesn't follow, either. We cannot tell is not the same as it is not so.
+
+00:09:11.233 --> 00:09:14.985
+And that theorem was about other models. So I borrow the warning,
+
+00:09:14.985 --> 00:09:16.024
+and not the proof.
+
+00:09:18.524 --> 00:09:21.562
+At three in the morning, the cat went up the bell tower.
+
+00:09:21.562 --> 00:09:23.081
+So I went up the bell tower.
+
+00:09:23.881 --> 00:09:26.697
+From there, I saw the whole plan for the first time.
+
+00:09:27.597 --> 00:09:32.254
+I had expected words all over the square. Food over here. Weather over there.
+
+00:09:32.254 --> 00:09:36.246
+A corner for every topic. But they were all sitting in one corner.
+
+00:09:36.246 --> 00:09:38.241
+The rest of the square was empty.
+
+00:09:39.991 --> 00:09:43.379
+Percy: Fourth napkin. What's so strange about that? And who did it?
+
+00:09:44.179 --> 00:09:47.583
+The third paper, Mimno and Thompson, twenty seventeen.
+
+00:09:47.583 --> 00:09:51.617
+People assumed that meaning decides where a word goes. But here,
+
+00:09:51.617 --> 00:09:55.210
+all the word vectors point in roughly the same direction.
+
+00:09:55.210 --> 00:09:56.912
+They call it a narrow cone.
+
+00:09:57.812 --> 00:10:01.878
+And the second arrows, the context vectors? They are at the other end.
+
+00:10:01.878 --> 00:10:03.911
+They point almost the opposite way.
+
+00:10:04.711 --> 00:10:07.113
+Percy: Two platforms! Like in my station!
+
+00:10:07.813 --> 00:10:09.960
+It looks like it. Hold that thought.
+
+00:10:11.510 --> 00:10:15.929
+How did they show it? They took four hundred words, from very common to rare.
+
+00:10:15.929 --> 00:10:17.536
+They made one average arrow.
+
+00:10:17.536 --> 00:10:21.438
+And they measured the inner product of every word with that average.
+
+00:10:21.438 --> 00:10:23.848
+It is large and positive, for all of them.
+
+00:10:24.848 --> 00:10:29.245
+Compared with what? With GloVe, another method for word vectors. There,
+
+00:10:29.245 --> 00:10:31.412
+it depends on how common a word is.
+
+00:10:31.412 --> 00:10:35.375
+Some groups even point away from the average. So no single cone.
+
+00:10:36.275 --> 00:10:40.892
+And between words and contexts, almost every inner product is negative.
+
+00:10:40.892 --> 00:10:42.193
+In GloVe, they vary.
+
+00:10:43.093 --> 00:10:47.688
+By the way, there is a popular kind of picture for such maps, called t-SNE.
+
+00:10:47.688 --> 00:10:50.260
+It looks lovely. And it hides all of this.
+
+00:10:51.911 --> 00:10:57.510
+Otis: I guard things for a living. So let me solve this. GloVe has no strangers,
+
+00:10:57.510 --> 00:11:02.126
+Otis: and no cone. This one has strangers, and a cone. Case closed.
+
+00:11:02.926 --> 00:11:05.651
+Otis, that only shows that they go together.
+
+00:11:05.651 --> 00:11:08.377
+The two methods differ in many ways at once.
+
+00:11:09.277 --> 00:11:13.982
+So they turned one single dial. The number of strangers for each real pair,
+
+00:11:13.982 --> 00:11:18.875
+from one up to fifteen. Everything else stayed as it was. And for each number,
+
+00:11:18.875 --> 00:11:20.380
+ten fresh random starts.
+
+00:11:21.380 --> 00:11:25.429
+With one stranger, there is almost no cone. With every stranger more,
+
+00:11:25.429 --> 00:11:29.712
+the words lean further together. And the ten starts give the same result.
+
+00:11:30.612 --> 00:11:34.981
+They tried other dials, too. A wider window makes the groups differ more,
+
+00:11:34.981 --> 00:11:38.932
+but the pattern stays. More numbers in each arrow: a small effect.
+
+00:11:40.482 --> 00:11:42.588
+Otis: And how do strangers do that?
+
+00:11:43.288 --> 00:11:47.705
+At the start, the machine knows nothing, so every pair counts the same.
+
+00:11:47.705 --> 00:11:52.308
+With five strangers, that makes five pushes apart for every pull together.
+
+00:11:52.308 --> 00:11:56.413
+So first, words and contexts fly to two ends of the square. Later,
+
+00:11:56.413 --> 00:11:57.844
+the two forces balance.
+
+00:11:58.944 --> 00:12:03.812
+This is the closest we get to a cause: one thing changed, everything else kept.
+
+00:12:03.812 --> 00:12:08.002
+And here is where it stops. One method, and one collection of texts.
+
+00:12:08.002 --> 00:12:10.837
+They never took the strangers away completely.
+
+00:12:11.737 --> 00:12:14.395
+So it shows that the strangers shape the cone.
+
+00:12:14.395 --> 00:12:16.648
+It does not show that nothing else can.
+
+00:12:17.648 --> 00:12:21.671
+And does the cone hurt? On two tests of word similarity, hardly.
+
+00:12:21.671 --> 00:12:24.752
+They deleted every negative number in the arrows,
+
+00:12:24.752 --> 00:12:30.032
+and one score only went from zero point two eight three to zero point two seven six.
+
+00:12:30.032 --> 00:12:32.798
+Why it does no harm, the authors leave open.
+
+00:12:34.548 --> 00:12:38.031
+Percy: In my station, the two platforms were there before any training.
+
+00:12:38.831 --> 00:12:42.724
+Yes. There, a new network already points everything one way. Here,
+
+00:12:42.724 --> 00:12:46.144
+the strangers do it. The same shape, two different causes.
+
+00:12:46.144 --> 00:12:50.332
+So when you see a cone, don't ask first what it means. Ask who made it.
+
+00:12:51.332 --> 00:12:54.255
+Percy: And my matching game, with the photos and the notes?
+
+00:12:54.955 --> 00:12:59.924
+The same family. Real pairs up, wrong pairs down. Only the wrong pairs differ.
+
+00:12:59.924 --> 00:13:03.556
+This machine draws strangers, and judges each pair alone.
+
+00:13:03.556 --> 00:13:07.761
+Yours compares every photo with all the notes in the same handful.
+
+00:13:09.511 --> 00:13:13.394
+Ines: Fifth napkin. How do I measure if two words are close? With the angle,
+
+00:13:13.394 --> 00:13:14.670
+Ines: or with a tape measure?
+
+00:13:15.470 --> 00:13:19.799
+The angle, that is cosine. The tape measure, that is Euclidean distance.
+
+00:13:19.799 --> 00:13:24.068
+Take the arrow for tea. Next to it, a long arrow in the same direction.
+
+00:13:24.068 --> 00:13:28.036
+And a short one, a little to the side. Which one is closer to tea?
+
+00:13:32.436 --> 00:13:36.912
+The angle says: the long one. It points exactly the same way. The tape says:
+
+00:13:36.912 --> 00:13:38.855
+the short one. Its tip is nearer.
+
+00:13:39.855 --> 00:13:42.234
+Now cut all the arrows to the same length.
+
+00:13:42.234 --> 00:13:45.237
+And the two can never disagree about the order again.
+
+00:13:45.237 --> 00:13:47.220
+You can compute one from the other.
+
+00:13:48.220 --> 00:13:52.562
+So the choice only matters while lengths differ. This comes from geometry.
+
+00:13:52.562 --> 00:13:55.026
+None of our three papers compares the two.
+
+00:13:56.676 --> 00:13:59.240
+Leni: Sixth napkin. Then what is in the length?
+
+00:14:00.040 --> 00:14:04.548
+During training, length counts, because the inner product uses it. Afterwards,
+
+00:14:04.548 --> 00:14:06.976
+many people cut every arrow to length one.
+
+00:14:06.976 --> 00:14:09.230
+And whatever was in the length is gone.
+
+00:14:10.130 --> 00:14:13.007
+But what was in it? Mimno and Thompson had a worry.
+
+00:14:13.007 --> 00:14:16.391
+Perhaps common and rare words simply have different lengths,
+
+00:14:16.391 --> 00:14:20.171
+and that makes their pattern. So they cut all arrows to length one,
+
+00:14:20.171 --> 00:14:22.992
+and looked again. The order of the groups changed.
+
+00:14:22.992 --> 00:14:26.715
+So length and frequency are tangled. That last step is my reading.
+
+00:14:27.715 --> 00:14:31.586
+What none of them says is that a long arrow means an important word.
+
+00:14:31.586 --> 00:14:34.148
+Or a clear one. We don't know that from here.
+
+00:14:35.148 --> 00:14:37.499
+Leni: And the angle? Can I trust that one?
+
+00:14:38.199 --> 00:14:41.213
+In a cone, everybody points roughly the same way.
+
+00:14:41.213 --> 00:14:45.888
+So even two strangers can have a high cosine. Before you celebrate a number,
+
+00:14:45.888 --> 00:14:47.426
+ask what strangers score.
+
+00:14:48.126 --> 00:14:49.883
+Leni: That is my line!
+
+00:14:50.683 --> 00:14:53.956
+Ines: And my ghosts. A whale that sounds a little like a storm.
+
+00:14:54.656 --> 00:14:58.681
+Exactly. A positive number can come from the way the arrows are packed.
+
+00:14:58.681 --> 00:15:00.608
+It is not always a shared meaning.
+
+00:15:02.358 --> 00:15:07.252
+Professor Prior: The last napkin is mine. Which of all this is true for word vectors in general?
+
+00:15:07.252 --> 00:15:09.669
+Professor Prior: And which only for one way of training?
+
+00:15:10.569 --> 00:15:14.953
+We have two recipes. Mikolov's arrows come from a recurrent network,
+
+00:15:14.953 --> 00:15:19.401
+a language model. Mimno's come from skip-gram with negative sampling.
+
+00:15:19.401 --> 00:15:24.042
+Your turn. The cone, and the step: which one belongs to one recipe only?
+
+00:15:29.442 --> 00:15:31.441
+The cone. The opposite contexts.
+
+00:15:31.441 --> 00:15:34.377
+And how both depend on the number of strangers.
+
+00:15:34.377 --> 00:15:37.938
+That belongs to negative sampling. GloVe doesn't have it.
+
+00:15:38.938 --> 00:15:42.656
+The step is wider. The recurrent network does it best. LSA,
+
+00:15:42.656 --> 00:15:47.067
+trained on the same text, does it less well. And another method, HLBL,
+
+00:15:47.067 --> 00:15:51.793
+does it about as well as a recurrent network of similar size. And one more,
+
+00:15:51.793 --> 00:15:54.755
+by Collobert and Weston, hardly does it at all.
+
+00:15:54.755 --> 00:15:58.346
+So several recipes can learn the step, but not every one.
+
+00:15:59.346 --> 00:16:03.645
+But those last two had read much less text. Thirty-seven million words,
+
+00:16:03.645 --> 00:16:08.247
+and not three hundred and twenty. So this is no fair ranking of the methods.
+
+00:16:09.247 --> 00:16:13.020
+And in the pages we read, two things were not tested. The step,
+
+00:16:13.020 --> 00:16:16.194
+in skip-gram arrows. And the cone, in recurrent ones.
+
+00:16:17.194 --> 00:16:20.006
+Professor Prior: So is it the data, or is it the learner?
+
+00:16:20.806 --> 00:16:22.791
+Your question from Montreal. Both.
+
+00:16:22.791 --> 00:16:25.594
+Who keeps company with whom comes from the text.
+
+00:16:25.594 --> 00:16:28.513
+Where the whole crowd sits came from the training.
+
+00:16:30.263 --> 00:16:35.283
+Otis: Seven napkins, all answered. Now give me your sentences. I'll guard them.
+
+00:16:36.083 --> 00:16:40.245
+One. Words that keep the same company tend to get similar arrows.
+
+00:16:40.245 --> 00:16:43.959
+That is the aim. And similarity tests support it, in part.
+
+00:16:44.859 --> 00:16:49.897
+Two. One fixed step solves many grammar questions. Measured: up to four in ten.
+
+00:16:50.797 --> 00:16:53.942
+Three. The step does that work, and not just nearness.
+
+00:16:53.942 --> 00:16:55.748
+Not shown in the pages we read.
+
+00:16:56.648 --> 00:17:00.791
+Four. The machine has a separate place for plural. From the text alone,
+
+00:17:00.791 --> 00:17:01.725
+nobody can tell.
+
+00:17:03.475 --> 00:17:07.118
+Professor Prior: So, before the sun comes up. What does geometry encode?
+
+00:17:07.918 --> 00:17:11.846
+Who keeps company with whom. And how we trained it. Both are in the map,
+
+00:17:11.846 --> 00:17:14.137
+and you cannot read one without the other.
+
+00:17:15.037 --> 00:17:18.900
+That is all I would sign. It does not mean that the map is useless.
+
+00:17:18.900 --> 00:17:22.591
+And it does not mean that the machine understands a single word.
+
+00:17:25.391 --> 00:17:29.709
+At noon, three hundred guests sat down, exactly as my plan said.
+
+00:17:30.509 --> 00:17:32.814
+Percy: Why is everybody in one corner?
+
+00:17:33.614 --> 00:17:36.177
+And why do they all look in the same direction?
+
+00:17:37.077 --> 00:17:38.634
+Ines: Because that's where I'm standing.
+
+00:17:39.834 --> 00:17:42.641
+Jonas: May I? One to the left. Two forward.
+
+00:17:43.441 --> 00:17:44.661
+From any chair.
