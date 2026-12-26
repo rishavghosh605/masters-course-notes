@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Into the Noise | Course Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1226; border-radius: var(--pico-border-radius); margin: 1.5rem 0 0.75rem; }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--pico-muted-color); }
+main p { max-width: 68ch; }
+section { margin: 2.5rem 0 0; }
+.chapters { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; }
+.chapters li { list-style: none; margin: 0; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid transparent; border-radius: var(--pico-border-radius); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; font-family: var(--font-sans); font-size: 0.95rem; }
+.chapters button:hover { background: var(--blue-rest); }
+.chapters button:focus-visible { outline: 2px solid var(--hue-blue); outline-offset: 2px; }
+.chapters button[aria-current=true] { background: var(--blue-active); border-color: var(--hue-blue); }
+.chapters time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--pico-muted-color); }
+.chapters small { display: block; color: var(--pico-muted-color); }
+details summary { line-height: 1.45; padding: 0.35rem 0; }
+details summary small { display: block; color: var(--pico-muted-color); font-family: var(--font-sans); }
+section ol:not(.chapters) p { margin: 0.15rem 0 0; }
+section ol:not(.chapters) small { color: var(--pico-muted-color); font-family: var(--font-sans); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../index.html">Course Notes</a> &rsaquo; <a href="index.html">Egocentric World Models</a> &rsaquo; Into the Noise</p>
+  <h1>Into the Noise</h1>
+  <p class="lead">The night before an interview, Noor falls into a screen of noise and lands in a town built on a single curve. She is a clean sample. Epsilon scatters her, and she has to find her way home with D, an old picture restorer who can only ever answer with an average.</p>
+
+  <video id="film" controls playsinline preload="metadata" poster="into-the-noise.jpg" src="into-the-noise.mp4"><track kind="subtitles" srclang="en" label="English" src="into-the-noise.vtt"></video>
+  <p><a href="into-the-noise.mp4" download>Download the film</a> (mp4, 21:17 min, 66 MB) or the <a href="into-the-noise.vtt" download>subtitles</a>. Part 2: Diffusion models.</p>
+
+  <section>
+    <h2>Chapters</h2>
+    <ol class="chapters">
+    <li><button type="button" data-t="0"><time>0:00</time><span>The night before</span></button></li>
+    <li><button type="button" data-t="42.86"><time>0:42</time><span>The town on the curve<small>Forward process</small></span></button></li>
+    <li><button type="button" data-t="199.54"><time>3:19</time><span>The restorer<small>Training objective</small></span></button></li>
+    <li><button type="button" data-t="346.14"><time>5:46</time><span>The average of everywhere<small>What the denoiser learns</small></span></button></li>
+    <li><button type="button" data-t="489.48"><time>8:09</time><span>The way down<small>Sampling</small></span></button></li>
+    <li><button type="button" data-t="640.74"><time>10:40</time><span>Two voices<small>Guidance</small></span></button></li>
+    <li><button type="button" data-t="799.58"><time>13:19</time><span>The judges<small>Measuring samples</small></span></button></li>
+    <li><button type="button" data-t="859.38"><time>14:19</time><span>Inside D<small>Architectures and latents</small></span></button></li>
+    <li><button type="button" data-t="995.46"><time>16:35</time><span>Straight roads<small>Flow matching</small></span></button></li>
+    <li><button type="button" data-t="1076.28"><time>17:56</time><span>The smallest change<small>Fine-tuning</small></span></button></li>
+    <li><button type="button" data-t="1119.22"><time>18:39</time><span>Things that don’t crash<small>Find the bug</small></span></button></li>
+    <li><button type="button" data-t="1169.86"><time>19:29</time><span>Home<small>Interview kit</small></span></button></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Say it back without the film</h2><p>Answer out loud first, then open the card.</p><div><details><summary><small>Forward process</small>Why can you jump straight to step t?</summary><p>A sum of independent Gaussians is still a Gaussian. So x<sub>t</sub> = √ᾱ<sub>t</sub> · x<sub>0</sub> + √(1 − ᾱ<sub>t</sub>) · ε, where ᾱ<sub>t</sub> is the fraction of signal variance that is left and ε is standard Gaussian noise.</p></details><details><summary><small>Training objective</small>What is the training objective, in plain words?</summary><p>Take a clean sample, pick a noise level, add the noise, and ask the network for the original. The squared error is the loss. Use a different noise level for every sample in the batch.</p></details><details><summary><small>What it learns</small>Why does even a perfect denoiser look blurry at high noise?</summary><p>A squared error asks for the average of every clean sample that could have become this noisy one. That average, the posterior mean, is blurry when many samples are possible.</p></details><details><summary><small>Score</small>How does that average show the way home?</summary><p>The arrow from the noisy sample to the average, divided by σ², is the score: the direction towards denser data. This is Tweedie’s formula.</p></details><details><summary><small>Sampling</small>What is the difference between DDPM and DDIM sampling?</summary><p>DDPM adds a little fresh noise at every step except the last. DDIM uses the predicted noise instead, so the same starting noise always gives the same result, and it needs far fewer steps.</p></details><details><summary><small>Guidance</small>What does w do in classifier-free guidance?</summary><p>The guided prediction is D₀ + w · (D₁ − D₀), with D₁ told the condition and D₀ not. At w = 0 the condition is ignored, at w = 1 it is plain conditional sampling, and above 1 it extrapolates. Too much pushes samples off the data.</p></details><details><summary><small>Generalisation</small>Why does a real model not just copy its training set?</summary><p>A perfect fit to a finite training set would copy it. Real networks are imperfect in a structured way, for example because each output pixel depends mostly on a nearby patch, so they recombine pieces.</p></details><details><summary><small>Bugs</small>Why are diffusion bugs hard to notice?</summary><p>They rarely crash. A wrong sign, a reversed noise schedule or a mixed-up target still runs and only makes the samples worse. Test each piece against a number you already know.</p></details></div>
+  </section>
+
+  <section>
+    <h2>What is real</h2><p>The formulas and methods come from published papers: <a href="https://arxiv.org/abs/2006.11239">DDPM</a>, <a href="https://arxiv.org/abs/2010.02502">DDIM</a>, <a href="https://arxiv.org/abs/2206.00364">EDM</a>, <a href="https://arxiv.org/abs/2207.12598">classifier-free guidance</a>, <a href="https://arxiv.org/abs/2406.02507">autoguidance</a>, <a href="https://arxiv.org/abs/2112.10752">latent diffusion</a>, <a href="https://arxiv.org/abs/2212.09748">DiT</a> and <a href="https://arxiv.org/abs/2106.09685">LoRA</a>. The town’s points and sampling paths come from a small toy model that was run for the film, so its numbers say nothing about large image models. The lab scenes are imagined, and Noor, D and Epsilon are invented.</p><p><small>The “explainer” or “artifact” that the film mentions is a separate set of notes and is not on this site.</small></p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="index.html">&larr; Egocentric World Models</a>
+  </footer>
+</main>
+<script>
+const film = document.getElementById('film'), jumps = [...document.querySelectorAll('.chapters button')];
+jumps.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); film.scrollIntoView({ block: 'start' }); }));
+film.addEventListener('timeupdate', () => { let k = 0; jumps.forEach((b, i) => { if (film.currentTime >= +b.dataset.t - 0.05) k = i; }); jumps.forEach((b, i) => b.setAttribute('aria-current', i === k && film.currentTime > 0)); });
+</script>
+</body>
+</html>

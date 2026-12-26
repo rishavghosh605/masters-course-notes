@@ -1,0 +1,805 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:03.033
+Ten at night, in a lab in Munich.
+
+00:00:03.033 --> 00:00:06.125
+And I am watching a model learn absolutely nothing.
+
+00:00:06.445 --> 00:00:12.515
+Four clips from somebody's glasses. Ten time steps in each. For every step,
+
+00:00:12.515 --> 00:00:18.066
+the model has to name the action. Reach. Lift. Carry. Place the mug.
+
+00:00:18.066 --> 00:00:20.582
+Ten actions to choose from.
+
+00:00:21.082 --> 00:00:22.577
+Mara: You told me it was training.
+
+00:00:22.777 --> 00:00:31.238
+It is training! Look at it go. Step zero, the loss is 2.299. Step twenty-nine...
+
+00:00:31.238 --> 00:00:32.503
+2.299.
+
+00:00:33.103 --> 00:00:34.491
+Mara: And what does the error say?
+
+00:00:34.741 --> 00:00:37.506
+That's the thing. There isn't one. It runs.
+
+00:00:38.006 --> 00:00:40.036
+Mara: That is the worst thing you could have said.
+
+00:00:40.435 --> 00:00:44.604
+Mara: Tomorrow at nine is the interview. They'll put some code in front of you.
+
+00:00:44.604 --> 00:00:47.677
+Mara: They'll say, it runs. Now find what's wrong with it.
+
+00:00:48.177 --> 00:00:52.628
+I have written a great deal of PyTorch. I'd just never actually met any of it.
+
+00:00:53.329 --> 00:00:54.628
+Mister Fine: Everything's fine.
+
+00:00:55.228 --> 00:00:56.101
+Who said that?
+
+00:00:56.601 --> 00:00:59.787
+So I did the only sensible thing. I climbed inside the tensor.
+
+00:01:04.388 --> 00:01:08.251
+It's a warehouse. Shelves and shelves of numbers, all the way back.
+
+00:01:08.570 --> 00:01:14.757
+This is my batch. Its shape is four, ten, sixty-four. Four clips. Ten time steps.
+
+00:01:14.757 --> 00:01:17.992
+And sixty-four features for every step.
+
+00:01:18.311 --> 00:01:25.923
+Shape is how the numbers are arranged. ndim is how many axes there are. Three.
+
+00:01:25.923 --> 00:01:31.743
+And numel is how many numbers there are altogether. 2,560.
+
+00:01:32.144 --> 00:01:34.364
+Traceback: HEY! YOU! STOP RIGHT THERE!
+
+00:01:34.515 --> 00:01:36.750
+It's an error! Run!
+
+00:01:37.450 --> 00:01:41.750
+I had always been taught to avoid errors. So I avoided him. Round a corner,
+
+00:01:41.750 --> 00:01:44.215
+and through the first door I could find.
+
+00:01:45.215 --> 00:01:48.445
+Minus One: Occupied! Oh. Sorry. I thought you were a reshape.
+
+00:01:48.695 --> 00:01:49.549
+Who are you?
+
+00:01:49.748 --> 00:01:53.834
+Minus One: Minus One. I'm a temp. I fill in wherever there's a gap.
+
+00:01:54.135 --> 00:01:55.448
+And what is this place?
+
+00:01:55.649 --> 00:02:00.671
+Minus One: Broadcasting! It's where shapes that don't match pretend that they do. Watch.
+
+00:02:00.671 --> 00:02:03.302
+Minus One: A column of three. And a row of four.
+
+00:02:03.623 --> 00:02:08.615
+Minus One: The column gets copied across. The row gets copied down. Then you add them,
+
+00:02:08.615 --> 00:02:14.033
+Minus One: cell by cell. Three by four. And here's the cheeky bit. Nothing was really copied.
+
+00:02:14.033 --> 00:02:16.286
+Minus One: The stretching is all pretend.
+
+00:02:16.686 --> 00:02:17.724
+So what's the rule?
+
+00:02:17.925 --> 00:02:23.086
+Minus One: Line the shapes up from the right. If one is shorter, pad it with ones, on the left.
+
+00:02:23.086 --> 00:02:27.793
+Minus One: Then check each column. Same size? Good. One of them is a one? It stretches.
+
+00:02:27.793 --> 00:02:29.098
+Minus One: Anything else...
+
+00:02:29.198 --> 00:02:35.082
+Traceback: RUNTIME ERROR! The size of tensor a, 3, must match the size of tensor b, 2!
+
+00:02:35.383 --> 00:02:36.171
+Minus One: He does that.
+
+00:02:36.671 --> 00:02:43.405
+Let me try. Eight, one, five, plus three, one. Pad the short one. One, three, one.
+
+00:02:43.405 --> 00:02:47.112
+Then column by column. Eight. Three. Five.
+
+00:02:47.413 --> 00:02:53.458
+Minus One: You're a natural! Now try this one. Your predictions are 256 by 1.
+
+00:02:53.458 --> 00:02:57.019
+Minus One: Your targets are just 256. Subtract.
+
+00:02:57.318 --> 00:03:00.278
+Easy. I get 256 differences.
+
+00:03:00.479 --> 00:03:01.873
+Minus One: Line them up from the right...
+
+00:03:02.774 --> 00:03:08.657
+Oh no. 256 by 256. Every prediction, against every target.
+
+00:03:08.657 --> 00:03:13.635
+That's 65,536 differences. And there's no error?
+
+00:03:14.135 --> 00:03:17.075
+Mister Fine: Of course not. Why would there be? It runs.
+
+00:03:17.475 --> 00:03:21.626
+Mister Fine: There was one little warning. I turned it off. People do worry so.
+
+00:03:22.126 --> 00:03:23.342
+What did that model learn?
+
+00:03:23.542 --> 00:03:27.638
+Minus One: The average of the targets. You show it anything at all, and it says the average.
+
+00:03:27.937 --> 00:03:32.830
+So I squeeze the last axis first. 256, against 256.
+
+00:03:33.129 --> 00:03:35.968
+Mister Fine: Suit yourself. Mister Fine. Customer satisfaction.
+
+00:03:35.968 --> 00:03:38.159
+Mister Fine: I look after all the code that works.
+
+00:03:39.259 --> 00:03:42.116
+Minus One: He's awful. Can I tell you about my problem?
+
+00:03:42.316 --> 00:03:43.228
+Is it a quick one?
+
+00:03:43.377 --> 00:03:50.591
+Minus One: It's three of them. In reshape, I'm a question mark. Reshape, minus one, sixty-four.
+
+00:03:50.591 --> 00:03:57.012
+Minus One: 2,560 numbers, divided by 64. So I'm a forty. I work out the missing size.
+
+00:03:57.331 --> 00:04:02.561
+Minus One: Then somebody writes dim equals minus one, and now I'm a direction! The last axis.
+
+00:04:02.561 --> 00:04:07.437
+Minus One: Sum along me, and the sixty-four features fold into one number. Four by ten.
+
+00:04:07.788 --> 00:04:11.926
+Minus One: And in square brackets, I'm a place! x, colon, minus one.
+
+00:04:11.926 --> 00:04:15.806
+Minus One: The last time step of every clip. Four by sixty-four.
+
+00:04:16.107 --> 00:04:20.598
+Minus One: A size, a direction, and a place. I don't know who I am!
+
+00:04:20.997 --> 00:04:25.305
+You're not broken. You just depend on the room. So before I read you,
+
+00:04:25.305 --> 00:04:29.271
+I ask one question. What kind of operation are you standing in?
+
+00:04:29.672 --> 00:04:35.138
+Minus One: Reshape, work out the size. Dim, the last axis. Brackets, the last position.
+
+00:04:35.138 --> 00:04:38.826
+Minus One: That's the nicest thing anyone's ever said to me.
+
+00:04:39.125 --> 00:04:41.048
+I just read you your own job description.
+
+00:04:41.197 --> 00:04:42.358
+Minus One: I'd never had one!
+
+00:04:43.459 --> 00:04:45.399
+Upstairs, somebody was typing.
+
+00:04:45.899 --> 00:04:48.706
+Autograd: Do speak clearly. I write everything down.
+
+00:04:48.956 --> 00:04:49.624
+Everything?
+
+00:04:49.774 --> 00:04:54.695
+Autograd: Everything that happens to a tensor that requires grad. I am Autograd.
+
+00:04:54.695 --> 00:04:59.425
+Autograd: I record each operation, going forward. And when you call backward,
+
+00:04:59.425 --> 00:05:01.725
+Autograd: I read the record in reverse.
+
+00:05:02.045 --> 00:05:10.190
+Autograd: For example. w is two. x is three. b is one. Two times three, plus one, is seven.
+
+00:05:10.190 --> 00:05:12.689
+Autograd: Squared, forty-nine.
+
+00:05:13.040 --> 00:05:17.563
+Autograd: Now, backwards. The square gives two times seven. Fourteen.
+
+00:05:17.563 --> 00:05:23.525
+Autograd: The plus passes it straight on. The multiplication hands back x, which is three.
+
+00:05:23.525 --> 00:05:26.473
+Autograd: And so, for w, fourteen times three.
+
+00:05:26.773 --> 00:05:27.713
+Forty-two.
+
+00:05:27.913 --> 00:05:29.048
+Autograd: It usually is.
+
+00:05:29.649 --> 00:05:32.716
+Minus One: What if you call backward every step, and never clear it?
+
+00:05:32.915 --> 00:05:39.126
+Autograd: Then I add. Gradients accumulate. Three. Six. Nine. I never forget, dear.
+
+00:05:39.126 --> 00:05:41.377
+Autograd: You have to ask me to.
+
+00:05:41.627 --> 00:05:45.029
+That's zero grad. Once per update, before backward.
+
+00:05:45.329 --> 00:05:49.657
+Autograd: And if you are only evaluating, say no grad, and I'll put my pen down.
+
+00:05:49.657 --> 00:05:52.973
+Autograd: To cut a single tensor out of the record, detach it.
+
+00:05:53.374 --> 00:05:58.764
+Mister Fine: Such lovely records. Do keep them all. Just append the loss to a list, every step.
+
+00:05:59.064 --> 00:06:04.377
+And every loss drags its whole graph along, until the memory runs out. No,
+
+00:06:04.377 --> 00:06:08.838
+thank you. Loss dot item. Keep the number, not the paperwork.
+
+00:06:09.338 --> 00:06:13.309
+My model's loss never moves. Did you record any gradients?
+
+00:06:13.559 --> 00:06:18.586
+Autograd: For some of the parameters, yes. Here they are. For the others, I was told not to.
+
+00:06:18.586 --> 00:06:23.048
+Autograd: What happens to them next is not my department. Ask the man on the door.
+
+00:06:24.149 --> 00:06:29.451
+The next floor was the model itself. An nn dot Module keeps a register.
+
+00:06:29.451 --> 00:06:32.237
+Every parameter signs in, by name.
+
+00:06:32.557 --> 00:06:36.927
+That's how the optimiser finds them, how dot to moves them to the GPU,
+
+00:06:36.927 --> 00:06:39.254
+and how the state dict saves them.
+
+00:06:39.553 --> 00:06:41.428
+Minus One: And who are those three, outside?
+
+00:06:41.629 --> 00:06:46.001
+Layers, in a plain Python list. Nobody signed them in. They'll compute.
+
+00:06:46.001 --> 00:06:47.795
+They'll just never learn.
+
+00:06:48.045 --> 00:06:49.735
+Mister Fine: But look how relaxed they are.
+
+00:06:50.035 --> 00:06:53.437
+nn dot ModuleList. In you come.
+
+00:06:54.036 --> 00:06:59.479
+First, a Transformer block. And inside it, attention. Every time step makes a query:
+
+00:06:59.479 --> 00:07:04.742
+what am I looking for? A key: what do I have? And a value: what will I hand over?
+
+00:07:05.062 --> 00:07:09.960
+Query times key, ten by ten scores. Divide by the square root of the width,
+
+00:07:09.960 --> 00:07:14.558
+so the scores don't blow up. Softmax, so that each row adds up to one.
+
+00:07:14.558 --> 00:07:16.170
+Then mix the values.
+
+00:07:16.471 --> 00:07:20.471
+Minus One: Softmax, dim equals minus one! That's me! I'm a direction!
+
+00:07:21.071 --> 00:07:23.747
+And at the end of the block, somebody very small.
+
+00:07:24.047 --> 00:07:29.218
+The head: Hello! I'm the head! I'm new. I'm a Linear, sixty-four to ten!
+
+00:07:29.418 --> 00:07:34.175
+Sixty-four features in, ten scores out, one for each action.
+
+00:07:34.175 --> 00:07:39.144
+Those raw scores are called logits. 640 weights, and 10 biases.
+
+00:07:39.394 --> 00:07:43.317
+The head: I don't know anything yet. But I can't wait to start! Any minute now!
+
+00:07:44.517 --> 00:07:49.961
+Then, the loading dock. A Dataset answers two questions. How many items are there?
+
+00:07:49.961 --> 00:07:54.915
+And what is item i? The DataLoader does the rest. It shuffles, it batches,
+
+00:07:54.915 --> 00:07:57.605
+and it sends workers to fetch things.
+
+00:07:57.925 --> 00:08:02.893
+But real clips have different lengths. Ten steps. Seven. Five. Three.
+
+00:08:02.893 --> 00:08:07.533
+And a batch has to be a rectangle. So the short ones get padded.
+
+00:08:07.783 --> 00:08:09.120
+Minus One: Padded with what?
+
+00:08:09.271 --> 00:08:13.897
+Boxes of air. And then I need a mask, to remember which boxes are air.
+
+00:08:13.897 --> 00:08:19.124
+Positions are a row. Lengths are a column. Is the position less than the length?
+
+00:08:19.423 --> 00:08:22.625
+Minus One: Row, and column! They stretch! Four by ten!
+
+00:08:22.875 --> 00:08:27.915
+True for a real step. False for padding. Twenty-five real ones, out of forty.
+
+00:08:28.415 --> 00:08:33.865
+Hang on. The label on the air says zero. But class zero is a real action.
+
+00:08:33.865 --> 00:08:39.110
+Class zero is reach. My model is being graded on fifteen boxes of air.
+
+00:08:39.410 --> 00:08:41.311
+Mister Fine: And it's doing so well on them.
+
+00:08:41.711 --> 00:08:45.785
+Cross-entropy will skip a label, but only if you tell it which one.
+
+00:08:45.785 --> 00:08:49.033
+Padding gets minus one hundred. That's ignore index.
+
+00:08:49.333 --> 00:08:52.535
+Minus One: Minus One Hundred? That's my uncle! What does he do here?
+
+00:08:52.686 --> 00:08:53.745
+He gets ignored.
+
+00:08:53.945 --> 00:08:55.368
+Minus One: Yeah. That's him.
+
+00:08:56.268 --> 00:09:00.424
+One more thing. I opened the same box twice, and got two different answers.
+
+00:09:00.725 --> 00:09:06.474
+x equals self dot data, i. That isn't a copy. It's a view. A new label,
+
+00:09:06.474 --> 00:09:11.633
+on the same shelf. And then, x minus-equals the mean. In place.
+
+00:09:11.633 --> 00:09:15.097
+That writes straight into the warehouse.
+
+00:09:15.398 --> 00:09:20.384
+So every time somebody looks at it, it gets normalised again.
+
+00:09:20.384 --> 00:09:26.250
+Write x equals x minus mean, and you get a new tensor. Or clone it first.
+
+00:09:27.250 --> 00:09:32.427
+And then I heard it, coming up through the floor. Five beats. Over and over.
+
+00:09:35.027 --> 00:09:39.679
+Forward. Loss. Zero grad. Backward. Step. The training loop.
+
+00:09:39.679 --> 00:09:44.331
+Every script you will ever read has those five at its heart.
+
+00:09:44.931 --> 00:09:46.293
+Adam W: Evening. Name?
+
+00:09:46.592 --> 00:09:51.570
+A and B. They're with me. They're LoRA. We freeze the big weight,
+
+00:09:51.570 --> 00:09:57.169
+and train a small update beside it. B starts at zero, so on the first day,
+
+00:09:57.169 --> 00:09:58.759
+nothing changes.
+
+00:09:59.059 --> 00:09:59.974
+Adam W: Not on the list.
+
+00:10:00.224 --> 00:10:02.184
+But they have gradients! Look!
+
+00:10:02.384 --> 00:10:05.623
+Adam W: I can see that. Lovely gradients. Still not on the list.
+
+00:10:06.023 --> 00:10:07.493
+When did you write that list?
+
+00:10:07.643 --> 00:10:08.605
+Adam W: When I was built.
+
+00:10:08.804 --> 00:10:10.451
+And when did these two arrive?
+
+00:10:10.652 --> 00:10:11.280
+Adam W: After.
+
+00:10:12.081 --> 00:10:17.028
+That's it. That's the first bug. The optimiser was built before LoRA was added.
+
+00:10:17.028 --> 00:10:19.962
+It only updates the parameters it was given.
+
+00:10:20.363 --> 00:10:22.268
+Adam W: I'm Adam, by the way. Double-u.
+
+00:10:22.518 --> 00:10:23.899
+Adam Double-u?
+
+00:10:24.049 --> 00:10:27.474
+Adam W: Weight decay. It's a family name. I keep two notes on everybody.
+
+00:10:27.474 --> 00:10:30.754
+Adam W: The average of their gradient, and the average of its square.
+
+00:10:30.754 --> 00:10:33.022
+Adam W: So everyone gets their own size of step.
+
+00:10:33.422 --> 00:10:36.431
+Adam W: Mind you, there's one who is on the list. Never moves, though.
+
+00:10:37.030 --> 00:10:40.355
+The head: H-hello. I'm the head. I'm very cold.
+
+00:10:40.754 --> 00:10:44.738
+They froze you! add LoRA switched off requires grad for everything,
+
+00:10:44.738 --> 00:10:46.352
+and it got you as well!
+
+00:10:46.753 --> 00:10:50.149
+So these two have gradients, and no place on the list.
+
+00:10:50.149 --> 00:10:54.436
+And you have a place on the list, and no gradient. Two different bugs,
+
+00:10:54.436 --> 00:10:55.605
+one flat line.
+
+00:10:56.105 --> 00:11:00.717
+When a parameter doesn't move, ask three questions. Does it require grad?
+
+00:11:00.717 --> 00:11:03.773
+Did it get a gradient? Is it in the optimiser?
+
+00:11:03.972 --> 00:11:07.486
+Adam W: Three yeses, and you move. I like it. I'll have it printed.
+
+00:11:07.986 --> 00:11:13.466
+Add LoRA first. Unfreeze the head. And build the optimiser last.
+
+00:11:14.167 --> 00:11:18.414
+The head: I'm moving. I'm moving! I'm learning things! That one's a mug!
+
+00:11:19.315 --> 00:11:25.969
+The loss came down. 2.3. 1.9. 1.6. I took the padding out as well.
+
+00:11:25.969 --> 00:11:31.255
+And after three hundred steps, it stopped, at 1.46.
+
+00:11:31.755 --> 00:11:38.225
+Mister Fine: 1.46. Down from 2.3. How marvellous. I would write that up tonight, and go to bed.
+
+00:11:38.826 --> 00:11:40.062
+It was very tempting.
+
+00:11:40.562 --> 00:11:44.409
+But 2.3 meant something. It's the log of ten.
+
+00:11:44.409 --> 00:11:49.071
+That is the cross-entropy of a model that knows nothing,
+
+00:11:49.071 --> 00:11:52.992
+guessing between ten classes. So what is 1.46?
+
+00:11:53.592 --> 00:11:57.934
+Cross-entropy wants logits. It does the softmax itself,
+
+00:11:57.934 --> 00:12:03.046
+and then takes minus the log of the probability of the true class.
+
+00:12:03.046 --> 00:12:05.847
+And I had already done a softmax.
+
+00:12:06.248 --> 00:12:10.474
+So the strongest thing my model could ever say was: one for the right answer,
+
+00:12:10.474 --> 00:12:13.041
+zero for the other nine. Softmax that again,
+
+00:12:13.041 --> 00:12:17.218
+and the right answer gets twenty-three percent. And minus the log of that...
+
+00:12:17.618 --> 00:12:18.936
+Minus One: 1.46!
+
+00:12:19.336 --> 00:12:22.706
+The model was already right, on every real step.
+
+00:12:22.706 --> 00:12:26.443
+And its loss could never go any lower. Nobody told me.
+
+00:12:26.744 --> 00:12:27.744
+Mister Fine: You never asked.
+
+00:12:28.344 --> 00:12:30.029
+Raw logits. Go.
+
+00:12:32.230 --> 00:12:36.082
+0.003. In thirty steps.
+
+00:12:36.383 --> 00:12:38.792
+The head: I know all of them! I know every mug!
+
+00:12:39.192 --> 00:12:43.577
+That's called overfitting one batch. If a model can't memorise four clips,
+
+00:12:43.577 --> 00:12:46.554
+the fault is in the wiring, and not in the data.
+
+00:12:47.754 --> 00:12:50.686
+I could have gone home then. I really should have gone home.
+
+00:12:51.086 --> 00:12:55.433
+But there was a second model. The one that predicts where the mug goes.
+
+00:12:55.433 --> 00:12:59.781
+I ran its evaluation. Average displacement error: nineteen centimetres.
+
+00:13:00.182 --> 00:13:03.221
+Mara: Nineteen centimetres? Then why is the mug in the sink?
+
+00:13:04.020 --> 00:13:07.216
+I looked. Every single frame was half a metre off.
+
+00:13:07.716 --> 00:13:11.157
+Mister Fine: And your code gave you a nicer number. You really should thank me.
+
+00:13:11.657 --> 00:13:15.363
+I know what you are. You're a silent bug. You never crash.
+
+00:13:15.763 --> 00:13:20.543
+Mister Fine: Crashing is so rude. I let people sleep. Right up until the day they publish.
+
+00:13:21.543 --> 00:13:24.807
+Then there's somebody I have to apologise to. TRACEBACK!
+
+00:13:25.307 --> 00:13:29.932
+Traceback: FINALLY! I have been chasing you ALL NIGHT! I have been trying to TELL you things!
+
+00:13:30.232 --> 00:13:31.408
+I'm sorry I ran.
+
+00:13:31.609 --> 00:13:35.888
+Traceback: EVERYBODY RUNS! And do you know what's on my last line? THE ANSWER!
+
+00:13:36.288 --> 00:13:40.408
+So I read you from the bottom. First, what went wrong. Then upwards,
+
+00:13:40.408 --> 00:13:42.385
+to the last line that's mine.
+
+00:13:42.785 --> 00:13:44.527
+Traceback: That's all I ever wanted.
+
+00:13:45.126 --> 00:13:53.433
+Traceback: Then READ THIS! mat1 and mat2 shapes cannot be multiplied! 256 by 10, and 64 by 10!
+
+00:13:53.683 --> 00:13:57.185
+The two in the middle have to match. Ten, against sixty-four.
+
+00:13:57.185 --> 00:13:59.193
+Somebody transposed my features.
+
+00:13:59.443 --> 00:14:01.472
+Traceback: HE READ IT! HE ACTUALLY READ IT!
+
+00:14:01.972 --> 00:14:06.442
+Mister Fine: How touching. But he can't do a thing about me. I never raise anything.
+
+00:14:06.842 --> 00:14:13.313
+No. So we'll raise it for you. Assert, pred dot shape equals target dot shape.
+
+00:14:13.813 --> 00:14:18.572
+Traceback: ASSERTION ERROR! 256 by 1 is NOT 256!
+
+00:14:18.873 --> 00:14:19.643
+Mister Fine: Ow.
+
+00:14:20.143 --> 00:14:23.989
+And now, the metric. I don't read the code and hope.
+
+00:14:23.989 --> 00:14:28.684
+I build a case where I already know the answer. Half a metre off,
+
+00:14:28.684 --> 00:14:31.879
+on every real frame. So it has to say 0.5.
+
+00:14:32.278 --> 00:14:36.822
+One. Somebody squared the distance, and never took the root.
+
+00:14:36.822 --> 00:14:42.450
+Half a metre became a quarter. Two. It averaged over the padding. And three,
+
+00:14:42.450 --> 00:14:46.111
+the final error, reads err, colon, minus one...
+
+00:14:46.261 --> 00:14:51.089
+Minus One: Wait! That's me! In brackets, I'm a place! I'm the last stored frame.
+
+00:14:51.089 --> 00:14:54.964
+Minus One: But in a short clip, the last stored frame is PADDING!
+
+00:14:55.364 --> 00:14:57.325
+Minus One, you're brilliant.
+
+00:14:57.524 --> 00:14:58.668
+Minus One: I'm in the right room!
+
+00:14:59.269 --> 00:15:05.450
+Next! Attention. Change only the padding, and no real step may change. If one does,
+
+00:15:05.450 --> 00:15:10.876
+the mask is on the wrong axis. Hide the padded keys, before the softmax.
+
+00:15:11.076 --> 00:15:15.595
+Same model, evaluated twice, two different scores? Dropout is still on.
+
+00:15:15.595 --> 00:15:20.809
+Model dot eval changes the layers. No grad only stops the recording. You need both.
+
+00:15:20.809 --> 00:15:22.547
+And then back to train.
+
+00:15:22.746 --> 00:15:27.897
+Ten steps, and ten classes. Cross-entropy expects the classes on dim one,
+
+00:15:27.897 --> 00:15:33.306
+and I gave it time. The sizes matched, so it never complained. Flatten first.
+
+00:15:33.306 --> 00:15:34.594
+Forty by ten.
+
+00:15:34.793 --> 00:15:38.733
+Four small batches, instead of one big one? Zero grad once,
+
+00:15:38.733 --> 00:15:40.881
+and divide each loss by four.
+
+00:15:41.282 --> 00:15:43.711
+Mister Fine: But, it runs. It runs!
+
+00:15:44.111 --> 00:15:46.740
+So does a tap. That doesn't mean it's fixed.
+
+00:15:47.440 --> 00:15:49.299
+Mister Fine: I'll be in your next project, you know.
+
+00:15:49.600 --> 00:15:51.580
+I know. So will the tests.
+
+00:15:52.179 --> 00:15:56.013
+Adam W: Oi. If you're saving the model, save my notes as well. And the step.
+
+00:15:56.013 --> 00:15:59.284
+Adam W: Otherwise I come back tomorrow, and I don't know anybody.
+
+00:16:00.485 --> 00:16:05.407
+Nine in the morning. No sleep. A table, a chair, and a laptop.
+
+00:16:05.807 --> 00:16:09.244
+Mara: This is code from our repository. It runs. Find what's wrong with it.
+
+00:16:10.043 --> 00:16:11.946
+Mara? Are you the interviewer?
+
+00:16:12.144 --> 00:16:13.340
+Mara: It's a small lab.
+
+00:16:13.840 --> 00:16:18.241
+Before I read it. What goes in, and what should come out? With shapes, please.
+
+00:16:18.642 --> 00:16:23.325
+Then I'd write one small test, where I already know the answer. Run it.
+
+00:16:23.325 --> 00:16:27.949
+Follow the failure to a line. Fix one thing, and run everything again.
+
+00:16:27.949 --> 00:16:29.690
+And I'd keep the test.
+
+00:16:30.091 --> 00:16:31.847
+Mara: And what if the test passes?
+
+00:16:32.097 --> 00:16:35.246
+Then I'd check it wasn't too easy. If everything is zero,
+
+00:16:35.246 --> 00:16:37.461
+right and wrong look exactly the same.
+
+00:16:37.961 --> 00:16:39.581
+Mara: And if the loss doesn't move at all?
+
+00:16:39.831 --> 00:16:44.716
+Look at a batch, with its labels. Check the starting loss. Overfit one batch.
+
+00:16:44.716 --> 00:16:49.076
+Then the learning rate, the gradients, and the modes. In that order,
+
+00:16:49.076 --> 00:16:51.576
+because the cheap checks come first.
+
+00:16:52.076 --> 00:16:55.291
+Mara: You're the first person today who didn't start by changing the learning rate.
+
+00:16:55.990 --> 00:17:00.890
+Static: The loss went down, did it? Very nice. And how much better is it than me?
+
+00:17:01.291 --> 00:17:03.899
+A baseline. There's always a baseline.
+
+00:17:04.699 --> 00:17:07.418
+So when your code breaks tonight, don't run away.
+
+00:17:07.418 --> 00:17:11.060
+Somebody is trying to tell you something, and it's on the last line.
+
+00:17:11.461 --> 00:17:14.340
+And when it doesn't break? When it just, runs?
+
+00:17:14.340 --> 00:17:17.383
+Ask it a question you already know the answer to.
+
+00:17:18.982 --> 00:17:20.182
+Mister Fine: Everything's fine.
+
+00:17:20.432 --> 00:17:21.298
+Traceback: NO, IT ISN'T!

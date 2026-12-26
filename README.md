@@ -25,6 +25,20 @@ Animated films about the seminar papers, sorted by meeting. Every page has the f
 
 The films were made with AI (drawings, music and voices are generated) and are not official course material. For anything you want to cite, go to the paper.
 
+## Egocentric World Models
+
+Self-study, not an LMU course: animated films on predicting what happens next from first-person video, and the tools behind it. [All films](https://rishavghosh605.github.io/masters-course-notes/egocentric-world-models/index.html)
+
+| Topic | Film | Length |
+|---|---|---|
+| PyTorch | [It Runs](https://rishavghosh605.github.io/masters-course-notes/egocentric-world-models/it-runs.html) | 17:31 |
+| Diffusion models | [Into the Noise](https://rishavghosh605.github.io/masters-course-notes/egocentric-world-models/into-the-noise.html) | 21:17 |
+| Flow matching | [Don’t Trust the Straight Line](https://rishavghosh605.github.io/masters-course-notes/egocentric-world-models/dont-trust-the-straight-line.html) | 15:15 |
+| Gaussian splatting | [Held Out](https://rishavghosh605.github.io/masters-course-notes/egocentric-world-models/held-out.html) | 12:20 |
+| Egocentric world models | [Where Does the Mug Go?](https://rishavghosh605.github.io/masters-course-notes/egocentric-world-models/where-does-the-mug-go.html) | 15:23 |
+
+Characters, labs and dialogue in these films are invented.
+
 ## Supervised Learning
 
 - [Information Theory](https://rishavghosh605.github.io/masters-course-notes/supervised-learning/information-theory.html), and [the big picture](https://rishavghosh605.github.io/masters-course-notes/supervised-learning/information-theory-map.html)

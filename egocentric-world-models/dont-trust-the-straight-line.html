@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don’t Trust the Straight Line | Course Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1226; border-radius: var(--pico-border-radius); margin: 1.5rem 0 0.75rem; }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--pico-muted-color); }
+main p { max-width: 68ch; }
+section { margin: 2.5rem 0 0; }
+.chapters { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; }
+.chapters li { list-style: none; margin: 0; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid transparent; border-radius: var(--pico-border-radius); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; font-family: var(--font-sans); font-size: 0.95rem; }
+.chapters button:hover { background: var(--blue-rest); }
+.chapters button:focus-visible { outline: 2px solid var(--hue-blue); outline-offset: 2px; }
+.chapters button[aria-current=true] { background: var(--blue-active); border-color: var(--hue-blue); }
+.chapters time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--pico-muted-color); }
+.chapters small { display: block; color: var(--pico-muted-color); }
+details summary { line-height: 1.45; padding: 0.35rem 0; }
+details summary small { display: block; color: var(--pico-muted-color); font-family: var(--font-sans); }
+section ol:not(.chapters) p { margin: 0.15rem 0 0; }
+section ol:not(.chapters) small { color: var(--pico-muted-color); font-family: var(--font-sans); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../index.html">Course Notes</a> &rsaquo; <a href="index.html">Egocentric World Models</a> &rsaquo; Don’t Trust the Straight Line</p>
+  <h1>Don’t Trust the Straight Line</h1>
+  <p class="lead">A robot has to carry a cup past a stone pillar in 36 hours, and Elias’s network has just driven it straight into the middle. His missing boss leaves clues in Paris, London and the Black Forest. An unknown caller follows him all the way.</p>
+
+  <video id="film" controls playsinline preload="metadata" poster="dont-trust-the-straight-line.jpg" src="dont-trust-the-straight-line.mp4"><track kind="subtitles" srclang="en" label="English" src="dont-trust-the-straight-line.vtt"></video>
+  <p><a href="dont-trust-the-straight-line.mp4" download>Download the film</a> (mp4, 15:15 min, 42 MB) or the <a href="dont-trust-the-straight-line.vtt" download>subtitles</a>. Part 3: Flow matching.</p>
+
+  <section>
+    <h2>Chapters</h2>
+    <ol class="chapters">
+    <li><button type="button" data-t="0"><time>0:00</time><span>Straight through the middle<small>Munich</small></span></button></li>
+    <li><button type="button" data-t="90.32"><time>1:30</time><span>Which way to move<small>Paris</small></span></button></li>
+    <li><button type="button" data-t="242.34"><time>4:02</time><span>The wrong v<small>London</small></span></button></li>
+    <li><button type="button" data-t="366.32"><time>6:06</time><span>Where the lines cross<small>The Black Forest</small></span></button></li>
+    <li><button type="button" data-t="532.48"><time>8:52</time><span>Three ways to die<small>The night train</small></span></button></li>
+    <li><button type="button" data-t="634.66"><time>10:34</time><span>The pillar moves<small>Munich</small></span></button></li>
+    <li><button type="button" data-t="745.7"><time>12:25</time><span>One character<small>Munich</small></span></button></li>
+    <li><button type="button" data-t="808.66"><time>13:28</time><span>Nine o’clock<small>Munich</small></span></button></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Say it back without the film</h2><p>Answer out loud first, then open the card.</p><div><details><summary><small>Set-up</small>What are z, x, x<sub>t</sub> and the velocity in the film?</summary><p>z is Gaussian noise, x is a data sample, and x<sub>t</sub> = (1 − t) · z + t · x. So t = 0 is noise and t = 1 is data. The velocity along that line is x − z.</p></details><details><summary><small>Worked example</small>z = (2, 0), x = (0, 1), t = ½. Find x<sub>t</sub> and v, then get x back.</summary><p>x<sub>t</sub> = (1, 0.5) and v = (−2, 1). Then x = x<sub>t</sub> + (1 − t) · v = (0, 1), and z = x<sub>t</sub> − t · v = (2, 0).</p></details><details><summary><small>Two meanings of v</small>How does v-prediction in diffusion differ from the flow matching velocity?</summary><p>In variance-preserving diffusion the squared weights add up to one, so the path is an arc, and v = αε − σx keeps turning (the film writes z for the noise ε). In flow matching the weights themselves add up to one, so the path is a straight line with v = x − z.</p></details><details><summary><small>Key idea</small>The training lines are straight. Why do the generated paths bend?</summary><p>Many lines cross at the same point, and the network cannot tell which one it is on. With a squared loss it learns the average direction. As you move, that average changes.</p></details><details><summary><small>One step</small>Where do you land if you take one full step from pure noise?</summary><p>Near the mean of all the data, which need not look like any real sample. So take small steps and ask again: x + h · v, Euler’s method.</p></details><details><summary><small>Loss</small>The training loss stops well above zero. Is that a failure?</summary><p>Not by itself. Where lines cross, the targets disagree, so even a perfect network has a remaining loss. Look at samples. In the film three bugs all still let the loss go down.</p></details><details><summary><small>Guidance</small>How does EgoFlow avoid an obstacle without retraining?</summary><p>Before each step it writes what it does not want as a cost, such as being too close to an obstacle, and pushes the velocity down the gradient of that cost.</p></details><details><summary><small>Conventions</small>What do you check first when you use someone else’s flow matching code?</summary><p>Which end is noise. EgoFlow has data at time 0 and noise at time 1, so its target is noise minus data and its sampler subtracts the velocity.</p></details></div>
+  </section>
+
+  <section>
+    <h2>What is real</h2><p>The maths comes from the flow matching literature, for example Lipman et al. (2022), <a href="https://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling</a>. EgoFlow is a real paper, <a href="https://arxiv.org/abs/2604.01421">EgoFlow: Gradient-Guided Flow Matching for Egocentric 6DoF Object Motion Generation</a>, and the numbers given for it are the authors’ own. The pillar and the curve are toy experiments run for the film. The people and the labs are invented.</p><p><small>The “explainer” or “artifact” that the film mentions is a separate set of notes and is not on this site.</small></p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="index.html">&larr; Egocentric World Models</a>
+  </footer>
+</main>
+<script>
+const film = document.getElementById('film'), jumps = [...document.querySelectorAll('.chapters button')];
+jumps.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); film.scrollIntoView({ block: 'start' }); }));
+film.addEventListener('timeupdate', () => { let k = 0; jumps.forEach((b, i) => { if (film.currentTime >= +b.dataset.t - 0.05) k = i; }); jumps.forEach((b, i) => b.setAttribute('aria-current', i === k && film.currentTime > 0)); });
+</script>
+</body>
+</html>
