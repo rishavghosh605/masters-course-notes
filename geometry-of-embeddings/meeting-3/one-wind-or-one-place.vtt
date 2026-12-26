@@ -1,0 +1,1009 @@
+WEBVTT
+
+00:00:02.050 --> 00:00:06.522
+After the wedding, Percy and Ines went to Cappadocia. Three days later,
+
+00:00:06.522 --> 00:00:09.419
+I got a postcard. Come at once. Bring the cat.
+
+00:00:14.669 --> 00:00:18.611
+Leni: There you are! A hundred balloons, three hundred tickets, one poster.
+
+00:00:18.611 --> 00:00:20.496
+Leni: And the printer starts at sunset.
+
+00:00:21.296 --> 00:00:25.773
+That is Leni. She used to own a love machine. Now she sells balloon flights.
+
+00:00:25.773 --> 00:00:26.951
+And her poster says:
+
+00:00:27.651 --> 00:00:31.285
+Leni: All thinking machines are flying to one true map of the world!
+
+00:00:32.185 --> 00:00:33.998
+Otis: Stop. Not without my stamp.
+
+00:00:35.648 --> 00:00:39.643
+Otis guards things for a living. This summer, he guards the truth.
+
+00:00:39.643 --> 00:00:41.458
+Because of last year's poster.
+
+00:00:42.258 --> 00:00:44.200
+Otis: It promised a view of the sea.
+
+00:00:45.100 --> 00:00:47.200
+Leni: It was a very large puddle.
+
+00:00:48.300 --> 00:00:53.359
+Otis: I stamp a sentence if I know three things. Who says it? Compared with what?
+
+00:00:53.359 --> 00:00:55.113
+Otis: And what does it not show?
+
+00:00:56.013 --> 00:01:00.053
+Ines: No stamp, no balloon. And Percy and I have the first basket.
+
+00:01:00.853 --> 00:01:04.917
+So I took a little book. Every sentence that Otis stamps goes in there.
+
+00:01:04.917 --> 00:01:08.294
+Keep the stamps in your head, and you have the whole paper.
+
+00:01:10.044 --> 00:01:12.708
+Ines: She has that line from a real paper, by the way.
+
+00:01:13.508 --> 00:01:17.036
+Yes. By Huh, Cheung, Wang and Isola, twenty twenty-four.
+
+00:01:17.036 --> 00:01:21.321
+The title starts with the word: position. So they argue for an idea.
+
+00:01:21.321 --> 00:01:23.085
+They don't say it is proved.
+
+00:01:23.985 --> 00:01:27.941
+Networks that were trained in different ways, on different data,
+
+00:01:27.941 --> 00:01:31.403
+even on pictures or on words, are becoming alike inside.
+
+00:01:31.403 --> 00:01:35.483
+And what they are heading for is one statistical model of reality.
+
+00:01:36.383 --> 00:01:37.469
+Otis: Say it properly.
+
+00:01:38.169 --> 00:01:43.238
+Huh et al propose that different networks converge to a shared statistical model of reality.
+
+00:01:44.238 --> 00:01:47.784
+Otis: Who says it: yes. And you, Mira? What do you say?
+
+00:01:48.584 --> 00:01:51.968
+I argue that their evidence supports growing similarity,
+
+00:01:51.968 --> 00:01:54.022
+but not a shared model of reality,
+
+00:01:54.022 --> 00:01:57.104
+because shared training data could also explain it.
+
+00:01:58.004 --> 00:02:00.520
+I do not claim that the hypothesis is false.
+
+00:02:01.520 --> 00:02:04.293
+Leni: That's two stamps for you and one for me!
+
+00:02:06.193 --> 00:02:10.056
+Professor Prior: Into the cave, please. It is cooler. And Plato would like it.
+
+00:02:10.856 --> 00:02:14.583
+Professor Prior: You sit with your back to the light. Behind you, something moves.
+
+00:02:14.583 --> 00:02:16.360
+Professor Prior: All you ever see is its shadow.
+
+00:02:17.260 --> 00:02:22.470
+In the paper, the thing itself is called Z. A photograph is one shadow of it:
+
+00:02:22.470 --> 00:02:24.838
+X. A sentence is another shadow: Y.
+
+00:02:25.738 --> 00:02:29.525
+Ada: My network has seen millions of pictures. And not one word.
+
+00:02:30.225 --> 00:02:34.657
+Tomas: Mine has read millions of pages. And has never seen a picture.
+
+00:02:35.457 --> 00:02:38.255
+And the hypothesis says: if both get good enough,
+
+00:02:38.255 --> 00:02:40.996
+they work out the same thing behind the shadows.
+
+00:02:41.896 --> 00:02:44.177
+Ada: So if we two agree, we must be right!
+
+00:02:44.977 --> 00:02:48.922
+No. Two clocks from the same factory agree, too. And both can be wrong.
+
+00:02:48.922 --> 00:02:52.811
+Being similar, being the same, and being true. Three different things.
+
+00:02:54.561 --> 00:02:59.154
+First: similar. A representation is how a network arranges what it sees.
+
+00:02:59.154 --> 00:03:02.726
+Who is close to whom. So how do you compare two of them?
+
+00:03:03.526 --> 00:03:05.364
+Tomas: Take one photo, and its caption.
+
+00:03:05.364 --> 00:03:08.984
+Tomas: Ada's network names the ten photos that are most similar to it.
+
+00:03:08.984 --> 00:03:12.718
+Tomas: Mine names the ten captions that are most similar to the caption.
+
+00:03:13.618 --> 00:03:17.714
+How many are on both lists? Three out of ten makes zero point three.
+
+00:03:17.714 --> 00:03:20.485
+Do that for every photo, and take the average.
+
+00:03:21.385 --> 00:03:24.556
+Similarity is measured by shared nearest neighbours.
+
+00:03:24.556 --> 00:03:29.557
+This assumes that having the same neighbours means having similar representations.
+
+00:03:30.557 --> 00:03:34.828
+Percy: And my two platforms? All photos on one side, all notes on the other?
+
+00:03:35.628 --> 00:03:40.031
+This score can't see them. It asks who is next to whom, inside each map.
+
+00:03:40.031 --> 00:03:44.373
+Never where the two maps stand. And it asks only about near neighbours,
+
+00:03:44.373 --> 00:03:45.963
+not about the far corners.
+
+00:03:46.863 --> 00:03:51.528
+Liang et al report that images and texts lie in separate regions in CLIP.
+
+00:03:51.528 --> 00:03:53.765
+Shared neighbours cannot show this,
+
+00:03:53.765 --> 00:03:56.769
+because they are computed inside each modality.
+
+00:03:58.519 --> 00:04:00.728
+Leni: And what do strangers score?
+
+00:04:01.528 --> 00:04:05.369
+She may sell nonsense. But that is the best question of the day.
+
+00:04:05.369 --> 00:04:10.051
+The paper gives no number for it, and no reason why not. So let's work it out.
+
+00:04:10.051 --> 00:04:13.773
+Your turn: ten neighbours, a thousand pictures, pure guessing.
+
+00:04:13.773 --> 00:04:14.913
+How many are right?
+
+00:04:18.713 --> 00:04:21.544
+There are one thousand and twenty-four pairs.
+
+00:04:21.544 --> 00:04:25.067
+So every photo has one thousand and twenty-three others.
+
+00:04:25.067 --> 00:04:28.779
+Somebody who guesses blindly picks ten of them. On average,
+
+00:04:28.779 --> 00:04:33.686
+a tenth of one guess is right. So blind luck scores about zero point zero one.
+
+00:04:34.686 --> 00:04:37.403
+Leni: That's nothing! I'd ask for my money back.
+
+00:04:38.203 --> 00:04:42.224
+But real strangers do better than that. A network has many layers.
+
+00:04:42.224 --> 00:04:46.550
+The paper compares all of them, pair by pair, and keeps the best score.
+
+00:04:46.550 --> 00:04:49.718
+If you roll the dice often enough, you get your six.
+
+00:04:50.718 --> 00:04:52.175
+Leni: That's cheating!
+
+00:04:52.875 --> 00:04:57.480
+It is only cheating if nobody counts the luck. So here is a fair stranger.
+
+00:04:57.480 --> 00:04:59.721
+Leave both maps exactly as they are.
+
+00:04:59.721 --> 00:05:02.832
+Shuffle only which caption belongs to which photo.
+
+00:05:02.832 --> 00:05:07.686
+Then search all the layers again, and keep the best. What you get now is luck.
+
+00:05:08.586 --> 00:05:11.843
+A limitation is that Huh et al report no chance level.
+
+00:05:11.843 --> 00:05:16.790
+A fair baseline would shuffle the pairs and repeat the search for the best layers.
+
+00:05:17.690 --> 00:05:21.246
+Leni: Shuffle first, boast later. I'll put that on my hat.
+
+00:05:22.996 --> 00:05:27.246
+First evidence. Seventy-eight networks. All of them look at pictures.
+
+00:05:27.246 --> 00:05:29.279
+So this is vision against vision.
+
+00:05:30.079 --> 00:05:33.946
+What is the same? The thousand test photos, and the neighbour score.
+
+00:05:33.946 --> 00:05:35.765
+What changes? How good they are:
+
+00:05:35.765 --> 00:05:38.495
+how many of nineteen other tasks they can solve.
+
+00:05:39.395 --> 00:05:43.914
+Ada: In the weakest group, two networks share about half a neighbour out of ten.
+
+00:05:43.914 --> 00:05:46.023
+Ada: In the strongest group, about four.
+
+00:05:46.923 --> 00:05:50.370
+The authors put it nicely. All strong models are alike,
+
+00:05:50.370 --> 00:05:52.815
+each weak model is weak in its own way.
+
+00:05:53.615 --> 00:05:58.079
+Huh et al report that vision models which solve many tasks share more neighbours,
+
+00:05:58.079 --> 00:06:00.063
+compared with models that solve few.
+
+00:06:00.963 --> 00:06:03.510
+Leni: So being good makes them alike! Print it!
+
+00:06:04.310 --> 00:06:05.553
+Otis: What does it not show?
+
+00:06:06.353 --> 00:06:11.388
+A limitation is that these models also differ in architecture and training data,
+
+00:06:11.388 --> 00:06:14.849
+so it shows that capability and similarity go together,
+
+00:06:14.849 --> 00:06:17.177
+but not that capability is the cause.
+
+00:06:18.077 --> 00:06:20.311
+The evidence supports a weaker claim:
+
+00:06:20.311 --> 00:06:23.995
+more capable vision models have more similar representations.
+
+00:06:24.895 --> 00:06:27.191
+Leni: Fine. Then I'll take the small one.
+
+00:06:28.941 --> 00:06:33.071
+Tomas: Second evidence. Now with me! Pictures against words.
+
+00:06:33.871 --> 00:06:38.728
+What is the same? The photos and captions, from Wikipedia. And for each line,
+
+00:06:38.728 --> 00:06:42.260
+one picture network. What changes is the language model:
+
+00:06:42.260 --> 00:06:43.900
+how well it predicts text.
+
+00:06:44.800 --> 00:06:46.248
+Tomas: The better it is with words,
+
+00:06:46.248 --> 00:06:49.401
+Tomas: the more its neighbours match the neighbours in the pictures.
+
+00:06:49.401 --> 00:06:50.746
+Tomas: And it has never seen one.
+
+00:06:51.646 --> 00:06:54.192
+One picture network lies above the others.
+
+00:06:54.192 --> 00:06:58.497
+It was trained together with captions. No wonder. But train it further,
+
+00:06:58.497 --> 00:07:00.620
+only to sort pictures into classes,
+
+00:07:00.620 --> 00:07:05.228
+and its match with the words goes down again. So what you train for matters.
+
+00:07:06.228 --> 00:07:09.756
+Better language models also agree more with vision models,
+
+00:07:09.756 --> 00:07:12.007
+compared with weaker language models,
+
+00:07:12.007 --> 00:07:15.475
+but the score only reaches zero point one six out of one.
+
+00:07:17.125 --> 00:07:19.365
+Tomas: And there is a third one.
+
+00:07:20.065 --> 00:07:24.987
+Third evidence. Again pictures and words, and always the same picture network.
+
+00:07:24.987 --> 00:07:29.089
+This time, going right means: a better match. And going up means:
+
+00:07:29.089 --> 00:07:30.666
+a better score on a test.
+
+00:07:31.566 --> 00:07:34.824
+Tomas: Common sense: roughly a straight line up. School maths:
+
+00:07:34.824 --> 00:07:37.252
+Tomas: nothing for a long time. And then a jump.
+
+00:07:38.152 --> 00:07:41.223
+Leni: So matching pictures makes them good at maths!
+
+00:07:42.023 --> 00:07:46.383
+Bigger models get better at many things at once. These two go together.
+
+00:07:46.383 --> 00:07:49.208
+Nobody turned a single dial and kept the rest.
+
+00:07:51.508 --> 00:07:55.081
+At noon, Percy took us up for a test flight. And from there,
+
+00:07:55.081 --> 00:07:58.654
+you see it at once. All the big balloons drift the same way.
+
+00:07:59.454 --> 00:08:01.756
+Percy: So they all want to go to the same place.
+
+00:08:02.556 --> 00:08:04.473
+Or they all have the same wind.
+
+00:08:05.673 --> 00:08:10.025
+If every balloon flies north, perhaps something wonderful is in the north.
+
+00:08:10.025 --> 00:08:13.672
+Or nobody chose it, and the wind blows north. From the ground,
+
+00:08:13.672 --> 00:08:15.436
+the two look exactly the same.
+
+00:08:16.336 --> 00:08:18.286
+Ines: And what is the wind, for networks?
+
+00:08:18.986 --> 00:08:22.490
+The same pictures and the same pages, from the same internet.
+
+00:08:22.490 --> 00:08:25.937
+The same kind of network, because it runs well on our chips.
+
+00:08:25.937 --> 00:08:27.776
+And people who copy what worked.
+
+00:08:28.676 --> 00:08:33.645
+Shared training data and similar architectures could also explain the similarity,
+
+00:08:33.645 --> 00:08:35.731
+without a shared model of reality.
+
+00:08:36.631 --> 00:08:38.067
+Ines: Does the paper say so?
+
+00:08:38.767 --> 00:08:43.279
+In part. Section six names the taste of the researchers, and the hardware.
+
+00:08:43.279 --> 00:08:47.608
+The shared training data, as a rival explanation, I did not find there.
+
+00:08:47.608 --> 00:08:48.767
+That worry is ours.
+
+00:08:49.767 --> 00:08:51.951
+And I can tell you how I could lose.
+
+00:08:52.651 --> 00:08:54.005
+Ines: You planned how to lose?
+
+00:08:54.805 --> 00:08:59.161
+To test this, I would vary only whether the models share training data.
+
+00:08:59.161 --> 00:09:03.578
+Both groups would have the same sizes and the same mix of architectures.
+
+00:09:03.578 --> 00:09:07.075
+I would measure shared neighbours against shuffled pairs.
+
+00:09:07.075 --> 00:09:10.940
+If similarity rises with size just as much without shared data,
+
+00:09:10.940 --> 00:09:13.210
+this would count against my position.
+
+00:09:13.210 --> 00:09:16.768
+This assumes that the separate data sets are equally rich.
+
+00:09:17.668 --> 00:09:19.615
+Otis: Stamp. That one took courage.
+
+00:09:21.365 --> 00:09:24.417
+Leni: But look! They ARE flying. It says so on the poster.
+
+00:09:25.217 --> 00:09:29.916
+Look at my photo. One moment, many balloons. The big ones are close together.
+
+00:09:29.916 --> 00:09:34.432
+But in this photo, nothing moves. That strong ones agree more is measured.
+
+00:09:34.432 --> 00:09:37.239
+That they will all meet one day is a forecast.
+
+00:09:38.139 --> 00:09:42.717
+The stronger claim, that all networks converge to the same representation,
+
+00:09:42.717 --> 00:09:47.295
+is not shown. The paper compares finished models, not one model over time.
+
+00:09:48.195 --> 00:09:50.253
+Otis: Are flying to: no stamp.
+
+00:09:52.003 --> 00:09:55.558
+Professor Prior: But why should they agree at all? The paper gives three reasons.
+
+00:09:55.558 --> 00:09:59.724
+Professor Prior: For each one I want to know: what does it assume, and what does it predict?
+
+00:10:00.624 --> 00:10:01.599
+One. Many tasks.
+
+00:10:01.599 --> 00:10:05.619
+It assumes that every task takes away places where you could land.
+
+00:10:05.619 --> 00:10:09.762
+It predicts that networks trained on more tasks become more similar.
+
+00:10:10.562 --> 00:10:12.891
+Professor Prior: Assumes, predicts. Good. Next.
+
+00:10:13.691 --> 00:10:16.866
+Two. Size. It assumes that there is one best place,
+
+00:10:16.866 --> 00:10:20.414
+the same for different goals, and enough data to find it.
+
+00:10:20.414 --> 00:10:23.527
+A small balloon reaches only a part of the valley.
+
+00:10:23.527 --> 00:10:26.889
+It predicts that bigger networks land closer together.
+
+00:10:27.689 --> 00:10:32.085
+Kornblith et al report that larger networks are more similar to each other,
+
+00:10:32.085 --> 00:10:36.189
+compared with smaller ones. This is consistent with the second reason,
+
+00:10:36.189 --> 00:10:39.941
+but it does not show that they approach one best representation.
+
+00:10:40.841 --> 00:10:42.124
+Professor Prior: And the third?
+
+00:10:42.824 --> 00:10:43.964
+Three. Simplicity.
+
+00:10:43.964 --> 00:10:47.892
+The same answers can be stored in a thousand complicated ways.
+
+00:10:47.892 --> 00:10:52.706
+It assumes that networks prefer the simple ones, and big networks even more.
+
+00:10:52.706 --> 00:10:55.366
+It predicts that fewer solutions are left.
+
+00:10:56.366 --> 00:10:58.308
+Professor Prior: And which figure tests them?
+
+00:10:59.108 --> 00:11:01.553
+None of the three reasons is tested alone.
+
+00:11:01.553 --> 00:11:04.522
+Figure two counts the tasks that a model can solve,
+
+00:11:04.522 --> 00:11:06.385
+not the tasks it was trained on.
+
+00:11:07.285 --> 00:11:09.777
+Professor Prior: And fewer places are not one place.
+
+00:11:10.577 --> 00:11:13.604
+No. A small field still has room for two balloons.
+
+00:11:15.354 --> 00:11:19.060
+Jonas: May I say something about landing in the same field?
+
+00:11:19.760 --> 00:11:24.459
+Jonas! He once sold me two machines. They drew the same fish, every single day.
+
+00:11:24.459 --> 00:11:28.384
+Inside, one was honest and one was mixed. And from the fish alone,
+
+00:11:28.384 --> 00:11:29.454
+nobody could tell.
+
+00:11:30.254 --> 00:11:33.166
+Jonas: Then came a theorem, and I stopped selling.
+
+00:11:34.066 --> 00:11:37.874
+Theorem one of Locatello et al assumes independent factors,
+
+00:11:37.874 --> 00:11:41.424
+and learning from data alone, without inductive biases.
+
+00:11:41.424 --> 00:11:46.587
+It establishes that the true factors and a mixed version can give the same data.
+
+00:11:46.587 --> 00:11:50.395
+It rules out that the data alone identify the true factors.
+
+00:11:50.395 --> 00:11:53.493
+It does not rule out that models become similar.
+
+00:11:54.493 --> 00:11:57.192
+Professor Prior: And what does that do to the three reasons?
+
+00:11:57.992 --> 00:12:01.236
+Many tasks: what you can solve with the honest machine,
+
+00:12:01.236 --> 00:12:05.307
+you can also solve with the mixed one. So more tasks don't decide it.
+
+00:12:06.106 --> 00:12:09.691
+Size: from the data alone, there is not one best place, but many.
+
+00:12:09.691 --> 00:12:12.337
+So being big doesn't tell you which one is true.
+
+00:12:13.137 --> 00:12:16.065
+Jonas: My machines were big. It never helped.
+
+00:12:16.865 --> 00:12:19.550
+Simplicity: now that is an inductive bias.
+
+00:12:19.550 --> 00:12:22.298
+Exactly the help that the theorem asks for.
+
+00:12:22.298 --> 00:12:25.430
+But the simplest answer need not be the true one.
+
+00:12:26.330 --> 00:12:29.757
+This matters for Huh et al because two models can agree,
+
+00:12:29.757 --> 00:12:31.654
+and both still mix the factors.
+
+00:12:31.654 --> 00:12:35.141
+So I argue that the three reasons can explain similarity,
+
+00:12:35.141 --> 00:12:37.467
+but not why it should reflect reality.
+
+00:12:38.367 --> 00:12:40.329
+Professor Prior: And how would you check that?
+
+00:12:41.129 --> 00:12:44.320
+To test this, I would use images with known factors,
+
+00:12:44.320 --> 00:12:46.959
+and vary only the number of training tasks.
+
+00:12:46.959 --> 00:12:51.561
+I would measure whether the models become more similar, and for each model,
+
+00:12:51.561 --> 00:12:55.550
+whether it separates the known factors. If only similarity rises,
+
+00:12:55.550 --> 00:12:59.354
+the models agree without separating the factors. If both rise,
+
+00:12:59.354 --> 00:13:01.625
+this would count against my position.
+
+00:13:02.625 --> 00:13:05.685
+Jonas: Two balloons, one field, both lost.
+
+00:13:07.435 --> 00:13:12.051
+Professor Prior: Then let us build a world where nobody can get lost. That is section four.
+
+00:13:12.051 --> 00:13:16.480
+Professor Prior: Things happen, one after the other. Each one gives exactly one picture,
+
+00:13:16.480 --> 00:13:20.347
+Professor Prior: and exactly one sentence. Nothing is lost. Nothing fits twice.
+
+00:13:20.347 --> 00:13:22.281
+Professor Prior: The word for this is bijective.
+
+00:13:23.281 --> 00:13:27.300
+And the learner plays the game from the wedding. Here are two pictures.
+
+00:13:27.300 --> 00:13:30.696
+Did they really occur close together? Or are they strangers?
+
+00:13:31.596 --> 00:13:35.115
+Professor Prior: If it plays well, its similarity becomes one number:
+
+00:13:35.115 --> 00:13:38.769
+Professor Prior: how much more often do these two meet, than by chance?
+
+00:13:38.769 --> 00:13:42.085
+Professor Prior: That is called pointwise mutual information. PMI.
+
+00:13:42.985 --> 00:13:47.361
+Thunder and lightning: much more often. Thunder and teapot: not really.
+
+00:13:48.161 --> 00:13:51.989
+Goldberg and Levy describe the same kind of training for words:
+
+00:13:51.989 --> 00:13:55.330
+real pairs are pushed together, and random pairs apart.
+
+00:13:55.330 --> 00:13:58.611
+So similar statistics could already give similar maps,
+
+00:13:58.611 --> 00:14:00.677
+without a shared model of reality.
+
+00:14:01.677 --> 00:14:05.653
+Professor Prior: And now the trick. Every picture has exactly one sentence.
+
+00:14:05.653 --> 00:14:10.999
+Professor Prior: So the sentences meet just as often as the pictures do. Same counts, same PMI.
+
+00:14:10.999 --> 00:14:13.672
+Professor Prior: Both learners end up with the same map.
+
+00:14:14.772 --> 00:14:18.537
+This argument assumes that observations lose no information.
+
+00:14:18.537 --> 00:14:24.748
+It establishes that certain contrastive learners then find the same similarities in every modality.
+
+00:14:24.748 --> 00:14:28.700
+It does not show that real pictures and captions are like that.
+
+00:14:29.600 --> 00:14:32.136
+Professor Prior: The authors call it just one candidate.
+
+00:14:32.136 --> 00:14:36.103
+Professor Prior: And what the maps share is only how often things go together.
+
+00:14:37.853 --> 00:14:42.728
+Ada: They tried it with colours. Here are four maps of colours. The first:
+
+00:14:42.728 --> 00:14:44.988
+Ada: how people see them. The second:
+
+00:14:44.988 --> 00:14:48.662
+Ada: only which colours lie side by side in small photos.
+
+00:14:49.462 --> 00:14:53.908
+Tomas: And two from models that had only read. They have never seen red. And still,
+
+00:14:53.908 --> 00:14:56.130
+Tomas: similar colours end up close together.
+
+00:14:57.030 --> 00:15:01.599
+All four look roughly the same. I love this one. Its limit: it's only colours,
+
+00:15:01.599 --> 00:15:05.758
+twenty words for the readers, and there is no score. We compare by eye.
+
+00:15:06.558 --> 00:15:09.194
+Tomas: So my network knows what red is?
+
+00:15:09.994 --> 00:15:13.650
+Bender and Koller argue that form alone does not give meaning.
+
+00:15:13.650 --> 00:15:17.956
+So even a perfect match would not show that a language model understands.
+
+00:15:20.256 --> 00:15:22.324
+At three o'clock, the sun went out.
+
+00:15:24.324 --> 00:15:28.580
+Ada: I have it! The ring of light, the birds, everybody's open mouth.
+
+00:15:29.380 --> 00:15:32.721
+Tomas: And I wrote it down. The sun goes dark, people look up.
+
+00:15:33.621 --> 00:15:38.115
+And there it goes: nothing is lost. His sentence fits a thousand photos.
+
+00:15:38.115 --> 00:15:41.923
+The paper says it, too. Can words really describe an eclipse?
+
+00:15:41.923 --> 00:15:44.670
+And how do you photograph freedom of speech?
+
+00:15:45.570 --> 00:15:48.280
+Professor Prior: So which of their own data break the rule?
+
+00:15:51.280 --> 00:15:53.298
+The very pairs they measure with.
+
+00:15:53.298 --> 00:15:56.357
+A short caption from Wikipedia fits many pictures.
+
+00:15:56.357 --> 00:15:58.497
+One colour word covers many shades.
+
+00:15:58.497 --> 00:16:02.290
+And most clearly the captions that they made short on purpose.
+
+00:16:03.290 --> 00:16:07.681
+The same photos, with captions of five, ten, twenty, and thirty words.
+
+00:16:07.681 --> 00:16:12.009
+And for every kind of picture network: longer captions, better match.
+
+00:16:12.809 --> 00:16:14.992
+Tomas: More words, less lost.
+
+00:16:15.792 --> 00:16:20.534
+Longer captions align better with the same images, compared with shorter ones.
+
+00:16:20.534 --> 00:16:24.183
+A limitation is that length and information change together,
+
+00:16:24.183 --> 00:16:27.223
+so it does not show that information is the cause.
+
+00:16:28.123 --> 00:16:32.666
+To test this, I would add captions of the same length that say almost nothing.
+
+00:16:32.666 --> 00:16:37.209
+If they align just as well, this would count against information as the cause.
+
+00:16:38.109 --> 00:16:40.321
+Professor Prior: And do the authors have an answer?
+
+00:16:41.021 --> 00:16:43.290
+And the authors offer a smaller claim.
+
+00:16:43.290 --> 00:16:47.530
+The maps can meet only as far as both sides carry the same information,
+
+00:16:47.530 --> 00:16:51.950
+and as far as the networks are big enough. Above that, there is a ceiling.
+
+00:16:53.700 --> 00:16:57.914
+Jonas: Zero point one six, out of one? Then they don't agree at all,
+
+00:16:57.914 --> 00:16:59.572
+Jonas: and the poster is false!
+
+00:17:00.372 --> 00:17:03.450
+It means: of ten neighbours, they share one or two.
+
+00:17:03.450 --> 00:17:07.615
+Blind luck would share a tenth of one. So it is far above blind luck.
+
+00:17:07.615 --> 00:17:09.245
+And far below the same map.
+
+00:17:10.145 --> 00:17:14.929
+And the rest? Is it noise, or a real difference? The paper asks exactly that,
+
+00:17:14.929 --> 00:17:19.464
+and leaves it open. We can't tell. That is not the same as: it is not so.
+
+00:17:20.364 --> 00:17:21.905
+Jonas: So it isn't false.
+
+00:17:22.605 --> 00:17:24.698
+It isn't false. It isn't finished.
+
+00:17:25.598 --> 00:17:29.549
+Later, two teams took this number apart. One did the shuffle.
+
+00:17:30.249 --> 00:17:31.600
+Leni: My shuffle!
+
+00:17:32.400 --> 00:17:35.377
+Groeger et al report that after a fair shuffle,
+
+00:17:35.377 --> 00:17:37.784
+the trend stays for shared neighbours,
+
+00:17:37.784 --> 00:17:40.445
+but mostly disappears for global measures.
+
+00:17:40.445 --> 00:17:45.069
+So the evidence supports local similarity, not a shared global structure.
+
+00:17:45.869 --> 00:17:48.050
+The other one invited more guests.
+
+00:17:48.750 --> 00:17:54.955
+Koepke et al report a score of only zero point zero zero eight in a pool of fifteen million pairs,
+
+00:17:54.955 --> 00:17:59.387
+compared with zero point one three five in a pool of about a thousand.
+
+00:17:59.387 --> 00:18:01.096
+So the agreement is coarse.
+
+00:18:02.846 --> 00:18:05.623
+Otis: Anything else, before I let the printer in?
+
+00:18:06.323 --> 00:18:09.888
+Three things. Robots are not there yet: too little data.
+
+00:18:09.888 --> 00:18:13.262
+Machines with one narrow job may never need that map.
+
+00:18:13.262 --> 00:18:18.036
+And the measure was a choice. With another one, the CKA of Kornblith et al,
+
+00:18:18.036 --> 00:18:22.493
+the authors first saw only a very weak trend. That is in the appendix.
+
+00:18:24.243 --> 00:18:26.816
+Leni: Twenty-five stamps! Up with the balloons!
+
+00:18:27.616 --> 00:18:31.698
+Professor Prior: One moment. Back into the cave. Before the first balloon goes up,
+
+00:18:31.698 --> 00:18:36.534
+Professor Prior: somebody gets the candle question. When the candle is down, the time is over.
+
+00:18:36.534 --> 00:18:36.848
+Professor Prior: Mira.
+
+00:18:37.748 --> 00:18:39.937
+Professor Prior: Networks are becoming more similar.
+
+00:18:39.937 --> 00:18:43.063
+Professor Prior: Does that show that they share a model of reality?
+
+00:18:44.163 --> 00:18:48.467
+My head was empty. But I had the book. So I put the pages on the ground.
+
+00:18:48.467 --> 00:18:50.439
+Which one comes first? Your turn.
+
+00:18:55.039 --> 00:18:59.913
+First, my position. I argue that their evidence supports growing similarity,
+
+00:18:59.913 --> 00:19:02.093
+but not a shared model of reality,
+
+00:19:02.093 --> 00:19:05.364
+because shared training data could also explain it.
+
+00:19:06.264 --> 00:19:10.336
+Then what I don't say. I do not claim that the hypothesis is false.
+
+00:19:11.236 --> 00:19:12.596
+Otis: Compared with what?
+
+00:19:13.396 --> 00:19:14.471
+With the weak ones.
+
+00:19:14.471 --> 00:19:19.057
+Huh et al report that vision models which solve many tasks share more neighbours,
+
+00:19:19.057 --> 00:19:21.095
+compared with models that solve few.
+
+00:19:21.995 --> 00:19:23.981
+And right behind it, its limit.
+
+00:19:23.981 --> 00:19:29.106
+A limitation is that these models also differ in architecture and training data,
+
+00:19:29.106 --> 00:19:32.630
+so it shows that capability and similarity go together,
+
+00:19:32.630 --> 00:19:35.001
+but not that capability is the cause.
+
+00:19:35.901 --> 00:19:37.799
+Leni: Half the candle, Mira!
+
+00:19:38.599 --> 00:19:42.835
+Then another paper. Groeger et al report that after a fair shuffle,
+
+00:19:42.835 --> 00:19:45.238
+the trend stays for shared neighbours,
+
+00:19:45.238 --> 00:19:47.894
+but mostly disappears for global measures.
+
+00:19:47.894 --> 00:19:52.510
+So the evidence supports local similarity, not a shared global structure.
+
+00:19:53.410 --> 00:19:55.477
+Then my own test. To test this,
+
+00:19:55.477 --> 00:19:59.278
+I would vary only whether the models share training data.
+
+00:19:59.278 --> 00:20:03.478
+If similarity rises with size just as much without shared data,
+
+00:20:03.478 --> 00:20:05.945
+this would count against my position.
+
+00:20:06.845 --> 00:20:08.590
+Ines: Again the one where she could lose!
+
+00:20:09.390 --> 00:20:13.870
+And the last page was still empty. So I wrote it there, by candlelight.
+
+00:20:13.870 --> 00:20:18.351
+Overall, the evidence supports growing similarity among capable models,
+
+00:20:18.351 --> 00:20:22.263
+but does not establish its cause, or that it reflects reality.
+
+00:20:22.263 --> 00:20:26.869
+This stays open until training data and capability are varied separately.
+
+00:20:28.069 --> 00:20:30.057
+Professor Prior: The candle is still burning.
+
+00:20:30.857 --> 00:20:31.602
+Otis: Stamp.
+
+00:20:33.452 --> 00:20:37.497
+And the other pages? Read the word on top, say the sentence yourself,
+
+00:20:37.497 --> 00:20:38.903
+and then the page turns.
+
+00:21:32.703 --> 00:21:35.734
+Leni: Strong networks agree more, about their neighbours.
+
+00:21:35.734 --> 00:21:37.754
+Leni: Nobody will buy a ticket for that!
+
+00:21:38.554 --> 00:21:42.809
+Otis: It is the first poster in this valley that I would hang in my kitchen.
+
+00:21:43.909 --> 00:21:47.009
+Percy: Leni, this is the most beautiful balloon in the world!
+
+00:21:47.909 --> 00:21:49.625
+Leni: Compared with what?
+
+00:21:51.525 --> 00:21:54.167
+Ines: Mira! Look at us! We are going the other way!
+
+00:21:54.967 --> 00:21:57.479
+One wind, or one place? If you want to know,
+
+00:21:57.479 --> 00:21:59.819
+look for a balloon that has its own wind.
