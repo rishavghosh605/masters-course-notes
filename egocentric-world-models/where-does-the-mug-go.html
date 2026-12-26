@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Does the Mug Go? | Course Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1226; border-radius: var(--pico-border-radius); margin: 1.5rem 0 0.75rem; }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--pico-muted-color); }
+main p { max-width: 68ch; }
+section { margin: 2.5rem 0 0; }
+.chapters { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; }
+.chapters li { list-style: none; margin: 0; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid transparent; border-radius: var(--pico-border-radius); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; font-family: var(--font-sans); font-size: 0.95rem; }
+.chapters button:hover { background: var(--blue-rest); }
+.chapters button:focus-visible { outline: 2px solid var(--hue-blue); outline-offset: 2px; }
+.chapters button[aria-current=true] { background: var(--blue-active); border-color: var(--hue-blue); }
+.chapters time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--pico-muted-color); }
+.chapters small { display: block; color: var(--pico-muted-color); }
+details summary { line-height: 1.45; padding: 0.35rem 0; }
+details summary small { display: block; color: var(--pico-muted-color); font-family: var(--font-sans); }
+section ol:not(.chapters) p { margin: 0.15rem 0 0; }
+section ol:not(.chapters) small { color: var(--pico-muted-color); font-family: var(--font-sans); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../index.html">Course Notes</a> &rsaquo; <a href="index.html">Egocentric World Models</a> &rsaquo; Where Does the Mug Go?</p>
+  <h1>Where Does the Mug Go?</h1>
+  <p class="lead">A kitchen, seen through somebody’s glasses. A hand lifts a mug, and the recording stops 30% of the way. Where does the mug go next? The narrator puts it through a cupboard door, and sets off to learn how to do better.</p>
+
+  <video id="film" controls playsinline preload="metadata" poster="where-does-the-mug-go.jpg" src="where-does-the-mug-go.mp4"><track kind="subtitles" srclang="en" label="English" src="where-does-the-mug-go.vtt"></video>
+  <p><a href="where-does-the-mug-go.mp4" download>Download the film</a> (mp4, 15:23 min, 83 MB) or the <a href="where-does-the-mug-go.vtt" download>subtitles</a>. Part 5: Egocentric world models.</p>
+
+  <section>
+    <h2>Chapters</h2>
+    <ol class="chapters">
+    <li><button type="button" data-t="0"><time>0:00</time><span>Where does the mug go?</span></button></li>
+    <li><button type="button" data-t="48.714"><time>0:48</time><span>Datasets: Ego4D</span></button></li>
+    <li><button type="button" data-t="116.176"><time>1:56</time><span>Datasets: Ego-Exo4D</span></button></li>
+    <li><button type="button" data-t="155.854"><time>2:35</time><span>Datasets: Aria and MPS</span></button></li>
+    <li><button type="button" data-t="205.083"><time>3:25</time><span>Tasks and benchmarks</span></button></li>
+    <li><button type="button" data-t="262.613"><time>4:22</time><span>Trajectory metrics</span></button></li>
+    <li><button type="button" data-t="307.009"><time>5:07</time><span>World models: what it means</span></button></li>
+    <li><button type="button" data-t="381.181"><time>6:21</time><span>World models: the problem setup</span></button></li>
+    <li><button type="button" data-t="427.216"><time>7:07</time><span>Inside the Transformer and GMT</span></button></li>
+    <li><button type="button" data-t="500.103"><time>8:20</time><span>Inside EgoFlow</span></button></li>
+    <li><button type="button" data-t="565.449"><time>9:25</time><span>Baselines</span></button></li>
+    <li><button type="button" data-t="645.424"><time>10:45</time><span>Find the bug: leakage</span></button></li>
+    <li><button type="button" data-t="713.478"><time>11:53</time><span>Find the bug: silent bugs</span></button></li>
+    <li><button type="button" data-t="782.026"><time>13:02</time><span>Run an experiment</span></button></li>
+    <li><button type="button" data-t="858.175"><time>14:18</time><span>Interview kit</span></button></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Say it back without the film</h2><p>Answer out loud first, then open the card.</p><div><details><summary><small>Definition</small>What should you ask when somebody says “world model”?</summary><p>What does it predict, from what, given what? Write it as a conditional: the probability of the future states, given the past states and a condition.</p></details><details><summary><small>Datasets</small>What do “ego” and “exo” mean in Ego-Exo4D?</summary><p>Ego is the view from the glasses of the person. Exo is the view from cameras on tripods around them. Each stream has its own clock, so match them by timestamp and never by frame number.</p></details><details><summary><small>Problem set-up</small>What do GMT and EgoFlow get, and what do they predict?</summary><p>They see the first 30% of an object’s trajectory, the 3D scene and a goal, and predict the remaining 70%. Each frame is nine numbers: three for position and six for rotation.</p></details><details><summary><small>Representation</small>Why six numbers for a rotation, when a quaternion needs four?</summary><p>q and −q are the same rotation, so a network can be right and still be punished. The six-number form, the first two columns of the rotation matrix, is continuous.</p></details><details><summary><small>Metrics</small>What do ADE and FDE measure?</summary><p>ADE is the distance error averaged over all future frames. FDE is the error at the last frame. If the model is given the goal as the last pose, FDE tells you almost nothing.</p></details><details><summary><small>Baselines</small>Name three simple baselines and what each one asks.</summary><p>Static: does anything move at all? Constant velocity: is it only momentum? Goal interpolation: what is left to learn once you know the goal?</p></details><details><summary><small>Leakage</small>Why is a random split of overlapping windows a problem?</summary><p>Neighbouring windows share most of their frames, so validation windows have near copies in the training set. Split by video or by take.</p></details><details><summary><small>Experiment</small>What did the toy experiment show, and what did it not show?</summary><p>A small Transformer had an ADE of 3.0 cm, against 9.9 cm for goal interpolation. Without the goal token it rose to 5.3 cm. The data are synthetic and have no furniture, so this says nothing yet about real kitchens.</p></details></div>
+  </section>
+
+  <section>
+    <h2>What is real</h2><p>The papers are real: <a href="https://arxiv.org/abs/2110.07058">Ego4D</a>, <a href="https://arxiv.org/abs/2311.18259">Ego-Exo4D</a>, <a href="https://arxiv.org/abs/2603.17993">GMT</a>, <a href="https://arxiv.org/abs/2604.01421">EgoFlow</a>, <a href="https://arxiv.org/abs/2506.09985">V-JEPA 2</a> and <a href="https://arxiv.org/abs/2602.16710">EgoScale</a>. The numbers given for them come from those papers. All pictures are drawn for the film; no dataset footage is shown. The final experiment uses synthetic data. The lab visits are imagined, and Mara, Twenty-Eight, Static, the Leak and all dialogue are invented.</p><p><small>Voices: Chatterbox Turbo by Resemble AI, with reference voices from Alba Mackenna and VCTK (CC BY 4.0) and LibriVox readers (CC0), via Kyutai tts-voices. The “explainer” or “artifact” that the film mentions is a separate set of notes and is not on this site.</small></p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="index.html">&larr; Egocentric World Models</a>
+  </footer>
+</main>
+<script>
+const film = document.getElementById('film'), jumps = [...document.querySelectorAll('.chapters button')];
+jumps.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); film.scrollIntoView({ block: 'start' }); }));
+film.addEventListener('timeupdate', () => { let k = 0; jumps.forEach((b, i) => { if (film.currentTime >= +b.dataset.t - 0.05) k = i; }); jumps.forEach((b, i) => b.setAttribute('aria-current', i === k && film.currentTime > 0)); });
+</script>
+</body>
+</html>
