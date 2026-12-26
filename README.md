@@ -37,7 +37,7 @@ Self-study, not an LMU course: animated films on predicting what happens next fr
 | Gaussian splatting | [Held Out](https://rishavghosh605.github.io/masters-course-notes/egocentric-world-models/held-out.html) | 12:20 |
 | Egocentric world models | [Where Does the Mug Go?](https://rishavghosh605.github.io/masters-course-notes/egocentric-world-models/where-does-the-mug-go.html) | 15:23 |
 
-These films were also made with AI. Characters, labs and dialogue are invented.
+Characters, labs and dialogue in these films are invented.
 
 ## Supervised Learning
 
