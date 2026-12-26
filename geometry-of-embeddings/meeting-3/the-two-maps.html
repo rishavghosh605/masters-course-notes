@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Two Maps | Course Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1226; border-radius: var(--pico-border-radius); margin: 1.5rem 0 0.75rem; }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--pico-muted-color); }
+main p { max-width: 68ch; }
+section { margin: 2.5rem 0 0; }
+.chapters { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; }
+.chapters li { list-style: none; margin: 0; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid transparent; border-radius: var(--pico-border-radius); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; font-family: var(--font-sans); font-size: 0.95rem; }
+.chapters button:hover { background: var(--blue-rest); }
+.chapters button:focus-visible { outline: 2px solid var(--hue-blue); outline-offset: 2px; }
+.chapters button[aria-current=true] { background: var(--blue-active); border-color: var(--hue-blue); }
+.chapters time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--pico-muted-color); }
+.chapters small { display: block; color: var(--pico-muted-color); }
+details summary { line-height: 1.45; padding: 0.35rem 0; }
+details summary small { display: block; color: var(--pico-muted-color); font-family: var(--font-sans); }
+section ol:not(.chapters) p { margin: 0.15rem 0 0; }
+section ol:not(.chapters) small { color: var(--pico-muted-color); font-family: var(--font-sans); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../../index.html">Course Notes</a> &rsaquo; <a href="../index.html">Geometry of Embeddings</a> &rsaquo; The Two Maps</p>
+  <h1>The Two Maps</h1>
+  <p class="lead">One network has only seen pictures. One has only read words. There is a wall between them, and still their maps start to look alike. How alike, and what does that prove?</p>
+
+  <video id="film" controls playsinline preload="metadata" poster="the-two-maps.jpg" src="the-two-maps.mp4"><track kind="subtitles" srclang="en" label="English" src="the-two-maps.vtt"></video>
+  <p><a href="the-two-maps.mp4" download>Download the film</a> (mp4, 4:56 min, 36 MB) or the <a href="the-two-maps.vtt" download>subtitles</a>. Meeting 3.</p>
+
+  <section>
+    <h2>Chapters</h2>
+    <ol class="chapters">
+    <li><button type="button" data-t="0"><time>0:00</time><span>Spring in Cambridge</span></button></li>
+    <li><button type="button" data-t="12.8"><time>0:13</time><span>Two rooms, one wall</span></button></li>
+    <li><button type="button" data-t="35.3"><time>0:35</time><span>What a map is<small>definition</small></span></button></li>
+    <li><button type="button" data-t="51.6"><time>0:51</time><span>One map on top of the other<small>how similarity is measured</small></span></button></li>
+    <li><button type="button" data-t="80.5"><time>1:20</time><span>78 vision networks<small>evidence</small></span></button></li>
+    <li><button type="button" data-t="99.6"><time>1:39</time><span>Words and pictures<small>evidence</small></span></button></li>
+    <li><button type="button" data-t="106.8"><time>1:46</time><span>The cave<small>claim</small></span></button></li>
+    <li><button type="button" data-t="133.6"><time>2:13</time><span>Three reasons<small>argument, not measurement</small></span></button></li>
+    <li><button type="button" data-t="155.6"><time>2:35</time><span>The rude question<small>size of the effect</small></span></button></li>
+    <li><button type="button" data-t="176.8"><time>2:57</time><span>How much is luck?<small>compared with what</small></span></button></li>
+    <li><button type="button" data-t="201.7"><time>3:21</time><span>What was not shown<small>limitations, assumptions</small></span></button></li>
+    <li><button type="button" data-t="234.9"><time>3:55</time><span>Which sentence do you mean?<small>nearby claims</small></span></button></li>
+    <li><button type="button" data-t="269.5"><time>4:29</time><span>What does agreement prove?<small>link to Locatello</small></span></button></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Say it back without the film</h2><p>Answer out loud first, then open the card.</p><div><details><summary><small>Claim</small>What does the Platonic Representation Hypothesis say?</summary><p>Networks trained with different goals, on different data and in different modalities, are converging towards one shared statistical model of reality in their representation spaces.</p></details><details><summary><small>Nearby claims</small>Put these in order from safest to boldest: same place in the end, more agreement than luck, the place is the world, better models agree more.</summary><p>More agreement than luck, better models agree more, same place in the end, the place is the world. The first two are measurements on the models they tested. The third is a forecast, the fourth is the hypothesis.</p></details><details><summary><small>Evidence</small>How is similarity between two networks measured?</summary><p>For each input, take its 10 nearest neighbours in both networks and count the overlap. The average share is the score (mutual nearest neighbours). It looks at who is next to whom, not at positions.</p></details><details><summary><small>Evidence</small>What did the 78 vision models show?</summary><p>Models that solve more of the 19 test tasks agree more with each other. Weak models differ, each in its own way. For language models, better language performance goes with a better match to vision models.</p></details><details><summary><small>Compared with what</small>How big is the match between words and pictures?</summary><p>The highest value is about 0.16 on a scale up to 1. With 1,000 inputs and 10 neighbours, pure luck gives about 0.01. The authors leave open whether the rest is noise or real disagreement.</p></details><details><summary><small>Assumption</small>What does the mathematical argument assume?</summary><p>That each observation keeps all the information about the event behind it (a one-to-one map from world to observation). Real pictures and captions lose things.</p></details><details><summary><small>Limitation</small>Name three limits the authors discuss themselves.</summary><p>Different senses carry different information. Not all fields converge, robotics for example, where data is scarce. And people build similar models on similar hardware, so agreement may partly come from us.</p></details><details><summary><small>Conclusion</small>What is a proportionate conclusion?</summary><p>In the models tested, agreement grows with ability and is well above luck, but it is far from the maximum. That fits the hypothesis. It does not settle where the models are going.</p></details></div>
+  </section>
+
+  <section>
+    <h2>What is real</h2><p>The hypothesis, the experiments, the score of 0.16 and the limits come from Huh, Cheung, Wang and Isola (2024), <a href="https://arxiv.org/abs/2405.07987">The Platonic Representation Hypothesis</a>. The luck line is our own calculation: 10 neighbours out of 999 is about 0.01. The remark that more pictures make a harder test, and the worry about the shared internet, are comments made in the film. The two lists of neighbours, the maps and the scatter plots are illustrations. Mira, Ada, Tomas and Seed are invented.</p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="../index.html">&larr; Geometry of Embeddings</a>
+  </footer>
+</main>
+<script>
+const film = document.getElementById('film'), jumps = [...document.querySelectorAll('.chapters button')];
+jumps.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); film.scrollIntoView({ block: 'start' }); }));
+film.addEventListener('timeupdate', () => { let k = 0; jumps.forEach((b, i) => { if (film.currentTime >= +b.dataset.t - 0.05) k = i; }); jumps.forEach((b, i) => b.setAttribute('aria-current', i === k && film.currentTime > 0)); });
+</script>
+</body>
+</html>

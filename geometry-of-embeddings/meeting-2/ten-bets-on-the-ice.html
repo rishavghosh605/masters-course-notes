@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Bets on the Ice | Course Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1226; border-radius: var(--pico-border-radius); margin: 1.5rem 0 0.75rem; }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--pico-muted-color); }
+main p { max-width: 68ch; }
+section { margin: 2.5rem 0 0; }
+.chapters { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; }
+.chapters li { list-style: none; margin: 0; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid transparent; border-radius: var(--pico-border-radius); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; font-family: var(--font-sans); font-size: 0.95rem; }
+.chapters button:hover { background: var(--blue-rest); }
+.chapters button:focus-visible { outline: 2px solid var(--hue-blue); outline-offset: 2px; }
+.chapters button[aria-current=true] { background: var(--blue-active); border-color: var(--hue-blue); }
+.chapters time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--pico-muted-color); }
+.chapters small { display: block; color: var(--pico-muted-color); }
+details summary { line-height: 1.45; padding: 0.35rem 0; }
+details summary small { display: block; color: var(--pico-muted-color); font-family: var(--font-sans); }
+section ol:not(.chapters) p { margin: 0.15rem 0 0; }
+section ol:not(.chapters) small { color: var(--pico-muted-color); font-family: var(--font-sans); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../../index.html">Course Notes</a> &rsaquo; <a href="../index.html">Geometry of Embeddings</a> &rsaquo; Ten Bets on the Ice</p>
+  <h1>Ten Bets on the Ice</h1>
+  <p class="lead">The lake is huge, you drill three holes, and nobody can see through the ice. So you bet. Ten kinds of bets, one fish at a time.</p>
+
+  <video id="film" controls playsinline preload="metadata" poster="ten-bets-on-the-ice.jpg" src="ten-bets-on-the-ice.mp4"><track kind="subtitles" srclang="en" label="English" src="ten-bets-on-the-ice.vtt"></video>
+  <p><a href="ten-bets-on-the-ice.mp4" download>Download the film</a> (mp4, 4:41 min, 32 MB) or the <a href="ten-bets-on-the-ice.vtt" download>subtitles</a>. Meeting 2.</p>
+
+  <section>
+    <h2>Chapters</h2>
+    <ol class="chapters">
+    <li><button type="button" data-t="0"><time>0:00</time><span>Minus twenty-two</span></button></li>
+    <li><button type="button" data-t="9.7"><time>0:09</time><span>Three holes, one lake<small>why assumptions are needed</small></span></button></li>
+    <li><button type="button" data-t="35.0"><time>0:35</time><span>The first bet<small>prior 1</small></span></button></li>
+    <li><button type="button" data-t="47.0"><time>0:47</time><span>Ten billion holes<small>why smoothness is not enough</small></span></button></li>
+    <li><button type="button" data-t="64.1"><time>1:04</time><span>Causes behind the fish<small>prior 2, distributed representations</small></span></button></li>
+    <li><button type="button" data-t="89.4"><time>1:29</time><span>Eight more bets<small>priors 3 to 10</small></span></button></li>
+    <li><button type="button" data-t="125.9"><time>2:06</time><span>The whole wall<small>claim</small></span></button></li>
+    <li><button type="button" data-t="132.0"><time>2:12</time><span>Your turn: a swimming fish</span></button></li>
+    <li><button type="button" data-t="151.4"><time>2:31</time><span>What is good?<small>definition</small></span></button></li>
+    <li><button type="button" data-t="174.5"><time>2:54</time><span>I have caught a lot of fish<small>evidence</small></span></button></li>
+    <li><button type="button" data-t="197.4"><time>3:17</time><span>These bets work<small>nearby claims</small></span></button></li>
+    <li><button type="button" data-t="218.6"><time>3:38</time><span>A bet can lose<small>limitations</small></span></button></li>
+    <li><button type="button" data-t="240.5"><time>4:00</time><span>Everybody on the ice<small>links to the other films</small></span></button></li>
+    <li><button type="button" data-t="267.4"><time>4:27</time><span>And the fish?</span></button></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Say it back without the film</h2><p>Answer out loud first, then open the card.</p><div><details><summary><small>The list</small>Say all ten.</summary><p>Smoothness. Multiple explanatory factors. A hierarchy of factors. Semi-supervised learning. Shared factors across tasks. Manifolds. Natural clustering. Temporal and spatial coherence. Sparsity. Simplicity of factor dependencies.</p></details><details><summary><small>Claim</small>Why does learning need such priors?</summary><p>A few examples do not fix the answer everywhere else. Something must be assumed about the world, and the paper proposes assumptions that hold for many tasks, not for one.</p></details><details><summary><small>Argument</small>Why is smoothness not enough?</summary><p>Curse of dimensionality: the number of regions to cover grows exponentially with the number of things that vary. Ten per direction and ten directions already make ten billion.</p></details><details><summary><small>Argument</small>What do ten yes-or-no features buy you?</summary><p>Combinations. Ten binary features can describe 1,024 regions. One separate unit per region would need 1,024 units.</p></details><details><summary><small>Definition</small>What is a good representation in this paper?</summary><p>One that makes the next learning task easier. And the paper prefers to disentangle factors, not to throw away those that look useless today.</p></details><details><summary><small>Evidence</small>What kind of evidence does it give?</summary><p>It is a review. It points to successes of deep learning at the time, such as the ImageNet error going from 26.1% to 15.3%.</p></details><details><summary><small>Compared with what</small>Why does a win not prove one prior?</summary><p>A winning system uses several priors together with data, size and engineering. The win does not tell you which part paid.</p></details><details><summary><small>Limitation</small>What do the authors admit about the goal?</summary><p>That it is hard to define a clear objective for learning a good representation, different from the case of classification.</p></details></div>
+  </section>
+
+  <section>
+    <h2>What is real</h2><p>The ten priors, the idea of a good representation and the ImageNet numbers come from Bengio, Courville and Vincent (2013), <a href="https://arxiv.org/abs/1206.5538">Representation Learning: A Review and New Perspectives</a>, mostly Section 3. The paper has no fish: the lake pictures are our own translation, and they simplify. That one winning system does not show which prior paid, and the question of what losing would look like, are comments made in the film. All people and the cat are invented.</p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="../index.html">&larr; Geometry of Embeddings</a>
+  </footer>
+</main>
+<script>
+const film = document.getElementById('film'), jumps = [...document.querySelectorAll('.chapters button')];
+jumps.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); film.scrollIntoView({ block: 'start' }); }));
+film.addEventListener('timeupdate', () => { let k = 0; jumps.forEach((b, i) => { if (film.currentTime >= +b.dataset.t - 0.05) k = i; }); jumps.forEach((b, i) => b.setAttribute('aria-current', i === k && film.currentTime > 0)); });
+</script>
+</body>
+</html>

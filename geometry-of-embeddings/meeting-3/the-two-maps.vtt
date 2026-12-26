@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:02.050 --> 00:00:06.637
+In spring I arrived in Cambridge, Massachusetts, with one suitcase. And,
+
+00:00:06.637 --> 00:00:08.103
+it turned out, one cat.
+
+00:00:13.253 --> 00:00:16.509
+The postcard came from Ada. She runs the picture room.
+
+00:00:16.509 --> 00:00:20.308
+Her network has seen millions of photographs, and not one word.
+
+00:00:21.158 --> 00:00:25.128
+Next door sits Tomas. His network has read millions of pages,
+
+00:00:25.128 --> 00:00:27.015
+and has never seen a picture.
+
+00:00:27.915 --> 00:00:29.332
+Ada: We never talk to each other.
+
+00:00:30.032 --> 00:00:31.339
+Tomas: There's a wall.
+
+00:00:32.239 --> 00:00:34.113
+Ada: And still. Look what happens.
+
+00:00:35.763 --> 00:00:39.973
+Each network makes a map. Things it finds similar go close together.
+
+00:00:39.973 --> 00:00:42.387
+Things it finds different go far apart.
+
+00:00:43.287 --> 00:00:47.890
+Nobody tells it where to put anything. And that is all a representation is,
+
+00:00:47.890 --> 00:00:50.345
+for this story: who stands next to whom.
+
+00:00:52.145 --> 00:00:55.097
+Tomas: So we put one map on top of the other.
+
+00:00:56.697 --> 00:00:57.889
+It was a mess.
+
+00:00:58.789 --> 00:01:02.528
+Ada: Of course. His map is turned around. Forget the positions.
+
+00:01:02.528 --> 00:01:04.010
+Ada: Ask for the neighbours.
+
+00:01:05.110 --> 00:01:08.902
+Take the cat. Who are its ten nearest neighbours in Ada's map?
+
+00:01:08.902 --> 00:01:10.064
+And in Tomas's map?
+
+00:01:11.064 --> 00:01:13.350
+Count the names that are on both lists.
+
+00:01:13.350 --> 00:01:17.923
+Three out of ten gives a score of zero point three. Do that for every picture,
+
+00:01:17.923 --> 00:01:19.154
+and take the average.
+
+00:01:20.904 --> 00:01:23.803
+Then came the test. Seventy-eight vision networks.
+
+00:01:23.803 --> 00:01:25.716
+Which ones agree with each other?
+
+00:01:26.516 --> 00:01:29.464
+They all looked at the same thousand photographs.
+
+00:01:29.464 --> 00:01:33.134
+And nineteen other tasks showed how capable each network was.
+
+00:01:34.034 --> 00:01:38.758
+Ada: The ones that can solve many tasks. The weak ones are all odd in their own way.
+
+00:01:39.858 --> 00:01:43.111
+Tomas: And across the wall: the better a network gets at language,
+
+00:01:43.111 --> 00:01:45.371
+Tomas: the better its map matches a picture map.
+
+00:01:47.221 --> 00:01:50.548
+That's a big claim. Plato imagined prisoners in a cave.
+
+00:01:50.548 --> 00:01:54.177
+They only ever see shadows, never the things that cast them.
+
+00:01:55.077 --> 00:01:58.706
+Ada: Photographs are one kind of shadow. Sentences are another.
+
+00:01:59.556 --> 00:02:01.293
+Tomas: If both learners are good enough,
+
+00:02:01.293 --> 00:02:04.188
+Tomas: they should work out the same thing behind the shadows.
+
+00:02:05.188 --> 00:02:08.078
+That is the Platonic Representation Hypothesis.
+
+00:02:08.078 --> 00:02:12.259
+Different networks are moving towards one shared model of the world.
+
+00:02:14.009 --> 00:02:16.485
+Why would that happen? They had three reasons.
+
+00:02:17.285 --> 00:02:20.485
+Ada: The more tasks you must solve, the fewer maps will do.
+
+00:02:21.385 --> 00:02:25.030
+Tomas: The bigger the network, the easier it is to find the good map.
+
+00:02:25.930 --> 00:02:30.143
+Ada: And big networks prefer simple maps. That leaves even less choice.
+
+00:02:31.143 --> 00:02:34.409
+These are reasons. They are not measurements. I wrote that down.
+
+00:02:36.059 --> 00:02:37.885
+Then I asked the rude question.
+
+00:02:37.885 --> 00:02:40.772
+How high is the score between words and pictures?
+
+00:02:41.572 --> 00:02:42.689
+Tomas: It goes up.
+
+00:02:43.489 --> 00:02:44.464
+How high?
+
+00:02:45.364 --> 00:02:46.780
+Ada: Zero point one six.
+
+00:02:47.680 --> 00:02:48.456
+Out of?
+
+00:02:49.456 --> 00:02:50.319
+Tomas: One.
+
+00:02:51.719 --> 00:02:55.530
+Tomas: But it is rising. Better language models score higher.
+
+00:02:57.130 --> 00:03:01.285
+Is that a lot? Seed shuffled the names, so I could see what pure luck gives.
+
+00:03:02.485 --> 00:03:06.948
+With a thousand pictures, two strangers score about zero point zero one.
+
+00:03:06.948 --> 00:03:10.791
+So this is far more than luck. And far less than the same map.
+
+00:03:11.691 --> 00:03:14.626
+The paper itself leaves open what that gap means.
+
+00:03:14.626 --> 00:03:17.621
+And luck depends on the crowd: with more pictures,
+
+00:03:17.621 --> 00:03:20.436
+the same ten neighbours are a much harder test.
+
+00:03:22.186 --> 00:03:23.884
+So what did they not show?
+
+00:03:24.584 --> 00:03:27.403
+Ada: Some things never cast a shadow in my room.
+
+00:03:27.403 --> 00:03:29.763
+Ada: Try to photograph freedom of speech.
+
+00:03:30.663 --> 00:03:36.140
+Tomas: The mathematics assumes that a picture and a sentence each describe the world completely.
+
+00:03:36.140 --> 00:03:37.494
+Tomas: Real ones lose things.
+
+00:03:38.394 --> 00:03:41.920
+Robots are not converging yet. There is too little data.
+
+00:03:42.820 --> 00:03:46.439
+And perhaps networks look alike because people build them alike.
+
+00:03:47.639 --> 00:03:52.160
+Or because they all learned from the same internet. That last worry is mine,
+
+00:03:52.160 --> 00:03:53.587
+and I marked it as mine.
+
+00:03:55.337 --> 00:03:59.891
+That evening I wrote down four sentences, from the safe one to the bold one.
+
+00:04:00.791 --> 00:04:04.473
+Ada: One. Networks that were trained separately agree more than luck.
+
+00:04:05.373 --> 00:04:09.360
+Tomas: Two. Among the networks we tested, the better ones agree more.
+
+00:04:10.260 --> 00:04:14.083
+Ada: Three. If this goes on, they will all end up in the same place.
+
+00:04:14.983 --> 00:04:18.079
+Tomas: Four. And that place is the world itself.
+
+00:04:19.179 --> 00:04:22.279
+The first two were measured. The third is a forecast.
+
+00:04:22.279 --> 00:04:26.490
+The fourth is the hypothesis. So when somebody says, the networks agree,
+
+00:04:26.490 --> 00:04:28.186
+ask which sentence they mean.
+
+00:04:29.936 --> 00:04:32.292
+Tomas: So, have they found the truth?
+
+00:04:33.292 --> 00:04:34.863
+They agree with each other.
+
+00:04:34.863 --> 00:04:38.414
+I once knew two machines that agreed about every single fish.
+
+00:04:39.614 --> 00:04:42.138
+What agreement proves, I kept as a question.
+
+00:04:43.238 --> 00:04:47.621
+Then a call came from San Francisco. Somebody had run out of space.

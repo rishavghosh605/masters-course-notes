@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Platforms | Course Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1226; border-radius: var(--pico-border-radius); margin: 1.5rem 0 0.75rem; }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--pico-muted-color); }
+main p { max-width: 68ch; }
+section { margin: 2.5rem 0 0; }
+.chapters { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; }
+.chapters li { list-style: none; margin: 0; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid transparent; border-radius: var(--pico-border-radius); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; font-family: var(--font-sans); font-size: 0.95rem; }
+.chapters button:hover { background: var(--blue-rest); }
+.chapters button:focus-visible { outline: 2px solid var(--hue-blue); outline-offset: 2px; }
+.chapters button[aria-current=true] { background: var(--blue-active); border-color: var(--hue-blue); }
+.chapters time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--pico-muted-color); }
+.chapters small { display: block; color: var(--pico-muted-color); }
+details summary { line-height: 1.45; padding: 0.35rem 0; }
+details summary small { display: block; color: var(--pico-muted-color); font-family: var(--font-sans); }
+section ol:not(.chapters) p { margin: 0.15rem 0 0; }
+section ol:not(.chapters) small { color: var(--pico-muted-color); font-family: var(--font-sans); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../../index.html">Course Notes</a> &rsaquo; <a href="../index.html">Geometry of Embeddings</a> &rsaquo; Two Platforms</p>
+  <h1>Two Platforms</h1>
+  <p class="lead">In a lost property office under London, a network matches photos with notes. It works. But on its map, all photos stand on one side, all notes on the other, and nobody in between. Who put the gap there, and should anybody close it?</p>
+
+  <video id="film" controls playsinline preload="metadata" poster="two-platforms.jpg" src="two-platforms.mp4"><track kind="subtitles" srclang="en" label="English" src="two-platforms.vtt"></video>
+  <p><a href="two-platforms.mp4" download>Download the film</a> (mp4, 5:25 min, 31 MB) or the <a href="two-platforms.vtt" download>subtitles</a>. Meeting 6.</p>
+
+  <section>
+    <h2>Chapters</h2>
+    <ol class="chapters">
+    <li><button type="button" data-t="0"><time>0:00</time><span>A short stop in London</span></button></li>
+    <li><button type="button" data-t="11.8"><time>0:12</time><span>Lost property</span></button></li>
+    <li><button type="button" data-t="35.4"><time>0:35</time><span>The matching game<small>how CLIP is trained</small></span></button></li>
+    <li><button type="button" data-t="65.0"><time>1:05</time><span>Two platforms<small>claim: the modality gap</small></span></button></li>
+    <li><button type="button" data-t="95.4"><time>1:35</time><span>The first suspect<small>evidence: untrained networks</small></span></button></li>
+    <li><button type="button" data-t="109.0"><time>1:49</time><span>One narrow beam<small>the cone effect</small></span></button></li>
+    <li><button type="button" data-t="141.5"><time>2:21</time><span>Closer than the others<small>the training objective, temperature</small></span></button></li>
+    <li><button type="button" data-t="176.7"><time>2:56</time><span>The start or the training?<small>compared with what</small></span></button></li>
+    <li><button type="button" data-t="201.8"><time>3:22</time><span>Should we close it?<small>size of the effect</small></span></button></li>
+    <li><button type="button" data-t="227.9"><time>3:48</time><span>What was not shown<small>limitations</small></span></button></li>
+    <li><button type="button" data-t="259.2"><time>4:19</time><span>Four sentences on a wall<small>nearby claims</small></span></button></li>
+    <li><button type="button" data-t="282.9"><time>4:43</time><span>The same neighbours?<small>link to the Platonic papers</small></span></button></li>
+    <li><button type="button" data-t="303.8"><time>5:04</time><span>Three words on the platform</span></button></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Say it back without the film</h2><p>Answer out loud first, then open the card.</p><div><details><summary><small>Background</small>What does the contrastive game reward?</summary><p>For a batch of pairs, the matching image and text should be more similar than all wrong combinations, in both directions. It is about being closer than the others, not about being close.</p></details><details><summary><small>Claim</small>What is the modality gap?</summary><p>In models such as CLIP, image embeddings and text embeddings lie in two separate regions of the shared space. The gap is measured as the distance between the two centres: 0.82 in CLIP.</p></details><details><summary><small>Evidence</small>Why are different kinds of data not the main cause?</summary><p>The gap is already there with random weights, before any training. And randomly started copies of the same network, given the same data, also land in different regions.</p></details><details><summary><small>Mechanism</small>What is the cone effect?</summary><p>A deep network puts all its outputs in a narrow cone. In an untrained ResNet the average cosine similarity between any two images is 0.99, and with pure noise as input it is even higher. Two networks with different starts have two different cones.</p></details><details><summary><small>Mechanism</small>What does temperature do?</summary><p>At CLIP’s low temperature (1/100), moving the two groups together raises the loss, and 0.82 is the minimum. At high temperature, closing the gap becomes better. Fine-tuning at high temperature reduced the gap.</p></details><details><summary><small>Compared with what</small>Which experiment separates start and training?</summary><p>A model with the normal start went from 1.19 to 1.30. A model whose gap was removed first went from 0.04 to 0.75. So the training opens a gap by itself, but the start still matters.</p></details><details><summary><small>Size of the effect</small>Does the gap matter for tasks?</summary><p>Shifting it improved five zero-shot scores a little, for example 90.1% to 90.8% on CIFAR10. The best direction differed between tasks. A wider gap (0.97) lowered the measured rate of offensive labels; far too small or too large made other errors worse.</p></details><details><summary><small>Limitation</small>Name three limits.</summary><p>The task results come from shifting embeddings by hand after training. The theory concerns networks with random weights. The role of mismatched pairs was shown in a simulation with six pairs.</p></details><details><summary><small>Conclusion</small>Is the gap a mistake?</summary><p>The paper does not say so. It writes that it is not clear that having no gap would be desirable.</p></details></div>
+  </section>
+
+  <section>
+    <h2>What is real</h2><p>The gap, its two causes, the experiments and all numbers come from Liang, Zhang, Kwon, Yeung and Zou (2022), <a href="https://arxiv.org/abs/2203.02053">Mind the Gap: Understanding the Modality Gap in Multi-modal Contrastive Representation Learning</a>. The matching game and the 400 million pairs come from Radford et al. (2021), <a href="https://arxiv.org/abs/2103.00020">Learning Transferable Visual Models From Natural Language Supervision</a>. The curve of the error, the dots and the slider for offensive labels are sketches. That the rule only asks for “closer than the others”, and that a gap does not tell you who stands next to whom, are comments made in the film. Percy, his office and the tuba are invented.</p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="../index.html">&larr; Geometry of Embeddings</a>
+  </footer>
+</main>
+<script>
+const film = document.getElementById('film'), jumps = [...document.querySelectorAll('.chapters button')];
+jumps.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); film.scrollIntoView({ block: 'start' }); }));
+film.addEventListener('timeupdate', () => { let k = 0; jumps.forEach((b, i) => { if (film.currentTime >= +b.dataset.t - 0.05) k = i; }); jumps.forEach((b, i) => b.setAttribute('aria-current', i === k && film.currentTime > 0)); });
+</script>
+</body>
+</html>

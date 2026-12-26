@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:02.050 --> 00:00:06.253
+In my first week at the lab in Zurich, I lost a bet that nobody could win.
+
+00:00:11.003 --> 00:00:13.548
+Jonas: Two machines. Both of them print fish.
+
+00:00:13.898 --> 00:00:18.003
+Jonas: One is honest. It has one knob for colour, and one knob for size.
+
+00:00:18.353 --> 00:00:21.865
+Jonas: The other one is a mess. Every knob changes both.
+
+00:00:22.365 --> 00:00:23.433
+Which is which?
+
+00:00:23.733 --> 00:00:26.991
+Jonas: You tell me. Loser buys the coffee. For a year.
+
+00:00:27.591 --> 00:00:30.595
+That was Jonas. The lids were locked. The knobs were hidden.
+
+00:00:30.595 --> 00:00:32.298
+All I would ever get was the fish.
+
+00:00:32.698 --> 00:00:35.314
+And this was Seed, the lab cat. Remember the cat.
+
+00:00:36.464 --> 00:00:40.008
+Play along. Here are the fish from both machines. Which one is honest?
+
+00:00:45.208 --> 00:00:47.242
+If you're not sure, good. You're ahead of me.
+
+00:00:48.392 --> 00:00:52.179
+Here is why anybody cares. A picture has thousands of pixels,
+
+00:00:52.179 --> 00:00:53.545
+but only a few causes.
+
+00:00:53.945 --> 00:00:57.239
+What colour. How big. Where it stands. Where the light comes from.
+
+00:00:57.839 --> 00:01:02.753
+Now imagine a network that finds those causes alone. No labels, only pictures.
+
+00:01:02.753 --> 00:01:05.022
+And inside, one knob for each cause.
+
+00:01:05.372 --> 00:01:09.338
+That is called a disentangled representation. And the great hope was:
+
+00:01:09.338 --> 00:01:12.960
+show it enough pictures, and the causes fall out by themselves.
+
+00:01:14.210 --> 00:01:17.352
+So I collected fish. Ten. A hundred. Ten thousand.
+
+00:01:17.752 --> 00:01:20.808
+I counted the big ones. I counted the orange ones.
+
+00:01:20.808 --> 00:01:24.475
+I counted the big orange ones. The two piles always matched.
+
+00:01:24.975 --> 00:01:26.183
+Jonas: How's it going?
+
+00:01:26.433 --> 00:01:27.705
+I need more fish.
+
+00:01:28.005 --> 00:01:30.137
+Jonas: You will always need more fish.
+
+00:01:31.537 --> 00:01:35.095
+Then, at three in the morning, Seed pushed my snow globe off the shelf.
+
+00:01:35.995 --> 00:01:38.750
+I caught it. I turned it. And I stopped breathing.
+
+00:01:39.350 --> 00:01:42.845
+Every flake had moved. But the cloud looked exactly the same.
+
+00:01:44.045 --> 00:01:48.116
+Let every flake be one fish. Left to right is the first knob: colour.
+
+00:01:48.116 --> 00:01:50.300
+Up and down is the second knob: size.
+
+00:01:50.800 --> 00:01:54.721
+Turn one knob, and only one thing changes. That's the honest machine.
+
+00:01:55.621 --> 00:01:58.219
+Now I turn the globe, and keep the knobs where they are.
+
+00:01:59.719 --> 00:02:03.708
+Turn the same knob now. Colour and size change together. That's the mess.
+
+00:02:04.608 --> 00:02:08.896
+Two different machines. One identical cloud. So, exactly the same fish.
+
+00:02:10.246 --> 00:02:13.405
+That is the heart of the theorem. For every honest machine,
+
+00:02:13.405 --> 00:02:17.368
+there are infinitely many mixed ones that print exactly the same pictures.
+
+00:02:17.768 --> 00:02:20.932
+And not only for round clouds. It needs one condition:
+
+00:02:20.932 --> 00:02:23.803
+the true causes vary independently of each other.
+
+00:02:24.303 --> 00:02:28.040
+So a million more fish would not help. The answer is not in the fish.
+
+00:02:29.290 --> 00:02:30.935
+Nobody can win this bet.
+
+00:02:31.335 --> 00:02:33.063
+Jonas: No. That's why I offered it.
+
+00:02:33.963 --> 00:02:38.978
+Jonas: But that's only maths. In practice, these methods work. I've seen the scores.
+
+00:02:39.378 --> 00:02:40.738
+Then let's test it.
+
+00:02:41.638 --> 00:02:46.460
+Six methods. Six settings for each. Fifty random starts. Seven data sets.
+
+00:02:46.960 --> 00:02:50.447
+More than twelve thousand networks. Every window is one of them.
+
+00:02:50.447 --> 00:02:53.880
+The brighter it is, the better its knobs match the true causes.
+
+00:02:54.280 --> 00:02:57.209
+We could only score them because, for these data sets,
+
+00:02:57.209 --> 00:03:00.300
+somebody already knew the true causes. Keep that in mind.
+
+00:03:01.350 --> 00:03:05.501
+Jonas: There! Look at that one. One knob, one cause. I told you it works.
+
+00:03:05.901 --> 00:03:10.419
+It was beautiful. So I ran it again. Same method, same setting, same data.
+
+00:03:10.419 --> 00:03:12.556
+Only the random seed was different.
+
+00:03:14.056 --> 00:03:15.401
+And it fell apart.
+
+00:03:16.751 --> 00:03:18.671
+What decides the score? On average,
+
+00:03:18.671 --> 00:03:22.567
+the choice of method explained thirty-seven percent of the differences.
+
+00:03:22.967 --> 00:03:25.825
+Method and setting together: fifty-nine percent.
+
+00:03:26.225 --> 00:03:27.730
+And the rest was the cat.
+
+00:03:29.380 --> 00:03:33.245
+Jonas: Fine. Then keep the good runs, and throw away the bad ones.
+
+00:03:33.595 --> 00:03:37.491
+How? To see which run is good, I need the true causes. And if I had those,
+
+00:03:37.491 --> 00:03:38.912
+I wouldn't need the method.
+
+00:03:39.512 --> 00:03:43.431
+Could we copy a good model's recipe from data where the answers are known?
+
+00:03:43.431 --> 00:03:46.609
+Compare it with picking at random, which wins half the time.
+
+00:03:47.109 --> 00:03:51.239
+New data: fifty-nine percent. New data and a new score: fifty-five.
+
+00:03:51.239 --> 00:03:52.410
+Almost a coin flip.
+
+00:03:53.760 --> 00:03:57.372
+So I wrote my conclusion on the board. In very large letters.
+
+00:03:58.972 --> 00:04:00.670
+Jonas: That's not what you showed.
+
+00:04:01.170 --> 00:04:04.382
+Jonas: The theorem says: impossible without assumptions.
+
+00:04:04.382 --> 00:04:09.430
+Jonas: The world is not just any machine. It has structure, and a method may use it.
+
+00:04:09.930 --> 00:04:12.086
+He was right. I hate it when he's right.
+
+00:04:13.086 --> 00:04:15.077
+So I wrote down what we had not shown.
+
+00:04:15.377 --> 00:04:17.824
+One. Six methods, but all from one family.
+
+00:04:17.824 --> 00:04:21.785
+And we fixed the settings in advance. Other choices might do better.
+
+00:04:22.235 --> 00:04:27.151
+Two. Seven tidy data sets, with known causes. The real world is not that tidy.
+
+00:04:27.601 --> 00:04:31.033
+Three. The theorem needs independent causes. In real life,
+
+00:04:31.033 --> 00:04:32.690
+big fish are often old fish.
+
+00:04:33.140 --> 00:04:34.423
+And one more surprise:
+
+00:04:34.423 --> 00:04:38.739
+tidier knobs did not clearly make the next task easier to learn. At least,
+
+00:04:38.739 --> 00:04:40.256
+not in the tasks we tried.
+
+00:04:41.506 --> 00:04:43.079
+Jonas: So how do you win the bet?
+
+00:04:43.479 --> 00:04:46.600
+Not with more fish. You need something that is not a fish.
+
+00:04:47.300 --> 00:04:50.253
+A few labels. Or a belief about how the world is built,
+
+00:04:50.253 --> 00:04:51.971
+put into the machine on purpose.
+
+00:04:52.571 --> 00:04:53.656
+Jonas: That's cheating.
+
+00:04:54.056 --> 00:04:57.516
+Everybody brings an assumption. The honest ones write it down.
+
+00:04:59.366 --> 00:05:03.326
+In spring, a postcard came from another lab. Their networks had never met.
+
+00:05:03.326 --> 00:05:05.895
+And they were starting to agree with each other.
+
+00:05:06.495 --> 00:05:10.346
+I looked at our two machines. They had agreed about every single fish.
+
+00:05:11.246 --> 00:05:12.659
+So I packed my bag.

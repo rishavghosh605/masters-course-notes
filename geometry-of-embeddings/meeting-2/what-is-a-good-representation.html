@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is a Good Representation? | Course Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1226; border-radius: var(--pico-border-radius); margin: 1.5rem 0 0.75rem; }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--pico-muted-color); }
+main p { max-width: 68ch; }
+section { margin: 2.5rem 0 0; }
+.chapters { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; }
+.chapters li { list-style: none; margin: 0; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid transparent; border-radius: var(--pico-border-radius); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; font-family: var(--font-sans); font-size: 0.95rem; }
+.chapters button:hover { background: var(--blue-rest); }
+.chapters button:focus-visible { outline: 2px solid var(--hue-blue); outline-offset: 2px; }
+.chapters button[aria-current=true] { background: var(--blue-active); border-color: var(--hue-blue); }
+.chapters time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--pico-muted-color); }
+.chapters small { display: block; color: var(--pico-muted-color); }
+details summary { line-height: 1.45; padding: 0.35rem 0; }
+details summary small { display: block; color: var(--pico-muted-color); font-family: var(--font-sans); }
+section ol:not(.chapters) p { margin: 0.15rem 0 0; }
+section ol:not(.chapters) small { color: var(--pico-muted-color); font-family: var(--font-sans); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../../index.html">Course Notes</a> &rsaquo; <a href="../index.html">Geometry of Embeddings</a> &rsaquo; What Is a Good Representation?</p>
+  <h1>What Is a Good Representation?</h1>
+  <p class="lead">Mira can say all ten bets in her sleep. She still cannot say what makes a representation good. So she goes to Montreal, and then around the world, with a professor who pays one cookie for every prior that fails.</p>
+
+  <video id="film" controls playsinline preload="metadata" poster="what-is-a-good-representation.jpg" src="what-is-a-good-representation.mp4"><track kind="subtitles" srclang="en" label="English" src="what-is-a-good-representation.vtt"></video>
+  <p><a href="what-is-a-good-representation.mp4" download>Download the film</a> (mp4, 27:46 min, 76 MB) or the <a href="what-is-a-good-representation.vtt" download>subtitles</a>. Meeting 2.</p>
+
+  <section>
+    <h2>The paper’s answers, in one place</h2><ol><li><div><b>Useful</b><p>It makes it easier to build a classifier or another predictor on top.</p><small>Section 1</small></div></li><li><div><b>Captures the causes</b><p>For a probabilistic model: it often captures the posterior distribution of the underlying explanatory factors, given the input.</p><small>Section 1</small></div></li><li><div><b>Expressive</b><p>A reasonably sized representation can tell a huge number of inputs apart. That is why it should be distributed.</p><small>Section 3.3</small></div></li><li><div><b>Abstract</b><p>Higher levels are generally invariant to most local changes of the input.</p><small>Section 3.4</small></div></li><li><div><b>Disentangled</b><p>It separates as many factors of variation as possible and discards as little information as is practical. The paper calls this its proposal, and leaves open how to train for it.</p><small>Sections 3.5 and 3.6</small></div></li></ol><p>The paper never writes these five as one list. The film collects them.</p>
+  </section>
+
+  <section>
+    <h2>Chapters</h2>
+    <ol class="chapters">
+    <li><button type="button" data-t="0"><time>0:00</time><span>Montreal</span></button></li>
+    <li><button type="button" data-t="44"><time>0:44</time><span>What is a representation?</span></button></li>
+    <li><button type="button" data-t="83"><time>1:23</time><span>Three answers to &ldquo;good&rdquo;<small>Sections 1 and 3.6</small></span></button></li>
+    <li><button type="button" data-t="154"><time>2:34</time><span>Why we need priors<small>Section 3.1</small></span></button></li>
+    <li><button type="button" data-t="197"><time>3:17</time><span>A cookie for every failure</span></button></li>
+    <li><button type="button" data-t="217"><time>3:37</time><span>Ireland: smoothness<small>prior 1, Section 3.1</small></span></button></li>
+    <li><button type="button" data-t="264"><time>4:24</time><span>Wrinkles<small>Section 3.2</small></span></button></li>
+    <li><button type="button" data-t="283"><time>4:43</time><span>Marrakesh: ten billion cups<small>curse of dimensionality, Section 3.2</small></span></button></li>
+    <li><button type="button" data-t="353"><time>5:53</time><span>Java: the shadow theatre<small>prior 2: multiple explanatory factors</small></span></button></li>
+    <li><button type="button" data-t="408"><time>6:48</time><span>Ten lights<small>distributed representations, Section 3.3</small></span></button></li>
+    <li><button type="button" data-t="501"><time>8:21</time><span>Kyoto: from strokes to a poem<small>prior 3: hierarchical organization</small></span></button></li>
+    <li><button type="button" data-t="555"><time>9:15</time><span>What is shown about depth<small>Section 3.4</small></span></button></li>
+    <li><button type="button" data-t="580"><time>9:40</time><span>Costa Rica: birds without names<small>prior 4: semi-supervised learning</small></span></button></li>
+    <li><button type="button" data-t="640"><time>10:40</time><span>Kenya: three questions, one track<small>prior 5: shared factors across tasks</small></span></button></li>
+    <li><button type="button" data-t="702"><time>11:42</time><span>Four or five? Your turn</span></button></li>
+    <li><button type="button" data-t="731"><time>12:11</time><span>Rapa Nui: walk around a statue<small>prior 6: manifolds</small></span></button></li>
+    <li><button type="button" data-t="822"><time>13:42</time><span>Greece: islands<small>prior 7: natural clustering</small></span></button></li>
+    <li><button type="button" data-t="896"><time>14:56</time><span>Rajasthan: a tiger in the grass<small>prior 8: temporal and spatial coherence</small></span></button></li>
+    <li><button type="button" data-t="965"><time>16:05</time><span>The laziest representation<small>why slowness needs a partner</small></span></button></li>
+    <li><button type="button" data-t="990"><time>16:30</time><span>New Orleans: three keys of eighty-eight<small>prior 9: sparsity</small></span></button></li>
+    <li><button type="button" data-t="1060"><time>17:40</time><span>Pisa: a spring<small>prior 10: simplicity of factor dependencies</small></span></button></li>
+    <li><button type="button" data-t="1133"><time>18:53</time><span>What the ten say together<small>Sections 3.1 and 12</small></span></button></li>
+    <li><button type="button" data-t="1190"><time>19:50</time><span>What makes a representation good?<small>five answers, one photo</small></span></button></li>
+    <li><button type="button" data-t="1257"><time>20:57</time><span>Invariant or disentangled?<small>Sections 3.5 and 11.4</small></span></button></li>
+    <li><button type="button" data-t="1339"><time>22:19</time><span>How do we train for good?<small>Section 3.6</small></span></button></li>
+    <li><button type="button" data-t="1397"><time>23:17</time><span>The evidence<small>compared with what</small></span></button></li>
+    <li><button type="button" data-t="1472"><time>24:32</time><span>Assumed, and left open<small>assumptions, gaps</small></span></button></li>
+    <li><button type="button" data-t="1521"><time>25:21</time><span>Six years later<small>Locatello et al. (2019)</small></span></button></li>
+    <li><button type="button" data-t="1572"><time>26:12</time><span>From safe to bold<small>nearby claims</small></span></button></li>
+    <li><button type="button" data-t="1611"><time>26:51</time><span>Three questions to ask<small>your turn</small></span></button></li>
+    <li><button type="button" data-t="1633"><time>27:13</time><span>The last cookie</span></button></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>From the place to the paper</h2><div class="scroll"><table><thead><tr><th>Place</th><th>Name in Section 3.1</th><th>Small words</th><th>Where the film makes it fail</th></tr></thead><tbody><tr><td>Ireland</td><td>Smoothness</td><td>generally</td><td>at the cliff: one step, a big change</td></tr><tr><td>Java</td><td>Multiple explanatory factors</td><td>for the most part</td><td>when two factors always come together</td></tr><tr><td>Kyoto</td><td>A hierarchical organization of explanatory factors</td><td>can be, potentially</td><td>depth is proven to help for some families of functions</td></tr><tr><td>Costa Rica</td><td>Semi-supervised learning</td><td>a subset, tend to</td><td>when the label hangs on something the inputs do not show</td></tr><tr><td>Kenya</td><td>Shared factors across tasks</td><td></td><td>with a task that shares nothing</td></tr><tr><td>Rapa Nui</td><td>Manifolds</td><td>near</td><td>unknown number of directions, noise</td></tr><tr><td>Greece</td><td>Natural clustering</td><td>in general, tend to</td><td>when categories blend, like evening and night</td></tr><tr><td>Rajasthan</td><td>Temporal and spatial coherence</td><td>tend to, many</td><td>a constant representation is perfectly slow and useless</td></tr><tr><td>New Orleans</td><td>Sparsity</td><td>only a small fraction</td><td>when everything matters all the time, like the weather</td></tr><tr><td>Pisa</td><td>Simplicity of factor dependencies</td><td>typically linear</td><td>pull the spring too far</td></tr></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Say it back without the film</h2><p>Answer out loud first, then open the card.</p><div><details><summary><small>Good</small>Name the paper’s answers to: what makes a representation good?</summary><p>Useful for a later predictor. For a probabilistic model, it captures the posterior of the explanatory factors. Expressive. Abstract at higher levels. Disentangled. The paper does not put them in one list; the film does.</p></details><details><summary><small>Key distinction</small>Invariant features or disentangled factors: what is the central difference?</summary><p>The preservation of information. A fully invariant feature has lost the factor. A disentangled representation keeps it, separated from the others. You can go from disentangled to invariant, not back.</p></details><details><summary><small>Key sentence</small>What would the authors really like, and why is that hard?</summary><p>Features that are invariant to what is irrelevant and that disentangle what is relevant (Section 11.4). It is often difficult to know before which factors will be relevant for the task.</p></details><details><summary><small>Argument</small>Why is smoothness not enough?</summary><p>Learners that only use local generalization need examples for every wrinkle of the target function. In raw input space the number of wrinkles may grow exponentially with the number of relevant interacting factors.</p></details><details><summary><small>Argument</small>What do N and k mean in the claim about distributed representations?</summary><p>With O(N) parameters, one-hot methods distinguish O(N) regions. Distributed ones can represent up to O(2^k) regions, where k is the number of features that can be active together. It is a statement about capacity, not about learning.</p></details><details><summary><small>Careful</small>Is a distributed representation already disentangled?</summary><p>No. Distributed means that features can vary in combination. A single feature can still mix many factors. The paper asks for both.</p></details><details><summary><small>Mix-up</small>Semi-supervised or shared across tasks?</summary><p>Semi-supervised: factors shared between the inputs X and one target Y. Shared across tasks: factors shared between many targets.</p></details><details><summary><small>Failure</small>How do you beat the temporal coherence prior?</summary><p>With a representation that never changes. The slowness penalty is zero and it carries no information, so the penalty needs a second criterion that keeps information.</p></details><details><summary><small>Tension</small>Which two statements about the factors are hard to put together?</summary><p>Section 3.5: they tend to change independently of each other. Prior 10: they are related through simple dependencies.</p></details><details><summary><small>Evidence</small>Why does the ImageNet result not support one single prior?</summary><p>The network was trained with labels, and Section 10.1 lists many things that helped. The paper leaves it to future work which of them matter most.</p></details><details><summary><small>Later</small>What did Locatello et al. (2019) add?</summary><p>Without inductive biases on both models and data, unsupervised disentanglement cannot be guaranteed. And they did not find evidence that higher disentanglement scores mean fewer examples later, in the setting they studied.</p></details></div>
+  </section>
+
+  <section>
+    <h2>What is real</h2><p>The yellow cards quote Bengio, Courville and Vincent (2013), <a href="https://arxiv.org/abs/1206.5538">Representation Learning: A Review and New Perspectives</a>, with the section. The scene “Six years later” uses Locatello et al. (2019), <a href="https://arxiv.org/abs/1811.12359">Challenging Common Assumptions in the Unsupervised Learning of Disentangled Representations</a>. The script went through three review rounds by an AI reviewer against the full text of the paper; it is not a substitute for reading Section 3. The list of five answers, the cookies (the cases where a prior fails), the tension between independent and linked factors, and the places are the film’s own. Professor Prior is invented. She is not one of the authors.</p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="../index.html">&larr; Geometry of Embeddings</a>
+  </footer>
+</main>
+<script>
+const film = document.getElementById('film'), jumps = [...document.querySelectorAll('.chapters button')];
+jumps.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); film.scrollIntoView({ block: 'start' }); }));
+film.addEventListener('timeupdate', () => { let k = 0; jumps.forEach((b, i) => { if (film.currentTime >= +b.dataset.t - 0.05) k = i; }); jumps.forEach((b, i) => b.setAttribute('aria-current', i === k && film.currentTime > 0)); });
+</script>
+</body>
+</html>

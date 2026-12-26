@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:02.050 --> 00:00:05.755
+San Francisco. You could hear the sea, but you could not see it.
+
+00:00:10.905 --> 00:00:14.429
+Ines: You're the network person? Good. I'm Ines. I run the lighthouse.
+
+00:00:15.229 --> 00:00:20.393
+Ines: The harbour sends me news over a cable. Whale. Storm. Ferry. Fog. Birds.
+
+00:00:20.393 --> 00:00:21.756
+Ines: Five kinds of news.
+
+00:00:22.656 --> 00:00:24.318
+Ines: And the cable has two wires.
+
+00:00:25.418 --> 00:00:29.798
+Two wires. Five messages. And one cat, already sitting on the cable.
+
+00:00:31.448 --> 00:00:35.626
+The obvious plan: one wire for each message. Wire one says whale.
+
+00:00:35.626 --> 00:00:39.998
+Wire two says storm. Clear and simple. And the other three are lost.
+
+00:00:40.798 --> 00:00:43.965
+Ines: I missed a ferry that way. It was not a small ferry.
+
+00:00:44.965 --> 00:00:47.781
+But on a busy day, that is still the best plan.
+
+00:00:47.781 --> 00:00:52.216
+When everything happens at once, you keep the two most important messages,
+
+00:00:52.216 --> 00:00:53.295
+and drop the rest.
+
+00:00:54.945 --> 00:00:59.039
+Most days are not busy. Most of the time, nothing happens at all.
+
+00:00:59.039 --> 00:01:01.118
+So I drew the two wires as a map.
+
+00:01:02.018 --> 00:01:06.130
+Now a message is an arrow: a bit of wire one, and a bit of wire two.
+
+00:01:06.130 --> 00:01:09.274
+And five arrows fit, if they spread out like a star.
+
+00:01:10.924 --> 00:01:14.347
+They are not at right angles. So when the harbour says whale,
+
+00:01:14.347 --> 00:01:18.107
+the lighthouse hears a loud whale. And its two neighbours, faintly.
+
+00:01:18.907 --> 00:01:19.667
+Ines: Ghosts.
+
+00:01:20.467 --> 00:01:24.927
+So we add one rule: ignore everything that is faint. And the ghosts are gone.
+
+00:01:26.227 --> 00:01:30.545
+Except when two messages come at the same moment. Whale and ferry together,
+
+00:01:30.545 --> 00:01:32.445
+and the lighthouse hears a storm.
+
+00:01:33.645 --> 00:01:37.761
+That is the price. But if messages are rare, you almost never pay it.
+
+00:01:39.311 --> 00:01:43.482
+The trick has a name: superposition. More features than dimensions,
+
+00:01:43.482 --> 00:01:46.158
+stored as directions that overlap a little.
+
+00:01:47.458 --> 00:01:51.497
+Nothing is lost by accident here. The messages are all still there.
+
+00:01:51.497 --> 00:01:53.064
+They just share the wires.
+
+00:01:54.964 --> 00:01:59.492
+Does a network find this trick by itself? In the paper, they built a tiny one.
+
+00:01:59.492 --> 00:02:03.554
+Five numbers go in, are squeezed through two, and must come out again.
+
+00:02:04.454 --> 00:02:07.659
+And they turned one dial: how rare each feature is.
+
+00:02:08.659 --> 00:02:12.733
+Important features cost more when they go wrong. So if there is no room,
+
+00:02:12.733 --> 00:02:14.205
+the network has to choose.
+
+00:02:15.205 --> 00:02:18.599
+Features everywhere: the network keeps two, and drops three.
+
+00:02:19.899 --> 00:02:23.886
+Rarer: it keeps four, in pairs that point in opposite directions.
+
+00:02:25.186 --> 00:02:28.852
+Rarer still: all five. A pentagon. Nobody told it to.
+
+00:02:30.252 --> 00:02:33.707
+Neighbours in the pentagon are seventy-two degrees apart.
+
+00:02:33.707 --> 00:02:37.585
+So each one hears about a third of the other. That is the ghost.
+
+00:02:39.335 --> 00:02:40.437
+Ines: Compared with what?
+
+00:02:41.237 --> 00:02:44.888
+With the same network, without the rule that ignores faint signals.
+
+00:02:44.888 --> 00:02:48.430
+That one never learned the trick, however rare the features were.
+
+00:02:49.730 --> 00:02:51.971
+So rare features alone are not enough.
+
+00:02:51.971 --> 00:02:55.097
+You also need a reader who can ignore the faint ones.
+
+00:02:56.847 --> 00:03:01.119
+Now watch one wire alone. It moves for whales. It moves for birds.
+
+00:03:01.119 --> 00:03:02.219
+It moves for fog.
+
+00:03:03.119 --> 00:03:07.955
+That may be one reason why single neurons in real networks are so confusing.
+
+00:03:07.955 --> 00:03:09.800
+One neuron, several meanings.
+
+00:03:11.100 --> 00:03:15.471
+But careful with the two words. One neuron that answers to many things:
+
+00:03:15.471 --> 00:03:19.288
+that is what you see. Superposition is one explanation for it.
+
+00:03:21.038 --> 00:03:24.216
+Then I sorted the recipe. What is a fact about the world,
+
+00:03:24.216 --> 00:03:26.000
+and what did the builder choose?
+
+00:03:26.900 --> 00:03:29.095
+Rare messages: that is the weather.
+
+00:03:29.995 --> 00:03:32.986
+Ignoring faint signals: that is the wiring.
+
+00:03:33.886 --> 00:03:35.950
+Ines: And how important each message is?
+
+00:03:36.750 --> 00:03:38.642
+Good question. You decide.
+
+00:03:41.692 --> 00:03:44.359
+Ines: So this is how the big language models work!
+
+00:03:45.159 --> 00:03:45.994
+Slowly.
+
+00:03:47.444 --> 00:03:51.419
+In the toy, we made the messages ourselves. We knew there were five.
+
+00:03:51.419 --> 00:03:54.167
+In a language model, nobody hands you the list.
+
+00:03:55.067 --> 00:03:59.366
+In this experiment, each message came by its own dice. In real text,
+
+00:03:59.366 --> 00:04:03.665
+things come together. The paper tries that too, but again with toys.
+
+00:04:04.565 --> 00:04:09.432
+The beautiful pentagon is the part the authors trust least to show up in a big model.
+
+00:04:10.332 --> 00:04:12.327
+They did look at real networks.
+
+00:04:12.327 --> 00:04:17.280
+Many neurons there do answer to several unrelated things. That fits the idea.
+
+00:04:17.280 --> 00:04:18.631
+It does not prove it.
+
+00:04:20.381 --> 00:04:22.750
+So I put three sentences on the wall.
+
+00:04:23.550 --> 00:04:27.874
+One. A small network can store more features than it has wires. Shown,
+
+00:04:27.874 --> 00:04:28.554
+in the toy.
+
+00:04:29.454 --> 00:04:33.442
+Two. Large networks do the same. There are hints, and it is plausible.
+
+00:04:34.342 --> 00:04:38.459
+Three. Every confusing neuron is confusing for this reason. That,
+
+00:04:38.459 --> 00:04:39.535
+nobody has shown.
+
+00:04:40.435 --> 00:04:42.191
+Ines: I was about to say number three.
+
+00:04:42.991 --> 00:04:45.709
+Everybody is always about to say number three.
+
+00:04:47.459 --> 00:04:48.909
+Ines: So when would you bet on it?
+
+00:04:49.709 --> 00:04:52.004
+When things are rare. When space is short.
+
+00:04:52.004 --> 00:04:54.464
+And when the reader can ignore what is faint.
+
+00:04:55.364 --> 00:04:58.179
+And I would say, in advance, what would prove me wrong.
+
+00:04:58.979 --> 00:04:59.809
+Ines: What would?
+
+00:05:00.609 --> 00:05:02.510
+I'm still writing that part.
+
+00:05:04.260 --> 00:05:08.969
+At the end of October, my phone rang. The museum in Cambridge had two skulls.
+
+00:05:08.969 --> 00:05:10.621
+And one of them was a fake.

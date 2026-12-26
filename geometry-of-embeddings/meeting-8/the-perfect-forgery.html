@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Perfect Forgery | Course Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1226; border-radius: var(--pico-border-radius); margin: 1.5rem 0 0.75rem; }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--pico-muted-color); }
+main p { max-width: 68ch; }
+section { margin: 2.5rem 0 0; }
+.chapters { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; }
+.chapters li { list-style: none; margin: 0; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid transparent; border-radius: var(--pico-border-radius); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; font-family: var(--font-sans); font-size: 0.95rem; }
+.chapters button:hover { background: var(--blue-rest); }
+.chapters button:focus-visible { outline: 2px solid var(--hue-blue); outline-offset: 2px; }
+.chapters button[aria-current=true] { background: var(--blue-active); border-color: var(--hue-blue); }
+.chapters time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--pico-muted-color); }
+.chapters small { display: block; color: var(--pico-muted-color); }
+details summary { line-height: 1.45; padding: 0.35rem 0; }
+details summary small { display: block; color: var(--pico-muted-color); font-family: var(--font-sans); }
+section ol:not(.chapters) p { margin: 0.15rem 0 0; }
+section ol:not(.chapters) small { color: var(--pico-muted-color); font-family: var(--font-sans); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../../index.html">Course Notes</a> &rsaquo; <a href="../index.html">Geometry of Embeddings</a> &rsaquo; The Perfect Forgery</p>
+  <h1>The Perfect Forgery</h1>
+  <p class="lead">Two skulls hang in a museum. No eye can tell them apart. Then somebody turns one single weight behind each canvas, and one of them winks.</p>
+
+  <video id="film" controls playsinline preload="metadata" poster="the-perfect-forgery.jpg" src="the-perfect-forgery.mp4"><track kind="subtitles" srclang="en" label="English" src="the-perfect-forgery.vtt"></video>
+  <p><a href="the-perfect-forgery.mp4" download>Download the film</a> (mp4, 4:33 min, 24 MB) or the <a href="the-perfect-forgery.vtt" download>subtitles</a>. Meeting 8.</p>
+
+  <section>
+    <h2>Chapters</h2>
+    <ol class="chapters">
+    <li><button type="button" data-t="0"><time>0:00</time><span>Halloween</span></button></li>
+    <li><button type="button" data-t="10.6"><time>0:10</time><span>Two skulls</span></button></li>
+    <li><button type="button" data-t="23.2"><time>0:23</time><span>Your turn: which one is the fake?</span></button></li>
+    <li><button type="button" data-t="34.1"><time>0:34</time><span>Two roads to one picture<small>what was compared</small></span></button></li>
+    <li><button type="button" data-t="60.5"><time>1:00</time><span>Why care?</span></button></li>
+    <li><button type="button" data-t="70.4"><time>1:10</time><span>Behind the canvas<small>evidence</small></span></button></li>
+    <li><button type="button" data-t="91.8"><time>1:31</time><span>Turn one weight<small>evidence</small></span></button></li>
+    <li><button type="button" data-t="114.0"><time>1:54</time><span>Unified or fractured<small>claim</small></span></button></li>
+    <li><button type="button" data-t="143.4"><time>2:23</time><span>Was it a fair fight?<small>compared with what</small></span></button></li>
+    <li><button type="button" data-t="174.6"><time>2:54</time><span>What still worries Mira<small>limitations</small></span></button></li>
+    <li><button type="button" data-t="201.6"><time>3:21</time><span>Which sentence was shown?<small>nearby claims</small></span></button></li>
+    <li><button type="button" data-t="234.1"><time>3:54</time><span>Better at what?<small>definition of better</small></span></button></li>
+    <li><button type="button" data-t="247.7"><time>4:07</time><span>A fair contest<small>gap</small></span></button></li>
+    <li><button type="button" data-t="256.5"><time>4:16</time><span>A postcard from Montreal<small>link to Bengio</small></span></button></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Say it back without the film</h2><p>Answer out loud first, then open the card.</p><div><details><summary><small>Claim</small>What is the central claim?</summary><p>A network can produce the right output and still have a poorly organised inside. The authors call that a fractured, entangled representation, and contrast it with a unified, factored one.</p></details><details><summary><small>Comparison</small>What is the same for the two skulls, and what differs?</summary><p>Same picture and same network architecture. Different road: one came from people on Picbreeder choosing pictures they liked, with no fixed goal; the other from gradient descent trained to copy that picture.</p></details><details><summary><small>Evidence</small>What did they look at?</summary><p>The picture that each neuron makes, and what happens to the image when one weight is changed. In the bred network single weights controlled things like the mouth or a wink. In the trained copy they gave distortions without a clear meaning.</p></details><details><summary><small>Alternative explanation</small>How did they answer “you only looked from a bad angle”?</summary><p>They also moved in random directions and along principal components of the network. The difference stayed.</p></details><details><summary><small>Confound</small>Which part of the road made the difference?</summary><p>The comparison cannot say. Goal, kind of steps and human choice all differ together.</p></details><details><summary><small>Limitation</small>Name three limits.</summary><p>The weight sweeps in the paper were selected (the authors say they are representative and put all of them online). There is one main image and two more, on very small networks. Whether a change is meaningful is judged by eye.</p></details><details><summary><small>Nearby claims</small>Does the paper show that large language models are fractured?</summary><p>It argues for it and gives examples. It does not run the same kind of controlled comparison on them. That fractured insides hurt generalisation, creativity and learning is a hypothesis.</p></details><details><summary><small>Gap</small>What experiment is missing?</summary><p>A contest in which both networks get the same new task and the same budget, with “better” defined before looking.</p></details></div>
+  </section>
+
+  <section>
+    <h2>What is real</h2><p>The comparison, the weight sweeps, the checks and the names come from Kumar, Clune, Lehman and Stanley (2025), <a href="https://arxiv.org/abs/2505.11581">Questioning Representational Optimism in Deep Learning: The Fractured Entangled Representation Hypothesis</a>. We did not copy the skull from the paper: the skull, the breeding tree and the neuron pictures are our own drawings. That the comparison mixes goal, steps and people is a comment made in the film. Mira, Otis and Seed are invented.</p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="../index.html">&larr; Geometry of Embeddings</a>
+  </footer>
+</main>
+<script>
+const film = document.getElementById('film'), jumps = [...document.querySelectorAll('.chapters button')];
+jumps.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); film.scrollIntoView({ block: 'start' }); }));
+film.addEventListener('timeupdate', () => { let k = 0; jumps.forEach((b, i) => { if (film.currentTime >= +b.dataset.t - 0.05) k = i; }); jumps.forEach((b, i) => b.setAttribute('aria-current', i === k && film.currentTime > 0)); });
+</script>
+</body>
+</html>

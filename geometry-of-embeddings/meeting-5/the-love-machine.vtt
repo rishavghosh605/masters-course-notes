@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:02.050 --> 00:00:04.987
+Before San Francisco, I had one free weekend.
+
+00:00:04.987 --> 00:00:09.621
+Ada and Tomas took me to the summer fair in Lausanne, down by the lake.
+
+00:00:14.771 --> 00:00:19.678
+Leni: Ladies and gentlemen! The Love Machine! Two hearts go in. One number comes out.
+
+00:00:20.578 --> 00:00:21.325
+That was Leni.
+
+00:00:21.325 --> 00:00:24.792
+She had bought the machine from a man who left town very quickly.
+
+00:00:25.692 --> 00:00:29.034
+Ada: We have no hearts to test. But we brought our networks.
+
+00:00:30.684 --> 00:00:35.208
+So the two networks sat down. Both look at the same thousand photographs.
+
+00:00:35.208 --> 00:00:37.811
+And each one arranges them in its own way.
+
+00:00:38.711 --> 00:00:42.517
+The machine compares the two arrangements. One means: the same.
+
+00:00:42.517 --> 00:00:44.450
+And zero should mean: strangers.
+
+00:00:45.450 --> 00:00:49.479
+It does not mind if you turn a map around, or make all of it bigger.
+
+00:00:49.479 --> 00:00:52.501
+But if you stretch it in one direction, it notices.
+
+00:00:53.401 --> 00:00:57.875
+Older machines ignored stretching as well. And for very wide networks,
+
+00:00:57.875 --> 00:01:01.391
+they gave everybody the same answer. True love, always.
+
+00:01:03.141 --> 00:01:04.872
+Leni: Zero point eight!
+
+00:01:05.772 --> 00:01:06.840
+Tomas: I knew it.
+
+00:01:07.840 --> 00:01:11.468
+The crowd cheered. And then Seed sat down. With an accordion.
+
+00:01:12.568 --> 00:01:14.299
+Leni: Zero point eight!
+
+00:01:15.299 --> 00:01:16.212
+Ada: That's the cat.
+
+00:01:17.312 --> 00:01:19.134
+The machine liked everybody.
+
+00:01:20.884 --> 00:01:25.375
+I looked inside. For every photo, a network writes a long list of numbers.
+
+00:01:25.375 --> 00:01:28.895
+And the longer the lists, the more they match by accident.
+
+00:01:29.795 --> 00:01:34.866
+I tried it with pure noise. A thousand photos. Ten numbers for each photo:
+
+00:01:34.866 --> 00:01:39.595
+a score of zero point zero one. Four thousand numbers for each photo:
+
+00:01:39.595 --> 00:01:42.953
+zero point eight. And nothing in there but noise.
+
+00:01:43.953 --> 00:01:47.130
+So a big network gets a better score just for being big.
+
+00:01:48.880 --> 00:01:52.073
+How do you find an honest zero? You swap the partners.
+
+00:01:52.973 --> 00:01:56.577
+Keep both networks. But mix up which photo belongs to which.
+
+00:01:56.577 --> 00:02:01.081
+Now every match is luck. Write down the score. And do it two hundred times.
+
+00:02:02.081 --> 00:02:05.379
+The luckiest five percent of the strangers set the bar.
+
+00:02:05.379 --> 00:02:07.418
+Only what is above the bar counts.
+
+00:02:08.418 --> 00:02:09.664
+Leni: And the cat?
+
+00:02:10.364 --> 00:02:14.063
+Zero. And that is good news. Strangers should get a zero.
+
+00:02:14.063 --> 00:02:15.815
+That is what a zero is for.
+
+00:02:17.565 --> 00:02:20.442
+There was a second trick. A network has many layers.
+
+00:02:20.442 --> 00:02:24.149
+People tried every layer with every layer, and kept the best score.
+
+00:02:25.049 --> 00:02:27.289
+Leni: That's how I found my husband.
+
+00:02:28.289 --> 00:02:31.656
+Try enough strangers, and one of them will look like love.
+
+00:02:31.656 --> 00:02:35.254
+So the strangers get the same chance. They try everything too,
+
+00:02:35.254 --> 00:02:36.415
+and keep their best.
+
+00:02:38.165 --> 00:02:40.198
+Then we asked the big question again.
+
+00:02:40.198 --> 00:02:43.824
+Do better language networks match a picture network more and more?
+
+00:02:44.724 --> 00:02:46.096
+Compare the whole maps,
+
+00:02:46.096 --> 00:02:50.334
+and that trend drops from zero point eight six to zero point four five.
+
+00:02:50.334 --> 00:02:53.319
+With another whole-map score, it drops to nothing.
+
+00:02:54.319 --> 00:02:58.060
+But ask only for the nearest neighbours, and it hardly moves.
+
+00:02:58.060 --> 00:03:00.820
+Zero point eight five. Zero point eight four.
+
+00:03:01.920 --> 00:03:03.853
+Tomas: So we don't share a map.
+
+00:03:04.653 --> 00:03:05.907
+Ada: But we share a neighbourhood.
+
+00:03:06.907 --> 00:03:09.813
+That is their new claim. They call it Aristotelian.
+
+00:03:09.813 --> 00:03:13.176
+Not one shared picture of the world. Shared neighbourhoods.
+
+00:03:14.926 --> 00:03:16.657
+But how big was the party?
+
+00:03:17.557 --> 00:03:18.854
+With a thousand guests,
+
+00:03:18.854 --> 00:03:22.239
+the ten people closest to you may only be a little like you.
+
+00:03:22.239 --> 00:03:25.229
+There was nobody better. With fifteen million guests,
+
+00:03:25.229 --> 00:03:26.752
+they are almost your twins.
+
+00:03:27.752 --> 00:03:32.423
+A second team made the crowd bigger, and kept asking for ten neighbours.
+
+00:03:32.423 --> 00:03:37.936
+Words and pictures fell from zero point one three five to zero point zero zero eight.
+
+00:03:38.936 --> 00:03:42.313
+Tomas: Perhaps the question just got harder for everybody.
+
+00:03:43.113 --> 00:03:47.321
+They checked that. Two language networks, in the same growing crowd,
+
+00:03:47.321 --> 00:03:51.344
+stayed steady at about zero point six. So the test can be passed.
+
+00:03:51.344 --> 00:03:53.510
+Words and pictures did not pass it.
+
+00:03:55.260 --> 00:03:57.007
+Leni: So who is right?
+
+00:03:57.807 --> 00:04:01.950
+Both. One team asks: is it more than luck? Yes. The other team asks:
+
+00:04:01.950 --> 00:04:04.082
+how fine does it go? Not very fine.
+
+00:04:05.832 --> 00:04:07.901
+And here is what I would still ask.
+
+00:04:08.601 --> 00:04:11.991
+The shuffle is only fair if every photo stands alone.
+
+00:04:11.991 --> 00:04:14.804
+Ten photos of the same dog come as a family.
+
+00:04:15.704 --> 00:04:18.225
+A bigger network is often also a better one.
+
+00:04:18.225 --> 00:04:21.032
+If you take away everything that comes with size,
+
+00:04:21.032 --> 00:04:22.922
+you may take away something real.
+
+00:04:23.822 --> 00:04:26.509
+Nobody knows how high a good score should be.
+
+00:04:26.509 --> 00:04:28.600
+More than luck is not yet the same.
+
+00:04:29.500 --> 00:04:33.779
+And must two networks agree on the finest details to count as one?
+
+00:04:33.779 --> 00:04:36.178
+That is a choice. It is not a result.
+
+00:04:37.928 --> 00:04:40.939
+So I wrote four sentences on the back of our tickets.
+
+00:04:41.739 --> 00:04:44.809
+One. The score is high. Alone, that says nothing.
+
+00:04:45.709 --> 00:04:49.406
+Two. The score is higher than what strangers get. For neighbours,
+
+00:04:49.406 --> 00:04:51.113
+that was tested, and it holds.
+
+00:04:52.013 --> 00:04:55.145
+Three. The neighbours still agree in a much bigger crowd.
+
+00:04:55.145 --> 00:04:57.948
+Between words and pictures, that becomes very weak.
+
+00:04:58.848 --> 00:05:02.823
+Four. The two networks have become the same. That, nobody has shown.
+
+00:05:04.573 --> 00:05:07.027
+Leni: So what do I write on my machine?
+
+00:05:07.827 --> 00:05:10.897
+What strangers would score. Right next to the number.
+
+00:05:11.797 --> 00:05:14.014
+Leni: That is very bad for business.
+
+00:05:15.314 --> 00:05:19.573
+The next day I flew to San Francisco, with a short stop in London.
+
+00:05:19.573 --> 00:05:20.863
+It took eleven days.

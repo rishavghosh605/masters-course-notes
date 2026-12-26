@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:02.050 --> 00:00:06.159
+A short stop in London, they said. Then it rained, the plane broke down,
+
+00:00:06.159 --> 00:00:07.130
+and I took a job.
+
+00:00:12.280 --> 00:00:16.519
+Percy: Lost property. Everything people leave on the trains comes down here to me.
+
+00:00:17.419 --> 00:00:21.358
+That was Percy. On one shelf, he had photos of the things he found.
+
+00:00:21.358 --> 00:00:25.884
+On the other shelf, notes from people who had lost something. Green umbrella.
+
+00:00:25.884 --> 00:00:27.060
+Left shoe. One tuba.
+
+00:00:27.960 --> 00:00:30.962
+Percy: Thirty years I have been matching them. By hand.
+
+00:00:31.862 --> 00:00:34.179
+I told him there is a network for that.
+
+00:00:35.829 --> 00:00:40.354
+It is called CLIP. In truth, it is two networks. One looks at the photos.
+
+00:00:40.354 --> 00:00:44.878
+The other one reads the notes. And both put everything on one shared map.
+
+00:00:45.778 --> 00:00:49.536
+The training is a game. Take a handful of pairs. For every photo,
+
+00:00:49.536 --> 00:00:53.524
+find its note. The right note must be closer than all the wrong ones.
+
+00:00:53.524 --> 00:00:56.299
+Then the same again, from the side of the notes.
+
+00:00:57.299 --> 00:01:00.978
+It has played with four hundred million pairs from the internet.
+
+00:01:00.978 --> 00:01:03.680
+And it is good. The tuba was home before lunch.
+
+00:01:05.430 --> 00:01:08.234
+Then I looked at the map itself. And I stopped.
+
+00:01:09.234 --> 00:01:13.422
+All the photos were on one side. All the notes were on the other side.
+
+00:01:13.422 --> 00:01:17.729
+And nobody in between. Like two platforms, with the rails in the middle.
+
+00:01:18.729 --> 00:01:20.550
+Percy: But it finds the pairs.
+
+00:01:21.350 --> 00:01:24.584
+It does. The tuba and its note stand on different platforms.
+
+00:01:24.584 --> 00:01:27.171
+They are just closer than the tuba and the shoe.
+
+00:01:28.171 --> 00:01:32.488
+And it was not only this network. Videos. Medical images. Proteins.
+
+00:01:32.488 --> 00:01:34.098
+The same gap, every time.
+
+00:01:35.848 --> 00:01:38.776
+So who put it there? My first suspect was easy.
+
+00:01:38.776 --> 00:01:41.891
+Pictures and words are just very different things.
+
+00:01:42.791 --> 00:01:46.029
+Then we took new networks, that had learned nothing at all.
+
+00:01:46.029 --> 00:01:47.676
+And the gap was already there.
+
+00:01:49.426 --> 00:01:51.550
+Percy: Mind your head. The lights are out.
+
+00:01:52.550 --> 00:01:56.657
+Down in the tunnel, I understood it. A new network is like a torch.
+
+00:01:56.657 --> 00:02:01.131
+It could shine anywhere. But everything it sees lands in one narrow beam.
+
+00:02:02.131 --> 00:02:03.856
+In one untrained network,
+
+00:02:03.856 --> 00:02:09.100
+any two photos had a similarity of zero point nine nine. One is the maximum.
+
+00:02:09.100 --> 00:02:11.515
+Even pure noise landed in the beam.
+
+00:02:12.515 --> 00:02:15.862
+And every new network points its torch somewhere else.
+
+00:02:15.862 --> 00:02:20.200
+Even with the same photos. So two networks make two spots on the wall.
+
+00:02:21.950 --> 00:02:25.466
+Percy: But then you train it. Why does the training not bring them together?
+
+00:02:26.266 --> 00:02:29.612
+Listen to the rule again. It never says: come close. It says:
+
+00:02:29.612 --> 00:02:31.038
+be closer than the others.
+
+00:02:32.138 --> 00:02:36.735
+They tested it. They took CLIP, and pushed the two platforms together by hand.
+
+00:02:36.735 --> 00:02:40.271
+And the error went up. CLIP's own gap, zero point eight two,
+
+00:02:40.271 --> 00:02:41.744
+was the best place to be.
+
+00:02:42.744 --> 00:02:46.682
+One dial decides this. It is called temperature. Turn it low,
+
+00:02:46.682 --> 00:02:50.297
+and the game is strict: every near mistake is expensive.
+
+00:02:50.297 --> 00:02:52.556
+CLIP plays very strict. Turn it up,
+
+00:02:52.556 --> 00:02:55.396
+and closing the gap becomes the better move.
+
+00:02:57.146 --> 00:02:59.689
+Percy: So who did it? The start, or the training?
+
+00:03:00.489 --> 00:03:05.073
+They tried it. One network started with a wide gap: one point one nine.
+
+00:03:05.073 --> 00:03:07.591
+After training, it was one point three.
+
+00:03:08.491 --> 00:03:12.678
+For the other one, they pushed the platforms together before the start.
+
+00:03:12.678 --> 00:03:16.925
+Almost no gap. And the training opened a new one. Zero point seven five.
+
+00:03:17.825 --> 00:03:20.450
+So both did it. The start, and the training.
+
+00:03:22.200 --> 00:03:24.034
+Percy: Right. Then let us close it.
+
+00:03:24.834 --> 00:03:25.683
+Should we?
+
+00:03:26.783 --> 00:03:30.468
+They moved the platforms a little, and gave CLIP five tasks.
+
+00:03:30.468 --> 00:03:33.109
+All five scores went up. But only a little.
+
+00:03:33.109 --> 00:03:37.347
+And for some tasks the gap had to shrink. For others, it had to grow.
+
+00:03:38.347 --> 00:03:42.736
+A wider gap also gave fewer offensive labels for photos of people.
+
+00:03:42.736 --> 00:03:46.593
+But too wide, or too narrow, and other mistakes got worse.
+
+00:03:48.343 --> 00:03:50.040
+So what did they not show?
+
+00:03:50.740 --> 00:03:54.938
+Those scores come from pushing the platforms by hand, after the training.
+
+00:03:54.938 --> 00:03:56.318
+And the gains are small.
+
+00:03:57.218 --> 00:04:01.782
+Why does a strict game keep the gap? Perhaps because some pairs are confusing.
+
+00:04:01.782 --> 00:04:05.059
+But that was shown in a tiny simulation, with six pairs.
+
+00:04:05.959 --> 00:04:09.767
+The mathematics about the beam is for networks with random weights.
+
+00:04:09.767 --> 00:04:12.779
+After training, it is a measurement, and not a proof.
+
+00:04:13.679 --> 00:04:17.948
+And is a gap bad at all? The authors say it themselves: that is not clear.
+
+00:04:19.698 --> 00:04:22.116
+Four sentences, on the station wall.
+
+00:04:22.916 --> 00:04:26.814
+One. In the models they looked at, there is a gap. Seen, again and again.
+
+00:04:27.714 --> 00:04:30.519
+Two. The gap is there before any training. Shown.
+
+00:04:31.419 --> 00:04:34.045
+Three. A strict game keeps it open. Shown,
+
+00:04:34.045 --> 00:04:36.357
+for CLIP and for small training runs.
+
+00:04:37.257 --> 00:04:41.644
+Four. The gap is a mistake, and we should close it. Nobody has shown that.
+
+00:04:43.394 --> 00:04:46.529
+Percy: If they never meet, do they at least have the same neighbours?
+
+00:04:47.429 --> 00:04:49.919
+That is another question. On one platform,
+
+00:04:49.919 --> 00:04:53.714
+the umbrella stands next to the raincoat. On the other platform,
+
+00:04:53.714 --> 00:04:56.915
+the word umbrella may stand next to the word raincoat.
+
+00:04:57.815 --> 00:05:00.057
+The gap tells you where the platforms are.
+
+00:05:00.057 --> 00:05:02.459
+It does not tell you who stands next to whom.
+
+00:05:04.209 --> 00:05:08.078
+On my last day, Percy painted three words on the edge of the platform.
+
+00:05:09.878 --> 00:05:12.703
+Percy: So that people think first. And then close it.
+
+00:05:13.903 --> 00:05:17.156
+My phone rang. San Francisco. I could hear the fog.

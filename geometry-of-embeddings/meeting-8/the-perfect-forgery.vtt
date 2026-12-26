@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:02.050 --> 00:00:05.895
+Halloween, back in Cambridge. The museum called me at midnight.
+
+00:00:11.045 --> 00:00:15.267
+Otis: Two skulls. As far as any eye can tell, exactly the same.
+
+00:00:15.267 --> 00:00:17.266
+Otis: One of them is an impostor.
+
+00:00:18.166 --> 00:00:21.988
+That was Otis, the night guard. He was not enjoying Halloween.
+
+00:00:23.638 --> 00:00:25.932
+Look closely. Which one is the fake?
+
+00:00:30.932 --> 00:00:32.856
+Otis: I have been looking for nine years.
+
+00:00:34.506 --> 00:00:38.086
+The left one was never planned. On a website called Picbreeder,
+
+00:00:38.086 --> 00:00:41.894
+people picked the pictures they liked, and bred new ones from them.
+
+00:00:41.894 --> 00:00:44.395
+Again and again. One day, there was a skull.
+
+00:00:45.495 --> 00:00:49.650
+Nobody had asked for a skull. They only kept what looked interesting.
+
+00:00:50.750 --> 00:00:54.582
+The right one was trained to copy it. The same network design,
+
+00:00:54.582 --> 00:00:57.858
+starting from random numbers. Corrected step by step,
+
+00:00:57.858 --> 00:00:59.527
+until the copy was perfect.
+
+00:01:00.977 --> 00:01:03.655
+Otis: So who cares? It's the same picture.
+
+00:01:04.555 --> 00:01:07.187
+I care. These pictures are drawn by networks.
+
+00:01:07.187 --> 00:01:09.235
+And you can look behind the canvas.
+
+00:01:10.885 --> 00:01:15.519
+Every neuron inside makes a small picture of its own. On the left: a shape,
+
+00:01:15.519 --> 00:01:18.546
+then a face. Both halves together, from early on.
+
+00:01:19.546 --> 00:01:20.625
+Otis: And the right one?
+
+00:01:21.425 --> 00:01:25.763
+On the right: patches. The two halves only match at the very last step.
+
+00:01:27.063 --> 00:01:30.548
+Twelve layers. And the face only becomes even in the last one.
+
+00:01:32.298 --> 00:01:35.843
+Now the real test. Take one single weight, and turn it.
+
+00:01:36.743 --> 00:01:38.712
+On the left, the mouth opens.
+
+00:01:40.412 --> 00:01:42.365
+Another weight. One eye winks.
+
+00:01:43.865 --> 00:01:45.078
+Otis: It winked at me.
+
+00:01:46.278 --> 00:01:48.678
+Now the right one. One single weight.
+
+00:01:50.678 --> 00:01:52.427
+Everything breaks at once.
+
+00:01:54.477 --> 00:01:59.178
+The authors call the left one unified and factored. Each idea is stored once,
+
+00:01:59.178 --> 00:02:00.705
+and can be changed alone.
+
+00:02:01.605 --> 00:02:06.144
+The right one is fractured and entangled. The same idea, in scattered pieces,
+
+00:02:06.144 --> 00:02:07.558
+tied to everything else.
+
+00:02:08.558 --> 00:02:13.726
+Why would that matter? If one idea lives in ten places, you cannot fix it once.
+
+00:02:13.726 --> 00:02:15.361
+You have to find all ten.
+
+00:02:16.361 --> 00:02:18.762
+So the claim is not that the copy fails.
+
+00:02:18.762 --> 00:02:22.122
+The claim is that a perfect score can hide a bad inside.
+
+00:02:23.872 --> 00:02:25.392
+Otis: Was it a fair fight?
+
+00:02:26.192 --> 00:02:28.974
+Partly. The same picture, and the same design.
+
+00:02:28.974 --> 00:02:31.394
+What differs is the road that led there.
+
+00:02:32.394 --> 00:02:36.876
+But a road has many parts. The goal, the small steps, the people who chose.
+
+00:02:36.876 --> 00:02:40.342
+This comparison cannot say which part made the difference.
+
+00:02:41.442 --> 00:02:43.998
+And they had thought of my first objection:
+
+00:02:43.998 --> 00:02:47.268
+perhaps we only look at the right one from a bad angle.
+
+00:02:47.268 --> 00:02:51.726
+So they also pushed both in random directions. The left one stayed a skull.
+
+00:02:51.726 --> 00:02:53.272
+The right one still broke.
+
+00:02:55.022 --> 00:02:56.946
+But here is what still worries me.
+
+00:02:57.646 --> 00:03:01.788
+One. They show a few weights, picked by hand. They say the picks are typical,
+
+00:03:01.788 --> 00:03:03.671
+and they put all the others online.
+
+00:03:04.571 --> 00:03:08.297
+Two. One skull, and two more pictures. Very small networks.
+
+00:03:09.197 --> 00:03:13.363
+Three. Who decides that a wink is meaningful? We do, with human eyes.
+
+00:03:14.263 --> 00:03:18.652
+Four. For big language models, there is an argument, and there are examples.
+
+00:03:18.652 --> 00:03:20.326
+But not a test like this one.
+
+00:03:22.076 --> 00:03:24.727
+So I pinned four sentences next to the skulls.
+
+00:03:25.527 --> 00:03:28.239
+One. Two networks can draw the same picture,
+
+00:03:28.239 --> 00:03:30.828
+and be completely different inside. Shown.
+
+00:03:31.728 --> 00:03:36.291
+Two. Ordinary training makes the messy kind. Shown, for these small pictures.
+
+00:03:37.191 --> 00:03:41.697
+Three. The large models are messy in the same way. Argued, with examples.
+
+00:03:42.597 --> 00:03:46.721
+Four. And that mess holds them back. They could be worse at learning,
+
+00:03:46.721 --> 00:03:50.187
+and at new ideas. That is a worry. It is not yet a result.
+
+00:03:51.287 --> 00:03:52.798
+Otis: I will guard all four.
+
+00:03:54.548 --> 00:03:56.288
+Otis: So the left one is better.
+
+00:03:57.088 --> 00:03:58.375
+Better at what?
+
+00:03:59.675 --> 00:04:03.010
+At learning a new face? At staying a skull when you push it?
+
+00:04:03.010 --> 00:04:06.567
+At being easy to understand? You have to say it before you look.
+
+00:04:08.117 --> 00:04:12.713
+So I drew a table for a fair contest. The same task, and the same budget,
+
+00:04:12.713 --> 00:04:15.106
+for both. And I left the winner empty.
+
+00:04:16.956 --> 00:04:19.404
+Otis: Then who can tell us what better means?
+
+00:04:20.304 --> 00:04:22.648
+There is an old list. In Montreal.
+
+00:04:23.848 --> 00:04:25.300
+Bring a warm coat.

@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:02.050 --> 00:00:04.968
+January, in Montreal. Minus twenty-two.
+
+00:00:10.118 --> 00:00:13.987
+Margaux: Everybody wants to know where the fish are. But the lake is big,
+
+00:00:13.987 --> 00:00:16.102
+Margaux: and nobody can see through the ice.
+
+00:00:17.003 --> 00:00:21.325
+That was Margaux. In forty years, she had never gone home without a fish.
+
+00:00:22.125 --> 00:00:23.843
+How many holes do you drill?
+
+00:00:24.643 --> 00:00:25.918
+Margaux: Three.
+
+00:00:27.118 --> 00:00:31.370
+Three holes, for a whole lake. That is machine learning. A few examples,
+
+00:00:31.370 --> 00:00:33.733
+and a guess about everything in between.
+
+00:00:35.483 --> 00:00:38.644
+Margaux: First bet. Next to a good hole, there is another good hole.
+
+00:00:39.444 --> 00:00:43.608
+That one is called smoothness. Similar inputs, similar answers.
+
+00:00:43.608 --> 00:00:45.921
+Almost every method makes this bet.
+
+00:00:47.471 --> 00:00:51.723
+But it is not enough. Ten holes cover a line. A hundred cover a square.
+
+00:00:51.723 --> 00:00:55.555
+And for every new thing that matters, depth, light, temperature,
+
+00:00:55.555 --> 00:00:56.993
+you need ten times more.
+
+00:00:57.893 --> 00:01:00.364
+With ten of them, that is ten billion holes.
+
+00:01:01.264 --> 00:01:02.790
+Margaux: I have one drill.
+
+00:01:04.540 --> 00:01:07.669
+So you need better bets. The paper is a list of them.
+
+00:01:08.469 --> 00:01:12.793
+Margaux: Second bet. There are causes behind the fish. Depth. Light. Food.
+
+00:01:12.793 --> 00:01:14.456
+Margaux: Learn each one by itself.
+
+00:01:15.356 --> 00:01:17.164
+And then you can combine them.
+
+00:01:17.164 --> 00:01:21.325
+Ten yes-or-no questions already describe a thousand different places.
+
+00:01:22.625 --> 00:01:26.447
+With one drawer for every place, you would need a thousand drawers.
+
+00:01:26.447 --> 00:01:28.102
+Ten switches do the same job.
+
+00:01:29.852 --> 00:01:32.348
+Margaux: Big ideas are built from small ones.
+
+00:01:33.498 --> 00:01:37.584
+Margaux: Watch where the fish swim, even when nobody tells you their names.
+
+00:01:38.734 --> 00:01:41.383
+Margaux: What you learn about trout helps you with perch.
+
+00:01:42.533 --> 00:01:46.263
+Margaux: The lake is huge, but the fish keep to narrow streams.
+
+00:01:47.413 --> 00:01:51.383
+Margaux: Different kinds stay in different groups, with empty water between them.
+
+00:01:52.533 --> 00:01:55.920
+Margaux: A fish that is here now will still be near here in a second.
+
+00:01:57.070 --> 00:01:59.434
+Margaux: On any day, only a few things matter.
+
+00:02:00.584 --> 00:02:04.628
+Margaux: And once you describe things well, the rules between them are simple.
+
+00:02:06.378 --> 00:02:09.120
+Ten bets. Not one of them is about a single lake.
+
+00:02:09.120 --> 00:02:10.798
+They are bets about the world.
+
+00:02:12.448 --> 00:02:16.606
+Your turn. You get a video of a swimming fish. Which bet helps you most?
+
+00:02:21.606 --> 00:02:23.144
+I would take number eight.
+
+00:02:23.144 --> 00:02:26.694
+A fish that is here now will still be near here in a second.
+
+00:02:26.694 --> 00:02:30.124
+But the choice was mine. The video did not make it for me.
+
+00:02:31.874 --> 00:02:34.784
+So what is a good representation? In this paper,
+
+00:02:34.784 --> 00:02:37.875
+it is one that makes the next task easier to learn.
+
+00:02:38.875 --> 00:02:42.275
+With a warning: do not throw away what you don't need today.
+
+00:02:42.275 --> 00:02:44.372
+Keep the causes apart. But keep them.
+
+00:02:45.672 --> 00:02:49.849
+Today you only want to know which fish it is. So the light looks useless.
+
+00:02:49.849 --> 00:02:53.168
+Tomorrow, somebody asks you what time the photo was taken.
+
+00:02:54.918 --> 00:02:56.608
+And where is the evidence?
+
+00:02:57.408 --> 00:02:59.207
+Margaux: I have caught a lot of fish.
+
+00:03:00.207 --> 00:03:03.476
+That is a little like the paper's answer. It is a review,
+
+00:03:03.476 --> 00:03:06.401
+from the early years of deep learning. On ImageNet,
+
+00:03:06.401 --> 00:03:09.957
+the error had just dropped from twenty-six percent to fifteen.
+
+00:03:10.857 --> 00:03:13.549
+But systems like that make many bets at once.
+
+00:03:13.549 --> 00:03:16.062
+So a win does not tell you which bet paid.
+
+00:03:17.812 --> 00:03:21.001
+So I took one sentence apart. These bets work.
+
+00:03:21.901 --> 00:03:25.764
+Some bet is always needed. That is an argument, and a strong one.
+
+00:03:26.664 --> 00:03:30.405
+These ten are useful bets for our world. That is a proposal,
+
+00:03:30.405 --> 00:03:31.589
+with good examples.
+
+00:03:32.489 --> 00:03:36.248
+And these ten are right for your data? The paper cannot know that.
+
+00:03:36.248 --> 00:03:37.273
+You have to check.
+
+00:03:39.023 --> 00:03:43.698
+And a bet can lose. Sometimes, one step to the side changes everything.
+
+00:03:43.698 --> 00:03:46.068
+Sometimes, the causes move together.
+
+00:03:46.968 --> 00:03:50.991
+And no one hands you a score for good. The paper says it openly:
+
+00:03:50.991 --> 00:03:53.380
+the goal itself is hard to write down.
+
+00:03:54.780 --> 00:03:59.179
+So for every bet, I now ask one more thing. What would losing look like?
+
+00:04:01.279 --> 00:04:03.911
+That evening, everybody came out on the ice.
+
+00:04:05.011 --> 00:04:08.848
+Jonas: So why could you never win my bet with pictures alone?
+
+00:04:09.648 --> 00:04:11.776
+Because I needed a bet of my own.
+
+00:04:12.776 --> 00:04:14.194
+Ada: And why do our maps agree?
+
+00:04:14.944 --> 00:04:17.158
+Ines: And when do two messages share a wire?
+
+00:04:17.908 --> 00:04:19.540
+Otis: And which skull is better?
+
+00:04:20.540 --> 00:04:24.515
+Every time, the answer depended on what we had assumed. So now,
+
+00:04:24.515 --> 00:04:26.029
+I write that down first.
+
+00:04:27.879 --> 00:04:28.998
+Margaux: And the fish?
+
+00:04:30.298 --> 00:04:31.484
+Ask the cat.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Two Machines | Course Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1226; border-radius: var(--pico-border-radius); margin: 1.5rem 0 0.75rem; }
+.lead { max-width: 68ch; font-size: 1.1rem; color: var(--pico-muted-color); }
+main p { max-width: 68ch; }
+section { margin: 2.5rem 0 0; }
+.chapters { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; }
+.chapters li { list-style: none; margin: 0; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid transparent; border-radius: var(--pico-border-radius); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; font-family: var(--font-sans); font-size: 0.95rem; }
+.chapters button:hover { background: var(--blue-rest); }
+.chapters button:focus-visible { outline: 2px solid var(--hue-blue); outline-offset: 2px; }
+.chapters button[aria-current=true] { background: var(--blue-active); border-color: var(--hue-blue); }
+.chapters time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--pico-muted-color); }
+.chapters small { display: block; color: var(--pico-muted-color); }
+details summary { line-height: 1.45; padding: 0.35rem 0; }
+details summary small { display: block; color: var(--pico-muted-color); font-family: var(--font-sans); }
+section ol:not(.chapters) p { margin: 0.15rem 0 0; }
+section ol:not(.chapters) small { color: var(--pico-muted-color); font-family: var(--font-sans); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumb"><a href="../../index.html">Course Notes</a> &rsaquo; <a href="../index.html">Geometry of Embeddings</a> &rsaquo; The Two Machines</p>
+  <h1>The Two Machines</h1>
+  <p class="lead">One machine is honest, one is a mess, and both print exactly the same fish. Find the honest one and you win a year of free coffee.</p>
+
+  <video id="film" controls playsinline preload="metadata" poster="the-two-machines.jpg" src="the-two-machines.mp4"><track kind="subtitles" srclang="en" label="English" src="the-two-machines.vtt"></video>
+  <p><a href="the-two-machines.mp4" download>Download the film</a> (mp4, 5:20 min, 34 MB) or the <a href="the-two-machines.vtt" download>subtitles</a>. Meeting 2.</p>
+
+  <section>
+    <h2>Chapters</h2>
+    <ol class="chapters">
+    <li><button type="button" data-t="0"><time>0:00</time><span>The bet</span></button></li>
+    <li><button type="button" data-t="36.0"><time>0:36</time><span>Your turn: which one is honest?</span></button></li>
+    <li><button type="button" data-t="47.9"><time>0:48</time><span>What disentangled means<small>definition</small></span></button></li>
+    <li><button type="button" data-t="73.8"><time>1:13</time><span>More fish</span></button></li>
+    <li><button type="button" data-t="91.0"><time>1:31</time><span>The snow globe</span></button></li>
+    <li><button type="button" data-t="103.7"><time>1:43</time><span>Same cloud, different knobs<small>the proof idea</small></span></button></li>
+    <li><button type="button" data-t="129.8"><time>2:10</time><span>The theorem<small>claim, assumption</small></span></button></li>
+    <li><button type="button" data-t="161.3"><time>2:41</time><span>12,600 networks<small>evidence</small></span></button></li>
+    <li><button type="button" data-t="180.9"><time>3:01</time><span>The cat changes the seed<small>evidence</small></span></button></li>
+    <li><button type="button" data-t="196.3"><time>3:16</time><span>What decides the score<small>compared with what</small></span></button></li>
+    <li><button type="button" data-t="219.2"><time>3:39</time><span>Almost a coin flip<small>compared with what</small></span></button></li>
+    <li><button type="button" data-t="233.3"><time>3:53</time><span>Too strong a sentence<small>nearby claim</small></span></button></li>
+    <li><button type="button" data-t="252.8"><time>4:13</time><span>What was not shown<small>limitations</small></span></button></li>
+    <li><button type="button" data-t="281.1"><time>4:41</time><span>How to win the bet<small>conclusion</small></span></button></li>
+    <li><button type="button" data-t="298.9"><time>4:59</time><span>The postcard<small>link to the next paper</small></span></button></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Say it back without the film</h2><p>Answer out loud first, then open the card.</p><div><details><summary><small>Claim</small>What does Theorem 1 say, in one breath?</summary><p>If the true factors are independent, then for every representation that separates them there are infinitely many fully mixed ones that give exactly the same distribution of pictures. The pictures alone cannot tell you which one you have.</p></details><details><summary><small>Nearby claim</small>Which stronger sentence did Mira write, and why is it wrong?</summary><p>“Impossible.” The theorem says impossible for arbitrary generative models without inductive biases. The authors say themselves that structure in the real world could be used by a method.</p></details><details><summary><small>Assumption</small>What must hold for the theorem?</summary><p>At least two factors, with a density that factorises, so independent factors. The authors expect a similar result for dependent factors, but they do not prove it.</p></details><details><summary><small>Evidence</small>What was measured, on what?</summary><p>Six VAE-based methods, six regularisation strengths each, 50 random seeds, seven data sets: 12,600 models. Each was scored with six disentanglement metrics against the known factors.</p></details><details><summary><small>Compared with what</small>Method, setting or seed: what explains the scores?</summary><p>The method alone explains 37% of the variance on average. Method and regularisation strength together explain 59%. The rest is the random seed.</p></details><details><summary><small>Compared with what</small>Can you choose a good model without labels?</summary><p>Not reliably here. A choice copied to a new data set beats a random model 59.3% of the time with the same metric, and 54.9% with a different metric. Chance is 50%. On the same data and metric it is 80.7%, but that needs labels.</p></details><details><summary><small>Limitation</small>Name three things the experiments leave open.</summary><p>Other method families and other settings. Data without known factors, which cannot be scored this way. Other kinds of usefulness: the downstream test only asked for the known factors back, and higher scores did not reliably mean learning from fewer examples.</p></details><details><summary><small>Conclusion</small>So what is the proportionate conclusion?</summary><p>Unsupervised disentanglement needs an inductive bias or some supervision, and papers should say which one they use.</p></details></div>
+  </section>
+
+  <section>
+    <h2>What is real</h2><p>The theorem, the experiments and the numbers come from Locatello et al. (2019), <a href="https://arxiv.org/abs/1811.12359">Challenging Common Assumptions in the Unsupervised Learning of Disentangled Representations</a>. The count 12,600 is 6 × 6 × 50 × 7; the paper says more than 12,000. Mira, Jonas, Seed and the bet are invented. The window brightness and the fish in run 1 and run 2 are illustrations, and the point about old, big fish is a comment on the assumption, not a result of the paper.</p>
+  </section>
+
+  <footer class="page-footer">
+    <a href="../index.html">&larr; Geometry of Embeddings</a>
+  </footer>
+</main>
+<script>
+const film = document.getElementById('film'), jumps = [...document.querySelectorAll('.chapters button')];
+jumps.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); film.scrollIntoView({ block: 'start' }); }));
+film.addEventListener('timeupdate', () => { let k = 0; jumps.forEach((b, i) => { if (film.currentTime >= +b.dataset.t - 0.05) k = i; }); jumps.forEach((b, i) => b.setAttribute('aria-current', i === k && film.currentTime > 0)); });
+</script>
+</body>
+</html>
