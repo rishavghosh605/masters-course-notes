@@ -1,2 +1,31 @@
 # masters-course-notes
-Taking Notes of all different courses in my masters here at LMU and making it public for others to hopefully benefit from
+
+Notes from my Master's courses at LMU, made public so that others can hopefully benefit from them.
+
+## **[Open the live site](https://rishavghosh605.github.io/masters-course-notes/)**
+
+https://rishavghosh605.github.io/masters-course-notes/
+
+## Geometry of Embeddings
+
+Animated films about the seminar papers, sorted by meeting. Every page has the film, chapters, and questions to test yourself. [All films](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/index.html)
+
+| Meeting | Film | Papers | Length |
+|---|---|---|---|
+| 1 | [The Seating Plan](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/meeting-1/the-seating-plan.html) | Goldberg and Levy; Mikolov et al.; Mimno and Thompson | 17:54 |
+| 2 | [What Is a Good Representation?](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/meeting-2/what-is-a-good-representation.html) | Bengio et al. (the long reading) | 27:46 |
+| 2 | [Ten Bets on the Ice](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/meeting-2/ten-bets-on-the-ice.html) | Bengio et al. (the short version) | 4:41 |
+| 2 | [The Two Machines](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/meeting-2/the-two-machines.html) | Locatello et al. | 5:20 |
+| 3 | [One Wind, or One Place?](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/meeting-3/one-wind-or-one-place.html) | Huh et al., the Platonic Representation Hypothesis (the long reading) | 22:10 |
+| 3 | [The Two Maps](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/meeting-3/the-two-maps.html) | Huh et al. (the short version) | 4:56 |
+| 5 | [The Love Machine](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/meeting-5/the-love-machine.html) | Kornblith et al., with Gröger et al. and Koepke et al. | 5:29 |
+| 6 | [Two Platforms](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/meeting-6/two-platforms.html) | Liang et al., Mind the Gap | 5:25 |
+| 7 | [Five Messages, Two Wires](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/meeting-7/five-messages-two-wires.html) | Elhage et al., Toy Models of Superposition | 5:19 |
+| 8 | [The Perfect Forgery](https://rishavghosh605.github.io/masters-course-notes/geometry-of-embeddings/meeting-8/the-perfect-forgery.html) | Kumar et al. | 4:33 |
+
+The films were made with AI (drawings, music and voices are generated) and are not official course material. For anything you want to cite, go to the paper.
+
+## Supervised Learning
+
+- [Information Theory](https://rishavghosh605.github.io/masters-course-notes/supervised-learning/information-theory.html), and [the big picture](https://rishavghosh605.github.io/masters-course-notes/supervised-learning/information-theory-map.html)
+- [Support Vector Machines](https://rishavghosh605.github.io/masters-course-notes/supervised-learning/svm.html), and [the big picture](https://rishavghosh605.github.io/masters-course-notes/supervised-learning/svm-map.html)
